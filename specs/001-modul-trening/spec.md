@@ -171,7 +171,7 @@ i sprawdzić, że historia, treningi, plany z kalendarzem i własne ćwiczenia s
 - **FR-016**: Wersja 1 działa bez serwera i bez kont użytkowników. Backend Spring Boot (konta, synchronizacja) powstaje w etapie 2. Dane jednego użytkownika są na jednym telefonie; dostęp z kilku urządzeń i synchronizacja są poza zakresem v1, a przeniesienie danych odbywa się przez kopię zapasową (FR-012).
 - **FR-017**: Wersja 1 jest dostarczana przyjaciołom jako podpisany plik APK instalowany ręcznie; aktualizacja nie może kasować danych użytkownika. Przejście na zamknięte testy Google Play nastąpi po ustabilizowaniu aplikacji.
 - **FR-018**: Cała logika modułu (plany, progresja, harmonogram, sesje, statystyki, szablony, kopia zapasowa) MUST działać niezależnie od Androida i dać się uruchomić oraz przetestować na PC (constitution.md, zasada VII).
-- **FR-019**: Operacje modułu MUST być zaprojektowane jako przypadki użycia, które da się bez zmian logiki wystawić jako REST API ([contracts/rest-api.md](./contracts/rest-api.md)); samo REST API powstaje w etapie 2, chyba że Bolesław zdecyduje o lokalnym serwerze na PC wcześniej.
+- **FR-019**: Operacje modułu MUST być zaprojektowane jako przypadki użycia, które da się bez zmian logiki wystawić jako REST API ([contracts/rest-api.md](./contracts/rest-api.md)); samo REST API (Spring Boot) powstaje w etapie 2 (decyzja Bolesława z 2026-11-29); w v1 na PC uruchamia się testy logiki i emulator Androida.
 
 ### Key Entities *(include if feature involves data)*
 

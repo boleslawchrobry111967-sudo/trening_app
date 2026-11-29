@@ -108,7 +108,7 @@ android/
         │   ├── schedule/              # WorkManager: dzienne przesuwanie
         │   └── timer/                 # minutnik przerwy (foreground service)
         └── src/androidTest/           # Room + Espresso
-backend/                               # etap 2 (lub wcześniej, wg decyzji): Spring Boot 3 + REST na domain
+backend/                               # etap 2: Spring Boot 3 + REST na domain
 ```
 
 **Structure Decision**: logika w osobnym projekcie Gradle `domain/` (czysta Java), dołączanym

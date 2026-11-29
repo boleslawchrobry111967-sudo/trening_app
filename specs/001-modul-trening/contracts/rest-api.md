@@ -1,6 +1,6 @@
 # Kontrakt (szkic): przyszłe REST API
 
-Status: **szkic na etap 2** (lub wcześniej, jeśli Bolesław wybierze lokalny serwer na PC).
+Status: **szkic na etap 2** (decyzja Bolesława z 2026-11-29: REST dopiero w etapie 2).
 Każdy endpoint odpowiada jednemu przypadkowi użycia z `domain/.../training/usecase/`, więc
 aplikacja Android i serwer korzystają z tej samej logiki. Wersja 1 aplikacji nie wysyła
 żadnych żądań (zasada I).
@@ -9,7 +9,7 @@ aplikacja Android i serwer korzystają z tej samej logiki. Wersja 1 aplikacji ni
 - Format: JSON, pola jak w [data-model.md](../data-model.md); identyfikatory to UUID z urządzenia
 - Daty: `YYYY-MM-DD`, czas: ISO 8601
 - Błędy: `{ "error": "kod", "message": "opis po polsku", "details": [...] }`
-- Uwierzytelnianie (etap 2): JWT; w trybie lokalnym na PC brak
+- Uwierzytelnianie (etap 2): JWT; w trybie lokalnym (uruchomienie na PC) brak
 
 ## Ćwiczenia
 

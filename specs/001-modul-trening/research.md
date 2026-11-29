@@ -141,7 +141,7 @@ Decyzje techniczne dla planu. Każda: decyzja, uzasadnienie, rozważane alternat
 ## 17. Uruchamianie i testowanie na PC
 
 - **Decyzja:** `./gradlew :domain:test` uruchamia całą logikę na PC (JDK 17), z repozytoriami
-  w pamięci; aplikacja Android uruchamiana na emulatorze w Android Studio. Lokalny serwer REST
-  na PC zależy od decyzji Bolesława (karta z 2026-11-29); bez niej powstaje w etapie 2.
+  w pamięci; aplikacja Android uruchamiana na emulatorze w Android Studio. Serwer REST na PC
+  powstaje dopiero w etapie 2 (decyzja Bolesława z 2026-11-29).
 - **Alternatywy:** osobna aplikacja desktopowa (Swing/JavaFX), odrzucona: dodatkowy interfejs
   do utrzymania, a REST + przeglądarka lub Postman da ten sam efekt.
