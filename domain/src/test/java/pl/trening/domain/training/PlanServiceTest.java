@@ -61,7 +61,7 @@ class PlanServiceTest {
     @Test
     void listsTemplatesAndActivePlanForScreens() {
         BuiltInCatalog.planTemplatesJson().stream().skip(1).forEach(json -> service.importTemplate(json, true));
-        assertEquals(3, service.templates().size());
+        assertEquals(4, service.templates().size());
         assertTrue(service.activePlan().isEmpty());
         ActivePlan plan = service.activate(pushPull.id(), MONDAY);
         assertEquals(plan.id(), service.activePlan().orElseThrow().id());
@@ -90,6 +90,35 @@ class PlanServiceTest {
         assertEquals(140.0, repos.plans.findTrainingMax(squat).orElseThrow().weightKg());
         assertTrue(firstSquat.weightKg() > 80, "ciężar liczony od nowego maksa 140 kg, nie od 100");
         assertEquals(4, service.mainLifts(pushPull.id()).size(), "Push Pull: wyciskanie, OHP, martwy, wiosłowanie");
+    }
+
+    @Test
+    void poliquin642531WeeksFromTrainingMax() {
+        PlanTemplate plan = service.importTemplate(BuiltInCatalog.planTemplatesJson().get(3), true);
+        assertEquals("6-4-2-5-3-1", plan.name());
+        List<PlanService.MainLift> lifts = service.mainLifts(plan.id());
+        assertEquals(6, lifts.size(), "po dwa główne boje na trening");
+        String incline = repos.exercises.findByKeyOrName("incline-bench-press").orElseThrow().id();
+        Map<String, Double> maxes = new java.util.HashMap<>();
+        lifts.forEach(l -> maxes.put(l.exerciseId(), l.trainingMaxKg()));
+        maxes.put(incline, 100.0);
+        service.activate(plan.id(), MONDAY, maxes);
+
+        List<ScheduledWorkout> mondays = service.calendar(MONDAY, MONDAY.plusDays(41)).stream()
+                .filter(s -> s.date().getDayOfWeek() == java.time.DayOfWeek.MONDAY).toList();
+        assertEquals(6, mondays.size(), "6 tygodni");
+        List<PlannedSet> week1 = inclineSets(mondays.get(0), incline);
+        assertEquals(List.of(6), week1.stream().map(PlannedSet::reps).toList(), "tydz. 1: tylko 6RM");
+        assertEquals(85.0, week1.get(0).weightKg());
+        List<PlannedSet> week3 = inclineSets(mondays.get(2), incline);
+        assertEquals(List.of(2, 8, 12), week3.stream().map(PlannedSet::reps).toList());
+        assertEquals(95.0, week3.get(0).weightKg(), "2RM ≈ 95%");
+        assertEquals(90.0, inclineSets(mondays.get(3), incline).get(0).weightKg(), "tydz. 4: 5 powt. ciężarem 4RM");
+        assertEquals(100.0, inclineSets(mondays.get(5), incline).get(0).weightKg(), "tydz. 6: test 1RM");
+    }
+
+    private List<PlannedSet> inclineSets(ScheduledWorkout s, String exerciseId) {
+        return service.plannedSets(s.id()).stream().filter(p -> p.exerciseId().equals(exerciseId)).toList();
     }
 
     @Test
