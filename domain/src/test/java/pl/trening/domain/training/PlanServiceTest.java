@@ -64,6 +64,7 @@ class PlanServiceTest {
         assertEquals(plan.id(), service.activePlan().orElseThrow().id());
         ScheduledWorkout first = service.nextWorkout().orElseThrow();
         assertEquals("A Push", service.findWorkout(first.workoutId()).orElseThrow().name());
+        assertEquals(first, service.scheduled(first.id()).orElseThrow());
     }
 
     @Test

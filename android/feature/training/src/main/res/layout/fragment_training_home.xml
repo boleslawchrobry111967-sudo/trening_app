@@ -47,6 +47,15 @@
             android:textColor="?attr/colorError"
             android:visibility="gone" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/openCalendar"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/training_open_calendar"
+            android:visibility="gone" />
+
         <LinearLayout
             android:id="@+id/list"
             android:layout_width="match_parent"

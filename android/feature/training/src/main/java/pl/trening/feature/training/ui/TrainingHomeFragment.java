@@ -18,6 +18,7 @@ import java.util.Locale;
 import pl.trening.domain.training.model.PlanTemplate;
 import pl.trening.feature.training.R;
 import pl.trening.feature.training.databinding.FragmentTrainingHomeBinding;
+import pl.trening.feature.training.ui.calendar.ScheduledWorkoutFragment;
 import pl.trening.feature.training.ui.session.ActiveSessionFragment;
 
 /**
@@ -44,6 +45,8 @@ public final class TrainingHomeFragment extends Fragment {
         viewModel.state().observe(getViewLifecycleOwner(), this::render);
         binding.continueSession.setOnClickListener(v -> openSession(null, false));
         binding.startFree.setOnClickListener(v -> openSession(null, true));
+        binding.openCalendar.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.action_home_to_calendar));
     }
 
     private void openSession(String scheduledWorkoutId, boolean startNew) {
@@ -74,6 +77,7 @@ public final class TrainingHomeFragment extends Fragment {
         binding.startFree.setVisibility(state.sessionInProgress() ? View.GONE : View.VISIBLE);
         if (state.hasPlan()) {
             binding.header.setText(getString(R.string.training_active_plan, state.planName()));
+            binding.openCalendar.setVisibility(View.VISIBLE);
             LocalDate today = LocalDate.now();
             for (TrainingHomeViewModel.CalendarRow row : state.calendar()) {
                 TextView line = (TextView) getLayoutInflater().inflate(R.layout.item_calendar_row, binding.list, false);
@@ -85,10 +89,16 @@ public final class TrainingHomeFragment extends Fragment {
                     text = getString(R.string.training_today_prefix) + " " + text;
                 }
                 line.setText(text);
+                line.setOnClickListener(v -> {
+                    Bundle args = new Bundle();
+                    args.putString(ScheduledWorkoutFragment.ARG_ID, row.scheduledId());
+                    NavHostFragment.findNavController(this).navigate(R.id.action_home_to_scheduled, args);
+                });
                 binding.list.addView(line);
             }
         } else {
             binding.header.setText(R.string.training_choose_plan);
+            binding.openCalendar.setVisibility(View.GONE);
         }
         for (PlanTemplate t : state.templates()) {
             MaterialButton button = (MaterialButton) getLayoutInflater()

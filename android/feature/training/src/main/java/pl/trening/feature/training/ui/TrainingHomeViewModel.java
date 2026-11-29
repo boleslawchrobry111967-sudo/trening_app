@@ -24,7 +24,7 @@ import pl.trening.domain.training.usecase.SessionService;
 public final class TrainingHomeViewModel extends ViewModel {
 
     /** Wiersz kalendarza, np. „pon 30.11 · A Push (A1)”. */
-    public record CalendarRow(LocalDate date, String workoutName, int sessionIndex, int round, boolean done) {}
+    public record CalendarRow(String scheduledId, LocalDate date, String workoutName, int sessionIndex, int round, boolean done) {}
 
     /**
      * @param sessionInProgress trwa trening (przycisk „Kontynuuj”)
@@ -85,7 +85,7 @@ public final class TrainingHomeViewModel extends ViewModel {
         List<CalendarRow> rows = new ArrayList<>();
         for (ScheduledWorkout s : plans.calendar(today.minusDays(7), today.plusDays(DAYS_SHOWN))) {
             String name = plans.findWorkout(s.workoutId()).map(Workout::name).orElse("?");
-            rows.add(new CalendarRow(s.date(), name, s.sessionIndex(), s.round(), s.status() == ScheduledStatus.DONE));
+            rows.add(new CalendarRow(s.id(), s.date(), name, s.sessionIndex(), s.round(), s.status() == ScheduledStatus.DONE));
         }
         ScheduledWorkout next = plans.nextWorkout().filter(s -> !s.date().isAfter(today)).orElse(null);
         String nextName = next == null ? null : plans.findWorkout(next.workoutId()).map(Workout::name).orElse("?");

@@ -139,6 +139,11 @@ public final class PlanService {
     }
 
     /** Ręczne przeniesienie treningu; kolejne zachowują odstępy (FR-006c). */
+    /** Szczegóły treningu w kalendarzu (GET /scheduled-workouts/{id}). */
+    public Optional<ScheduledWorkout> scheduled(String scheduledWorkoutId) {
+        return schedule.findScheduled(scheduledWorkoutId);
+    }
+
     public void moveWorkout(String scheduledWorkoutId, LocalDate newDate) {
         ScheduledWorkout target = schedule.findScheduled(scheduledWorkoutId)
                 .orElseThrow(() -> new ValidationException("Nie ma takiego treningu w kalendarzu"));
