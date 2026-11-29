@@ -15,6 +15,30 @@
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/continueSession"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/training_continue"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/startToday"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/startFree"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="@string/training_start_free" />
+
         <TextView
             android:id="@+id/error"
             android:layout_width="match_parent"

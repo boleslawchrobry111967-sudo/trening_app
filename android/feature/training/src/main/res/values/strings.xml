@@ -13,4 +13,43 @@
     <string name="training_start_plan_today">%1$s: zacznij od dziś</string>
     <string name="training_calendar_row">%1$s · %2$s (sesja %3$d)</string>
     <string name="training_today_prefix">Dziś:</string>
+    <string name="training_start_today">Rozpocznij: %1$s</string>
+    <string name="training_continue">Kontynuuj trening</string>
+    <string name="training_start_free">Trening od zera</string>
+
+    <string name="session_free_title">Trening od zera</string>
+    <string name="session_empty">Dodaj pierwsze ćwiczenie.</string>
+    <string name="session_add_exercise">Dodaj ćwiczenie</string>
+    <string name="session_finish">Zakończ trening</string>
+    <string name="session_finish_confirm">Zakończyć i zapisać trening?</string>
+    <string name="session_abandon">Porzuć trening</string>
+    <string name="session_abandon_confirm">Porzucić trening?</string>
+    <string name="session_abandon_message">Zapisane serie zostaną usunięte, a trening wróci do kalendarza.</string>
+    <string name="session_set_planned">%1$d. %2$s</string>
+    <string name="session_set_next">%1$d. %2$s (następna)</string>
+    <string name="session_set_done">✓ %1$d. %2$s</string>
+    <string name="session_set_title">%1$s, seria %2$d</string>
+    <string name="session_amrap">(ile się da)</string>
+    <string name="session_check">Odhacz serię</string>
+
+    <string name="set_reps">Powtórzenia</string>
+    <string name="set_weight">Ciężar (kg)</string>
+    <string name="set_extra_weight">Dodatkowe obciążenie (kg)</string>
+    <string name="set_duration">Czas (s)</string>
+    <string name="set_rir">RIR (powtórzenia w zapasie, 0–5)</string>
+
+    <string name="rest_channel_countdown">Przerwa między seriami</string>
+    <string name="rest_channel_end">Koniec przerwy</string>
+    <string name="rest_running">Przerwa</string>
+    <string name="rest_left">Przerwa: %1$d:%2$02d</string>
+    <string name="rest_finished">Koniec przerwy</string>
+    <string name="rest_finished_sub">Czas na kolejną serię</string>
+    <string name="rest_skip">Pomiń</string>
+
+    <string name="summary_title">Trening zapisany</string>
+    <string name="summary_duration">Czas: %1$s</string>
+    <string name="summary_volume">Objętość: %1$s kg</string>
+    <string name="summary_sets">Serie: %1$d</string>
+    <string name="summary_no_records">Bez nowych rekordów tym razem.</string>
+    <string name="summary_done">Gotowe</string>
 </resources>

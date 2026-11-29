@@ -2,7 +2,9 @@ package pl.trening.domain.training.usecase;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import pl.trening.domain.common.Clock;
 import pl.trening.domain.common.Ids;
 import pl.trening.domain.common.ValidationException;
@@ -10,11 +12,14 @@ import pl.trening.domain.training.model.Exercise;
 import pl.trening.domain.training.model.ExerciseType;
 import pl.trening.domain.training.model.PlannedSet;
 import pl.trening.domain.training.model.ScheduledWorkout;
+import pl.trening.domain.training.model.Workout;
+import pl.trening.domain.training.model.WorkoutExercise;
 import pl.trening.domain.training.model.WorkoutSession;
 import pl.trening.domain.training.model.WorkoutSet;
 import pl.trening.domain.training.port.ExerciseRepository;
 import pl.trening.domain.training.port.ScheduleRepository;
 import pl.trening.domain.training.port.SessionRepository;
+import pl.trening.domain.training.port.WorkoutRepository;
 import pl.trening.domain.training.stats.PersonalRecord;
 import pl.trening.domain.training.stats.SessionSummary;
 import pl.trening.domain.training.stats.WorkoutStats;
@@ -37,13 +42,98 @@ public final class SessionService {
     private final ScheduleRepository schedule;
     private final ExerciseRepository exercises;
     private final Clock clock;
+    private final WorkoutRepository workouts;
+
+    /** Domyślna przerwa między seriami w treningu od zera (data-model.md: WorkoutExercise.restSec). */
+    public static final int DEFAULT_REST_SEC = 90;
 
     public SessionService(SessionRepository sessions, ScheduleRepository schedule, ExerciseRepository exercises,
                           Clock clock) {
+        this(sessions, schedule, exercises, null, clock);
+    }
+
+    /** @param workouts biblioteka treningów: nazwa i przerwy dla treningu z kalendarza (może być null) */
+    public SessionService(SessionRepository sessions, ScheduleRepository schedule, ExerciseRepository exercises,
+                          WorkoutRepository workouts, Clock clock) {
         this.sessions = sessions;
         this.schedule = schedule;
         this.exercises = exercises;
+        this.workouts = workouts;
         this.clock = clock;
+    }
+
+    /**
+     * Ekran trwającego treningu: ćwiczenia z planu i z zapisanych serii, plus {@code extraExerciseIds}
+     * dodane właśnie w treningu od zera (jeszcze bez serii). Ćwiczenia bez planu dostają wiersz
+     * „następna seria” z podpowiedzią z poprzedniego razu (FR-008).
+     */
+    public SessionView view(String sessionId, List<String> extraExerciseIds) {
+        WorkoutSession session = session(sessionId);
+        Workout workout = session.scheduledWorkoutId() == null || workouts == null ? null
+                : schedule.findScheduled(session.scheduledWorkoutId())
+                        .flatMap(s -> workouts.findById(s.workoutId())).orElse(null);
+        Map<Integer, List<PlannedSet>> planned = new TreeMap<>();
+        plannedSets(sessionId).forEach(p -> planned.computeIfAbsent(p.exerciseOrder(), k -> new ArrayList<>()).add(p));
+        Map<Integer, List<WorkoutSet>> logged = new TreeMap<>();
+        sessions.findSets(sessionId).forEach(w -> logged.computeIfAbsent(w.exerciseOrder(), k -> new ArrayList<>()).add(w));
+
+        TreeMap<Integer, String> orderToExercise = new TreeMap<>();
+        planned.forEach((order, list) -> orderToExercise.put(order, list.get(0).exerciseId()));
+        logged.forEach((order, list) -> orderToExercise.putIfAbsent(order, list.get(0).exerciseId()));
+        int nextOrder = orderToExercise.isEmpty() ? 0 : orderToExercise.lastKey() + 1;
+        for (String extra : extraExerciseIds) {
+            if (!orderToExercise.containsValue(extra)) {
+                orderToExercise.put(nextOrder++, extra);
+            }
+        }
+
+        List<SessionView.ExerciseBlock> blocks = new ArrayList<>();
+        orderToExercise.forEach((order, exerciseId) -> exercises.findById(exerciseId).ifPresent(ex -> {
+            List<PlannedSet> plan = planned.getOrDefault(order, List.of());
+            List<WorkoutSet> done = logged.getOrDefault(order, List.of());
+            blocks.add(new SessionView.ExerciseBlock(order, ex, restSec(workout, order, exerciseId), !plan.isEmpty(),
+                    rows(ex, order, plan, done)));
+        }));
+        String title = workout != null ? workout.name() : null;
+        return new SessionView(session, title, blocks);
+    }
+
+    private List<SessionView.SetRow> rows(Exercise ex, int order, List<PlannedSet> plan, List<WorkoutSet> done) {
+        TreeMap<Integer, SessionView.SetRow> rows = new TreeMap<>();
+        for (PlannedSet p : plan) {
+            rows.put(p.setNumber(), new SessionView.SetRow(p.setNumber(), p, null, new SetInput(ex.id(), order,
+                    p.setNumber(), p.reps(), p.weightKg(), p.durationSec(), p.rir(), null, p.id())));
+        }
+        WorkoutSet last = null;
+        for (WorkoutSet w : done) {
+            SessionView.SetRow old = rows.get(w.setNumber());
+            rows.put(w.setNumber(), new SessionView.SetRow(w.setNumber(), old == null ? null : old.planned(), w,
+                    old == null ? toInput(w) : old.suggestion()));
+            last = w;
+        }
+        if (plan.isEmpty()) {
+            int n = rows.isEmpty() ? 1 : rows.lastKey() + 1;
+            WorkoutSet previous = sessions.findLastFinishedSet(ex.id(), n).orElse(last);
+            SetInput suggestion = previous == null
+                    ? new SetInput(ex.id(), order, n, null, null, null, null, null, null)
+                    : new SetInput(ex.id(), order, n, previous.reps(), previous.weightKg(), previous.durationSec(),
+                            previous.rir(), null, null);
+            rows.put(n, new SessionView.SetRow(n, null, null, suggestion));
+        }
+        return new ArrayList<>(rows.values());
+    }
+
+    private static SetInput toInput(WorkoutSet w) {
+        return new SetInput(w.exerciseId(), w.exerciseOrder(), w.setNumber(), w.reps(), w.weightKg(), w.durationSec(),
+                w.rir(), w.note(), w.plannedSetId());
+    }
+
+    private static int restSec(Workout workout, int order, String exerciseId) {
+        if (workout == null) {
+            return DEFAULT_REST_SEC;
+        }
+        return workout.exercises().stream().filter(we -> we.position() == order && we.exerciseId().equals(exerciseId))
+                .map(WorkoutExercise::restSec).findFirst().orElse(DEFAULT_REST_SEC);
     }
 
     /**

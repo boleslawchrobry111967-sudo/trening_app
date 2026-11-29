@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.button.MaterialButton;
 import dagger.hilt.android.AndroidEntryPoint;
 import java.time.LocalDate;
@@ -17,6 +18,7 @@ import java.util.Locale;
 import pl.trening.domain.training.model.PlanTemplate;
 import pl.trening.feature.training.R;
 import pl.trening.feature.training.databinding.FragmentTrainingHomeBinding;
+import pl.trening.feature.training.ui.session.ActiveSessionFragment;
 
 /**
  * Pierwsza wersja ekranu modułu: wybór wbudowanego planu i lista najbliższych treningów.
@@ -40,6 +42,15 @@ public final class TrainingHomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(TrainingHomeViewModel.class);
         viewModel.state().observe(getViewLifecycleOwner(), this::render);
+        binding.continueSession.setOnClickListener(v -> openSession(null, false));
+        binding.startFree.setOnClickListener(v -> openSession(null, true));
+    }
+
+    private void openSession(String scheduledWorkoutId, boolean startNew) {
+        Bundle args = new Bundle();
+        args.putString(ActiveSessionFragment.ARG_SCHEDULED_ID, scheduledWorkoutId);
+        args.putBoolean(ActiveSessionFragment.ARG_START_NEW, startNew);
+        NavHostFragment.findNavController(this).navigate(R.id.action_home_to_session, args);
     }
 
     @Override
@@ -53,6 +64,14 @@ public final class TrainingHomeFragment extends Fragment {
         binding.plans.removeAllViews();
         binding.error.setVisibility(state.error() == null ? View.GONE : View.VISIBLE);
         binding.error.setText(state.error());
+        binding.continueSession.setVisibility(state.sessionInProgress() ? View.VISIBLE : View.GONE);
+        boolean canStartToday = !state.sessionInProgress() && state.todayId() != null;
+        binding.startToday.setVisibility(canStartToday ? View.VISIBLE : View.GONE);
+        if (canStartToday) {
+            binding.startToday.setText(getString(R.string.training_start_today, state.todayName()));
+            binding.startToday.setOnClickListener(v -> openSession(state.todayId(), true));
+        }
+        binding.startFree.setVisibility(state.sessionInProgress() ? View.GONE : View.VISIBLE);
         if (state.hasPlan()) {
             binding.header.setText(getString(R.string.training_active_plan, state.planName()));
             LocalDate today = LocalDate.now();

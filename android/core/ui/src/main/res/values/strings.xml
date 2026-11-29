@@ -3,4 +3,5 @@
     <string name="app_name">Trening</string>
     <string name="action_save">Zapisz</string>
     <string name="action_cancel">Anuluj</string>
+    <string name="action_back">Wróć</string>
 </resources>

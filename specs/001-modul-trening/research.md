@@ -48,6 +48,10 @@ Decyzje techniczne dla planu. Każda: decyzja, uzasadnienie, rozważane alternat
   nie gwarantuje dokładności co do sekund (SC-005).
 - **Alternatywy:** tylko AlarmManager (brak odliczania w powiadomieniu), WorkManager (niedokładny).
 - **Do sprawdzenia w implementacji:** dokładny typ foreground service wymagany dla aktualnego targetSdk.
+- **Zmiana w implementacji (2026-11-29):** bez foreground service. Odliczanie w powiadomieniu robi
+  system (`setUsesChronometer` + `setChronometerCountDown`, Android 7+), a koniec przerwy wyzwala
+  `AlarmManager.setExactAndAllowWhileIdle` (uprawnienie `SCHEDULE_EXACT_ALARM`; bez niego alarm
+  niedokładny). Prościej i bez typu usługi wymaganego przez Androida 14.
 
 ## 7. Wykresy
 
