@@ -1,0 +1,430 @@
+{
+  "format": "trening-plan",
+  "formatVersion": 1,
+  "name": "5/3/1",
+  "description": "Cztery treningi tygodniowo (pon/wt/czw/pt), fale 4-tygodniowe w % maksa treningowego: 5/5/5+, 3/3/3+, 5/3/1+, tydzień lżejszy. Po każdym cyklu maks rośnie o 2,5 kg. Maksy i ciężary pomocnicze do ustawienia.",
+  "trainingMaxes": {
+    "squat": 100,
+    "bench-press": 80,
+    "deadlift": 120,
+    "overhead-press": 50
+  },
+  "cycle": [
+    "A",
+    "B",
+    "REST",
+    "C",
+    "D",
+    "REST",
+    "REST"
+  ],
+  "durationCycles": 4,
+  "onEnd": {
+    "action": "REPEAT_WITH_INCREMENT",
+    "incrementKg": 2.5
+  },
+  "workouts": {
+    "A": {
+      "name": "Przysiad",
+      "exercises": [
+        {
+          "exercise": "squat",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 65
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 85,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 70
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 80
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 85
+                  },
+                  {
+                    "reps": 1,
+                    "percent": 95,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 40
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 50
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 60
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "leg-press",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "weightKg": 100,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "B": {
+      "name": "Wyciskanie leżąc",
+      "exercises": [
+        {
+          "exercise": "bench-press",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 65
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 85,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 70
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 80
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 85
+                  },
+                  {
+                    "reps": 1,
+                    "percent": 95,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 40
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 50
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 60
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "dumbbell-row",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "weightKg": 30,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "C": {
+      "name": "Martwy ciąg",
+      "exercises": [
+        {
+          "exercise": "deadlift",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 65
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 85,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 70
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 80
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 85
+                  },
+                  {
+                    "reps": 1,
+                    "percent": 95,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 40
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 50
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 60
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "hanging-leg-raise",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "D": {
+      "name": "Wyciskanie żołnierskie",
+      "exercises": [
+        {
+          "exercise": "overhead-press",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 65
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 85,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 70
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 80
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 75
+                  },
+                  {
+                    "reps": 3,
+                    "percent": 85
+                  },
+                  {
+                    "reps": 1,
+                    "percent": 95,
+                    "amrap": true
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 40
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 50
+                  },
+                  {
+                    "reps": 5,
+                    "percent": 60
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "pull-up",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 8,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 5
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

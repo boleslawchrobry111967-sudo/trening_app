@@ -1,0 +1,55 @@
+package pl.trening.domain.training.builtin;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import pl.trening.domain.training.model.Equipment;
+import pl.trening.domain.training.model.Exercise;
+import pl.trening.domain.training.model.ExerciseType;
+import pl.trening.domain.training.model.MuscleGroup;
+
+/**
+ * Wbudowane dane: biblioteka ćwiczeń ze stałymi UUID i szablony planów (Push Pull, 5x5, 5/3/1).
+ * Leżą w zasobach modułu domain, więc działają tak samo na PC, na Androidzie i na serwerze.
+ */
+public final class BuiltInCatalog {
+    public static final List<String> PLAN_RESOURCES = List.of("plan_push_pull.json", "plan_5x5.json", "plan_531.json");
+    private static final String BASE = "/pl/trening/domain/builtin/";
+
+    private BuiltInCatalog() {}
+
+    public static List<Exercise> exercises() {
+        JsonArray arr = JsonParser.parseString(read("exercises.json")).getAsJsonArray();
+        List<Exercise> out = new ArrayList<>();
+        for (JsonElement el : arr) {
+            JsonObject o = el.getAsJsonObject();
+            out.add(new Exercise(o.get("id").getAsString(), o.get("key").getAsString(), o.get("name").getAsString(),
+                    MuscleGroup.valueOf(o.get("muscleGroup").getAsString()),
+                    Equipment.valueOf(o.get("equipment").getAsString()),
+                    ExerciseType.valueOf(o.get("type").getAsString()), false, 0L, false));
+        }
+        return out;
+    }
+
+    public static List<String> planTemplatesJson() {
+        return PLAN_RESOURCES.stream().map(BuiltInCatalog::read).toList();
+    }
+
+    static String read(String name) {
+        try (InputStream in = BuiltInCatalog.class.getResourceAsStream(BASE + name)) {
+            if (in == null) {
+                throw new IllegalStateException("Brak zasobu " + name);
+            }
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}

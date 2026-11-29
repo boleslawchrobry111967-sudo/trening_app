@@ -28,6 +28,7 @@ Jeden rekord na urządzeniu.
 | `muscleGroup` | enum (`CHEST`, `BACK`, `LEGS`, `SHOULDERS`, `ARMS`, `CORE`, `FULL_BODY`) | wymagane |
 | `equipment` | enum (`BARBELL`, `DUMBBELL`, `MACHINE`, `CABLE`, `BODYWEIGHT`, `KETTLEBELL`, `OTHER`) | wymagane |
 | `type` | enum `WEIGHT` / `BODYWEIGHT` / `TIME` | wymagane |
+| `key` | String? | stały klucz ćwiczenia wbudowanego (np. `bench-press`), używany w szablonach JSON; `null` dla własnych |
 | `custom` | boolean | `false` dla ćwiczeń wbudowanych |
 
 Ćwiczeń wbudowanych nie można edytować; usunięcie ćwiczenia użytego w historii to tylko
@@ -88,7 +89,6 @@ Używany przez progresję `PERCENT`. Zmiana przelicza tylko przyszłe sesje.
 | `planTemplateId` | String (FK) | wymagane |
 | `startDate` | LocalDate (epoch day) | wymagane |
 | `status` | enum `ACTIVE` / `FINISHED` / `CANCELLED` | najwyżej jeden `ACTIVE` |
-| `cycleRound` | int | ≥ 1, numer powtórzenia planu (do `REPEAT_WITH_INCREMENT`) |
 
 ## ScheduledWorkout (zaplanowany trening w kalendarzu)
 
@@ -96,7 +96,8 @@ Używany przez progresję `PERCENT`. Zmiana przelicza tylko przyszłe sesje.
 |---|---|---|
 | `activePlanId` | String (FK) | wymagane |
 | `workoutId` | String (FK) | wymagane |
-| `sessionIndex` | int | ≥ 1, numer wykonania danego treningu w planie (A1, A2…) |
+| `round` | int | ≥ 1, numer powtórzenia planu (przyrost ciężaru przy `REPEAT_WITH_INCREMENT`) |
+| `sessionIndex` | int | ≥ 1, numer wykonania danego treningu w rundzie (A1, A2…) |
 | `sequence` | int | ≥ 0, pozycja w całym harmonogramie |
 | `date` | LocalDate (epoch day) | wymagane |
 | `gapBeforeDays` | int | ≥ 0, liczba dni przerwy przed tym treningiem wynikająca z cyklu |

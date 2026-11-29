@@ -1,0 +1,132 @@
+package pl.trening.domain.training;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDate;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import pl.trening.domain.support.InMemoryRepositories;
+import pl.trening.domain.training.builtin.BuiltInCatalog;
+import pl.trening.domain.training.model.ActivePlan;
+import pl.trening.domain.training.model.PlanTemplate;
+import pl.trening.domain.training.model.PlannedSet;
+import pl.trening.domain.training.model.ScheduledWorkout;
+import pl.trening.domain.training.usecase.PlanService;
+
+/** Scenariusz Bolesława od początku do końca na PC (quickstart.md, scenariusze 6–6d). */
+class PlanServiceTest {
+
+    private static final LocalDate MONDAY = LocalDate.of(2026, 11, 30);
+
+    private InMemoryRepositories repos;
+    private PlanService service;
+    private PlanTemplate pushPull;
+
+    @BeforeEach
+    void setUp() {
+        repos = new InMemoryRepositories().withBuiltInExercises();
+        service = new PlanService(repos.exercises, repos.workouts, repos.plans, repos.schedule, repos.clock);
+        pushPull = service.importTemplate(BuiltInCatalog.planTemplatesJson().get(0), true);
+    }
+
+    private String benchId() {
+        return repos.exercises.findByKeyOrName("bench-press").orElseThrow().id();
+    }
+
+    private List<PlannedSet> benchSets(ScheduledWorkout s) {
+        return service.plannedSets(s.id()).stream().filter(p -> p.exerciseId().equals(benchId())).toList();
+    }
+
+    @Test
+    void activatingPlanFillsCalendarWithConcreteWeights() {
+        service.activate(pushPull.id(), MONDAY);
+        List<ScheduledWorkout> cal = service.calendar(MONDAY, MONDAY.plusDays(13));
+        assertEquals(List.of(MONDAY, MONDAY.plusDays(2), MONDAY.plusDays(5), MONDAY.plusDays(7),
+                MONDAY.plusDays(10), MONDAY.plusDays(12)), cal.stream().map(ScheduledWorkout::date).toList());
+
+        ScheduledWorkout thirdA = cal.get(4);
+        assertEquals(3, thirdA.sessionIndex());
+        List<PlannedSet> bench = benchSets(thirdA);
+        assertEquals(3, bench.size());
+        assertEquals(2, bench.get(0).reps());
+        assertEquals(110.0, bench.get(0).weightKg(), "A3 = 2 × 110 kg");
+    }
+
+    @Test
+    void percentProgressionUsesTrainingMax() {
+        service.activate(pushPull.id(), MONDAY);
+        ScheduledWorkout firstB = service.calendar(MONDAY, MONDAY.plusDays(3)).get(1);
+        String rowId = repos.exercises.findByKeyOrName("barbell-row").orElseThrow().id();
+        PlannedSet row = service.plannedSets(firstB.id()).stream().filter(p -> p.exerciseId().equals(rowId))
+                .findFirst().orElseThrow();
+        assertEquals(62.5, row.weightKg(), "70% z 90 kg = 63 → 62,5");
+    }
+
+    @Test
+    void missedDayShiftsCalendar() {
+        service.activate(pushPull.id(), MONDAY);
+        repos.clock.setToday(MONDAY.plusDays(1));
+        service.maintain();
+        List<ScheduledWorkout> cal = service.calendar(MONDAY, MONDAY.plusDays(13));
+        assertEquals(MONDAY.plusDays(1), cal.get(0).date());
+        assertEquals(MONDAY.plusDays(3), cal.get(1).date());
+        assertEquals(110.0, benchSets(cal.get(4)).get(0).weightKg(), "progresja bez zmian po przesunięciu");
+    }
+
+    @Test
+    void manualEditSurvivesTrainingMaxChange() {
+        service.activate(pushPull.id(), MONDAY);
+        ScheduledWorkout firstB = service.calendar(MONDAY, MONDAY.plusDays(3)).get(1);
+        String rowId = repos.exercises.findByKeyOrName("barbell-row").orElseThrow().id();
+        List<PlannedSet> rows = service.plannedSets(firstB.id()).stream()
+                .filter(p -> p.exerciseId().equals(rowId)).toList();
+        service.editPlannedSet(rows.get(0).id(), 8, 60.0, 3);
+
+        service.setTrainingMax(rowId, 100);
+        List<PlannedSet> after = service.plannedSets(firstB.id()).stream()
+                .filter(p -> p.exerciseId().equals(rowId)).toList();
+        assertEquals(60.0, after.get(0).weightKg(), "ręczna poprawka zostaje");
+        assertTrue(after.get(0).manuallyEdited());
+        assertEquals(70.0, after.get(1).weightKg(), "pozostałe przeliczone: 70% ze 100");
+    }
+
+    @Test
+    void manualMoveViaService() {
+        service.activate(pushPull.id(), MONDAY);
+        List<ScheduledWorkout> cal = service.calendar(MONDAY, MONDAY.plusDays(13));
+        service.moveWorkout(cal.get(1).id(), MONDAY.plusDays(4));
+        List<ScheduledWorkout> after = service.calendar(MONDAY, MONDAY.plusDays(20));
+        assertEquals(MONDAY.plusDays(4), after.get(1).date());
+        assertEquals(MONDAY.plusDays(7), after.get(2).date());
+    }
+
+    @Test
+    void secondRoundAddsIncrement() {
+        ActivePlan plan = service.activate(pushPull.id(), MONDAY);
+        // 6 cykli × 2 treningi = 12 treningów w rundzie; trzynasty to A1 rundy 2
+        List<ScheduledWorkout> all = repos.schedule.findByActivePlan(plan.id());
+        assertTrue(all.size() >= 13, "kalendarz na 8 tygodni");
+        ScheduledWorkout round2 = all.get(12);
+        assertEquals(2, round2.round());
+        assertEquals(1, round2.sessionIndex());
+        assertEquals(102.5, benchSets(round2).get(0).weightKg(), "A1 rundy 2: 100 + 2,5 kg");
+    }
+
+    @Test
+    void exportImportKeepsPlan() {
+        String json = service.exportTemplate(pushPull.id());
+        PlanTemplate copy = service.importTemplate(json, false);
+        assertEquals(pushPull.cycle().size(), copy.cycle().size());
+        assertFalse(copy.builtIn());
+        assertEquals(2, repos.plans.findAllTemplates().size());
+    }
+
+    @Test
+    void maintainWithoutActivePlanDoesNothing() {
+        service.maintain();
+        assertTrue(service.nextWorkout().isEmpty());
+    }
+}
