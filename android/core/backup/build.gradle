@@ -1,0 +1,13 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'pl.trening.core.backup'
+}
+
+// Kopia zapasowa (US5, T059–T062): na razie pusty moduł, logika trafi do domain/backup
+dependencies {
+    api project(':core:common')
+    api project(':core:database')
+}

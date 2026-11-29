@@ -56,6 +56,17 @@ class PlanServiceTest {
     }
 
     @Test
+    void listsTemplatesAndActivePlanForScreens() {
+        BuiltInCatalog.planTemplatesJson().stream().skip(1).forEach(json -> service.importTemplate(json, true));
+        assertEquals(3, service.templates().size());
+        assertTrue(service.activePlan().isEmpty());
+        ActivePlan plan = service.activate(pushPull.id(), MONDAY);
+        assertEquals(plan.id(), service.activePlan().orElseThrow().id());
+        ScheduledWorkout first = service.nextWorkout().orElseThrow();
+        assertEquals("A Push", service.findWorkout(first.workoutId()).orElseThrow().name());
+    }
+
+    @Test
     void percentProgressionUsesTrainingMax() {
         service.activate(pushPull.id(), MONDAY);
         ScheduledWorkout firstB = service.calendar(MONDAY, MONDAY.plusDays(3)).get(1);

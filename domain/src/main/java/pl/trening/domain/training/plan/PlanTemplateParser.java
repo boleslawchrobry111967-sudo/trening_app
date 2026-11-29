@@ -71,7 +71,7 @@ public final class PlanTemplateParser {
         }
 
         String name = string(root, "name");
-        if (name == null || name.isBlank() || name.length() > 60) {
+        if (name == null || name.trim().isEmpty() || name.length() > 60) {
             errors.add("Nazwa planu musi mieć 1–60 znaków");
         }
 
@@ -189,7 +189,7 @@ public final class PlanTemplateParser {
                 }
                 JsonObject ex = exEl.getAsJsonObject();
                 String exKey = string(ex, "exercise");
-                if (exKey == null || exKey.isBlank()) {
+                if (exKey == null || exKey.trim().isEmpty()) {
                     errors.add(prefix + "ćwiczenie bez nazwy");
                     continue;
                 }
@@ -209,7 +209,7 @@ public final class PlanTemplateParser {
         return new Workout(Ids.newId(), name, description, exercises, now, false);
     }
 
-    private Progression parseProgression(String prefix, JsonObject exercise, List<String> errors) {
+    Progression parseProgression(String prefix, JsonObject exercise, List<String> errors) {
         if (!exercise.has("progression") || !exercise.get("progression").isJsonObject()) {
             errors.add(prefix + "brak progresji");
             return null;

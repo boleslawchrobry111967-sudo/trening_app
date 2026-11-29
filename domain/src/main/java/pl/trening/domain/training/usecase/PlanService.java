@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.Optional;
 import pl.trening.domain.common.Clock;
@@ -123,7 +124,7 @@ public final class PlanService {
     public List<ScheduledWorkout> calendar(LocalDate from, LocalDate to) {
         return plans.findActivePlan()
                 .map(p -> schedule.findByActivePlan(p.id()).stream()
-                        .filter(s -> !s.date().isBefore(from) && !s.date().isAfter(to)).toList())
+                        .filter(s -> !s.date().isBefore(from) && !s.date().isAfter(to)).collect(Collectors.toList()))
                 .orElse(List.of());
     }
 
@@ -231,6 +232,26 @@ public final class PlanService {
 
     private Workout workout(String id) {
         return workouts.findById(id).orElseThrow(() -> new ValidationException("Nie ma takiego treningu"));
+    }
+
+    /** Szablony do wyboru (wbudowane najpierw). */
+    public List<PlanTemplate> templates() {
+        return plans.findAllTemplates().stream().filter(t -> !t.deleted())
+                .sorted(java.util.Comparator.comparing((PlanTemplate t) -> !t.builtIn()).thenComparing(PlanTemplate::name))
+                .collect(Collectors.toList());
+    }
+
+    public Optional<ActivePlan> activePlan() {
+        return plans.findActivePlan();
+    }
+
+    public Optional<PlanTemplate> findTemplate(String id) {
+        return plans.findTemplate(id);
+    }
+
+    /** Pomocniczo dla UI: trening z biblioteki po id. */
+    public Optional<Workout> findWorkout(String id) {
+        return workouts.findById(id);
     }
 
     /** Pomocniczo dla UI: ćwiczenie po id. */

@@ -1,0 +1,15 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'pl.trening.core.common'
+}
+
+dependencies {
+    api libs.lifecycle.livedata
+    api libs.gson
+    api libs.hilt.android
+    annotationProcessor libs.hilt.compiler
+    api libs.annotation
+}

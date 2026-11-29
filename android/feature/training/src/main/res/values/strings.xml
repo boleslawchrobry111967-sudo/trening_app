@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="training_title">Trening</string>
+    <string name="training_tile_continue">Trening w toku</string>
+    <string name="training_tile_continue_sub">Dotknij, aby kontynuować</string>
+    <string name="training_tile_no_plan">Wybierz plan treningowy</string>
+    <string name="training_tile_today">Dzisiejszy trening</string>
+    <string name="training_tile_rest">Dziś przerwa</string>
+    <string name="training_tile_next">Następny: %1$s, %2$s</string>
+    <string name="training_active_plan">Plan: %1$s</string>
+    <string name="training_choose_plan">Wybierz plan treningowy</string>
+    <string name="training_plans">Plany</string>
+    <string name="training_start_plan_today">%1$s: zacznij od dziś</string>
+    <string name="training_calendar_row">%1$s · %2$s (sesja %3$d)</string>
+    <string name="training_today_prefix">Dziś:</string>
+</resources>

@@ -1,0 +1,42 @@
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.hilt) apply false
+}
+
+// Wspólne ustawienia modułów Androida: Java 17, minSdk 26, desugaring, JUnit 5 (plan.md)
+subprojects {
+    plugins.withId('com.android.application') { configureAndroid(project) }
+    plugins.withId('com.android.library') { configureAndroid(project) }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        // -parameters: Room czyta nazwy parametrów DAO z modułów bibliotek (:id, :exerciseId…)
+        options.compilerArgs += ['-Xlint:deprecation', '-parameters']
+    }
+}
+
+def configureAndroid(Project p) {
+    p.android {
+        compileSdk 35
+        defaultConfig {
+            minSdk 26
+            testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        }
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+            coreLibraryDesugaringEnabled true
+        }
+        testOptions {
+            unitTests.all { useJUnitPlatform() }
+            unitTests.returnDefaultValues = true
+        }
+    }
+    def catalog = p.extensions.getByType(VersionCatalogsExtension).named('libs')
+    p.dependencies {
+        coreLibraryDesugaring catalog.findLibrary('desugar').get()
+        testImplementation platform(catalog.findLibrary('junit-bom').get())
+        testImplementation catalog.findLibrary('junit-jupiter').get()
+        testRuntimeOnly catalog.findLibrary('junit-launcher').get()
+    }
+}

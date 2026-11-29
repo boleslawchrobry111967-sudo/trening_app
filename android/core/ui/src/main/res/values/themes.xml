@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3, domyślnie ciemny (ustawiany w TreningApplication), duże elementy dotykowe (zasada III) -->
+    <style name="Theme.Trening" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/trening_primary</item>
+        <item name="colorSecondary">@color/trening_secondary</item>
+        <item name="materialButtonStyle">@style/Widget.Trening.Button</item>
+    </style>
+
+    <style name="Widget.Trening.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

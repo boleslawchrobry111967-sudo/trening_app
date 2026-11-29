@@ -9,8 +9,8 @@
 ## Logika na PC (bez telefonu)
 
 ```bash
-cd android
-./gradlew :domain:test        # cała logika: progresja, kalendarz, przesuwanie, rekordy, szablony, kopia
+cd domain
+./gradlew test                # cała logika: progresja, kalendarz, przesuwanie, rekordy, szablony, kopia
 ```
 
 Oczekiwane: zielone testy na samym JDK 17 (SC-006).
@@ -25,6 +25,8 @@ cd android
 ```
 
 Oczekiwane: wszystkie testy zielone, APK instaluje się przez `adb install`.
+
+Bez Android SDK: każdy PR buduje APK na GitHubie (workflow `android`), plik do pobrania jest w artefakcie `trening-debug-apk` danego uruchomienia.
 
 ## Scenariusze ręczne (włączony tryb samolotowy)
 

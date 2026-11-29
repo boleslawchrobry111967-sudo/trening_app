@@ -82,7 +82,7 @@ public final class PlanTemplateWriter {
         return new GsonBuilder().setPrettyPrinting().create().toJson(root);
     }
 
-    private static JsonObject progression(Progression progression) {
+    static JsonObject progression(Progression progression) {
         JsonObject p = new JsonObject();
         p.addProperty("type", progression.type().name());
         if (progression instanceof Progression.Table t) {
