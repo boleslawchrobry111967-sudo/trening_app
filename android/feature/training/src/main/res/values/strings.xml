@@ -61,4 +61,11 @@
     <string name="scheduled_start">Rozpocznij ten trening</string>
     <string name="scheduled_move">Przenieś na inny dzień</string>
     <string name="scheduled_edit_hint">Poprawka zostanie przy tej sesji; zmiana maksa jej nie nadpisze.</string>
+
+    <string name="plan_import">Wczytaj plan z pliku JSON</string>
+    <string name="plan_export_hint">Przytrzymaj plan, aby zapisać go do pliku JSON.</string>
+    <string name="plan_imported">Wczytano plan „%1$s”</string>
+    <string name="plan_exported">Plan zapisany do pliku</string>
+    <string name="plan_import_failed">Nie wczytano planu, w pliku są błędy:</string>
+    <string name="plan_file_error">Nie udało się odczytać lub zapisać pliku.</string>
 </resources>

@@ -5,12 +5,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.snackbar.Snackbar;
 import dagger.hilt.android.AndroidEntryPoint;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -31,6 +34,19 @@ public final class TrainingHomeFragment extends Fragment {
 
     private FragmentTrainingHomeBinding binding;
     private TrainingHomeViewModel viewModel;
+    private String exportTemplateId;
+    private final ActivityResultLauncher<String[]> openJson =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null) {
+                    viewModel.importFromFile(uri);
+                }
+            });
+    private final ActivityResultLauncher<String> saveJson =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
+                if (uri != null && exportTemplateId != null) {
+                    viewModel.exportToFile(exportTemplateId, uri);
+                }
+            });
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -44,6 +60,14 @@ public final class TrainingHomeFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(TrainingHomeViewModel.class);
         viewModel.state().observe(getViewLifecycleOwner(), this::render);
         binding.continueSession.setOnClickListener(v -> openSession(null, false));
+        // Storage Access Framework: bez uprawnień do plików, użytkownik sam wybiera plik (T049)
+        binding.importPlan.setOnClickListener(v -> openJson.launch(new String[] {"application/json", "text/*",
+                "application/octet-stream"}));
+        viewModel.notice().observe(getViewLifecycleOwner(), msg -> {
+            if (msg != null) {
+                Snackbar.make(binding.getRoot(), msg, Snackbar.LENGTH_LONG).show();
+            }
+        });
         binding.startFree.setOnClickListener(v -> openSession(null, true));
         binding.openCalendar.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_home_to_calendar));
@@ -105,6 +129,11 @@ public final class TrainingHomeFragment extends Fragment {
                     .inflate(R.layout.item_plan_button, binding.plans, false);
             button.setText(getString(R.string.training_start_plan_today, t.name()));
             button.setOnClickListener(v -> viewModel.activate(t.id()));
+            button.setOnLongClickListener(v -> {
+                exportTemplateId = t.id();
+                saveJson.launch(t.name().replaceAll("[^\\p{L}\\p{N}]+", "_") + ".json");
+                return true;
+            });
             binding.plans.addView(button);
         }
     }
