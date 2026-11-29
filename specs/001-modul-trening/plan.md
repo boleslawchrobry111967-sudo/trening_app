@@ -6,7 +6,9 @@
 
 ## Summary
 
-Natywna aplikacja na Androida w **Javie**, działająca w pełni offline. Dane w lokalnej bazie
+Natywna aplikacja na Androida w **Javie**, działająca w pełni offline. Cała logika leży w module
+`domain` w czystej Javie (zasada VII), który działa i jest testowany na PC, a później posłuży
+serwerowi Spring Boot z REST API ([contracts/rest-api.md](./contracts/rest-api.md)). Dane w lokalnej bazie
 Room (SQLite), interfejs na widokach XML z Material Components, architektura MVVM.
 Kod podzielony na moduły Gradle: rdzeń (`core:*`) i moduł funkcjonalny `feature:training`,
 tak aby kolejne moduły (np. dieta) dało się dodać bez zmian w module Trening.
@@ -24,11 +26,11 @@ Szczegóły decyzji: [research.md](./research.md).
 
 **Storage**: Room (SQLite) na urządzeniu; eksport/import kopii jako plik JSON (Storage Access Framework)
 
-**Testing**: JUnit 5 (testy jednostkowe logiki: 1RM, objętość, rekordy, import/eksport), testy instrumentalne Room (AndroidX Test + JUnit 4, wymagane przez runner Androida), Espresso dla kluczowych ścieżek UI
+**Testing**: JUnit 5 na PC dla całego modułu `domain` (progresja, harmonogram, 1RM, rekordy, szablony, kopia zapasowa; repozytoria w pamięci), testy instrumentalne Room (AndroidX Test + JUnit 4, wymagane przez runner Androida), Espresso dla kluczowych ścieżek UI
 
 **Target Platform**: Android 8.0+ (minSdk 26), targetSdk aktualny wymagany przez Google Play
 
-**Project Type**: mobile-app (Android, wielomodułowy Gradle); backend Spring Boot dopiero w etapie 2
+**Project Type**: mobile-app (Android, wielomodułowy Gradle) + biblioteka `domain` w czystej Javie 17; backend Spring Boot z REST API na tym samym `domain` w etapie 2
 
 **Performance Goals**: zimny start < 2 s; zapis serii bez odczuwalnego opóźnienia (zapis do bazy poza wątkiem UI, < 100 ms)
 
@@ -48,6 +50,7 @@ Szczegóły decyzji: [research.md](./research.md).
 | IV. Prywatność i własność danych | Dane tylko lokalnie, pełny eksport/import ([format kopii](./contracts/backup-format.md)) | ✅ |
 | V. Gotowość na synchronizację | Każda encja: `id` UUID, `updatedAt`, `deleted` ([model danych](./data-model.md)) | ✅ |
 | VI. Prostota i etapowanie | Bez serwera, bez kont, bez Kotlina i Compose; jedna biblioteka na potrzebę | ✅ |
+| VII. Rdzeń niezależny od platformy | Moduł `domain` bez Androida; porty repozytoriów, adaptery Room w `feature:training`; testy `domain` na PC | ✅ |
 
 Po fazie 1 (projekt): wynik bez zmian, brak naruszeń do uzasadnienia.
 
@@ -72,34 +75,48 @@ specs/001-modul-trening/
 ### Source Code (repository root)
 
 ```text
-android/
-├── settings.gradle
+domain/                                # czysta Java 17 (java-library), bez Androida i Springa
 ├── build.gradle
-├── gradle/libs.versions.toml          # wersje bibliotek w jednym miejscu
+└── src/
+    ├── main/java/pl/trening/domain/
+    │   ├── common/                    # SyncEntity, Ids, jednostki, Clock, ProfileRepository
+    │   ├── backup/                    # format kopii zapasowej, walidacja, scalanie
+    │   └── training/
+    │       ├── model/                 # obiekty domenowe (Workout, PlanTemplate, ScheduledWorkout, PlannedSet…)
+    │       ├── port/                  # interfejsy repozytoriów (WorkoutRepository, ScheduleRepository…)
+    │       ├── progression/           # ProgressionEngine (TABLE / LINEAR / PERCENT)
+    │       ├── schedule/              # ScheduleEngine (cykl, przesuwanie)
+    │       ├── plan/                  # parser i zapis szablonów JSON
+    │       ├── stats/                 # 1RM, objętość, rekordy, podsumowanie sesji
+    │       └── usecase/               # przypadki użycia = przyszłe endpointy REST
+    └── test/java/pl/trening/domain/   # JUnit 5 na PC, repozytoria w pamięci
+android/
+├── settings.gradle                    # include ':domain' z katalogu ../domain
+├── build.gradle
+├── gradle/libs.versions.toml
 ├── app/                               # Application, Hilt, nawigacja, pulpit z kafelkami
-│   └── src/main/java/pl/trening/app/
 ├── core/
-│   ├── common/                        # FeatureModule, jednostki, czas, UUID
+│   ├── common/                        # FeatureModule (Android: LiveData, zasoby)
 │   ├── database/                      # AppDatabase (Room), migracje
-│   ├── backup/                        # eksport/import JSON
+│   ├── backup/                        # Storage Access Framework → domain.backup
 │   └── ui/                            # motyw (ciemny), wspólne komponenty
 └── feature/
     └── training/
         ├── src/main/java/pl/trening/feature/training/
-        │   ├── data/                  # encje, DAO, repozytoria
-        │   ├── domain/                # obliczenia: 1RM, objętość, rekordy, ProgressionEngine, ScheduleEngine
-        │   ├── ui/                    # fragmenty, ViewModele, adaptery
+        │   ├── data/                  # encje Room, DAO, adaptery portów z domain
+        │   ├── ui/                    # fragmenty, ViewModele (wołają usecase z domain)
+        │   ├── schedule/              # WorkManager: dzienne przesuwanie
         │   └── timer/                 # minutnik przerwy (foreground service)
-        ├── src/test/                  # JUnit 5
         └── src/androidTest/           # Room + Espresso
+backend/                               # etap 2 (lub wcześniej, wg decyzji): Spring Boot 3 + REST na domain
 ```
 
-Backend (etap 2) powstanie później w katalogu `backend/` (Java 21 + Spring Boot 3) i nie
-jest częścią tego planu.
-
-**Structure Decision**: aplikacja w katalogu `android/` jako projekt Gradle z modułami
-`app`, `core:common`, `core:database`, `core:backup`, `core:ui`, `feature:training`.
-Katalog główny repozytorium zostaje na dokumentację, specyfikacje i przyszły `backend/`.
+**Structure Decision**: logika w osobnym projekcie Gradle `domain/` (czysta Java), dołączanym
+do `android/` i w przyszłości do `backend/` przez `settings.gradle`
+(`include ':domain'; project(':domain').projectDir = file('../domain')`). Aplikacja Android
+w `android/` z modułami `app`, `core:*`, `feature:training`. Uruchamianie na PC: testy
+`domain` przez `./gradlew :domain:test`, aplikacja na emulatorze Androida
+([research.md](./research.md), punkt 17).
 
 ## Complexity Tracking
 

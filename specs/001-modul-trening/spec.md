@@ -28,6 +28,7 @@ przyjaciół; trening to pierwszy moduł platformy modułowej.
 - Q: Co, jeśli użytkownik zrobi mniej, niż zaplanowano? → A: Przy odhaczaniu wpisuje faktyczne wykonanie; kolejne sesje planu pozostają bez zmian.
 - Q: Czy serie jednego ćwiczenia są jednakowe? → A: Nie, każda seria może mieć inne powtórzenia, ciężar i RIR (rozgrzewka, piramida).
 - Q: Jaką miarą intensywności posługujemy się przy seriach? → A: RIR (powtórzenia w zapasie), zamiast RPE.
+- Q: Czy aplikacja ma w przyszłości działać jako REST API i dać się uruchamiać na PC? → A: Tak: logika ma być napisana tak, by później wystawić ją jako REST API używalne w wielu miejscach, oraz testowana i uruchamiana na PC.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -169,6 +170,8 @@ i sprawdzić, że historia, treningi, plany z kalendarzem i własne ćwiczenia s
 - **FR-015**: W wersji 1 nie ma żadnego współdzielenia danych między użytkownikami; każdy użytkownik ma tylko własne dane na swoim telefonie. Funkcje dla grupy przyjaciół są poza zakresem MVP (etap 2).
 - **FR-016**: Wersja 1 działa bez serwera i bez kont użytkowników. Backend Spring Boot (konta, synchronizacja) powstaje w etapie 2. Dane jednego użytkownika są na jednym telefonie; dostęp z kilku urządzeń i synchronizacja są poza zakresem v1, a przeniesienie danych odbywa się przez kopię zapasową (FR-012).
 - **FR-017**: Wersja 1 jest dostarczana przyjaciołom jako podpisany plik APK instalowany ręcznie; aktualizacja nie może kasować danych użytkownika. Przejście na zamknięte testy Google Play nastąpi po ustabilizowaniu aplikacji.
+- **FR-018**: Cała logika modułu (plany, progresja, harmonogram, sesje, statystyki, szablony, kopia zapasowa) MUST działać niezależnie od Androida i dać się uruchomić oraz przetestować na PC (constitution.md, zasada VII).
+- **FR-019**: Operacje modułu MUST być zaprojektowane jako przypadki użycia, które da się bez zmian logiki wystawić jako REST API ([contracts/rest-api.md](./contracts/rest-api.md)); samo REST API powstaje w etapie 2, chyba że Bolesław zdecyduje o lokalnym serwerze na PC wcześniej.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -195,6 +198,7 @@ Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytu
 - **SC-003**: 100% funkcji modułu Trening działa w trybie samolotowym.
 - **SC-004**: Eksport i import kopii odtwarza 100% danych (sesje, serie, treningi, plany, kalendarz, własne ćwiczenia).
 - **SC-005**: Minutnik przerwy powiadamia o końcu przerwy z dokładnością do 2 s przy zgaszonym ekranie.
+- **SC-006**: Wszystkie testy logiki przechodzą na PC poleceniem `./gradlew :domain:test` bez emulatora i telefonu.
 
 ## Assumptions
 
