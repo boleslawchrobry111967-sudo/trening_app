@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_training"
+    app:startDestination="@id/trainingHomeFragment">
+
+    <fragment
+        android:id="@+id/trainingHomeFragment"
+        android:name="pl.trening.feature.training.ui.TrainingHomeFragment"
+        android:label="@string/training_title" />
+</navigation>

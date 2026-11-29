@@ -4,12 +4,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import pl.trening.domain.training.model.Equipment;
 import pl.trening.domain.training.model.Exercise;
 import pl.trening.domain.training.model.ExerciseType;
@@ -39,7 +41,7 @@ public final class BuiltInCatalog {
     }
 
     public static List<String> planTemplatesJson() {
-        return PLAN_RESOURCES.stream().map(BuiltInCatalog::read).toList();
+        return PLAN_RESOURCES.stream().map(BuiltInCatalog::read).collect(Collectors.toList());
     }
 
     static String read(String name) {
@@ -47,7 +49,14 @@ public final class BuiltInCatalog {
             if (in == null) {
                 throw new IllegalStateException("Brak zasobu " + name);
             }
-            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            // bez InputStream.readAllBytes(): na Androidzie dopiero od API 33
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                out.write(buf, 0, n);
+            }
+            return out.toString(StandardCharsets.UTF_8.name());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

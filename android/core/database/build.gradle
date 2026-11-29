@@ -1,0 +1,13 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'pl.trening.core.database'
+}
+
+dependencies {
+    api project(':core:common')
+    api project(':domain')
+    api libs.room.runtime
+}

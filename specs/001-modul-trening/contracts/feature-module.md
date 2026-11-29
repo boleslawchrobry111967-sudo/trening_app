@@ -8,6 +8,9 @@ public interface FeatureModule {
     /** Stały identyfikator, np. "training". Klucz sekcji w pliku kopii. */
     String id();
 
+    /** Przygotowanie przy starcie aplikacji (dane wbudowane, prace w tle); poza wątkiem UI. */
+    default void onAppStart() {}
+
     /** Kafelek na pulpicie; null, gdy moduł nie ma nic do pokazania. */
     LiveData<DashboardTile> dashboardTile();
 
@@ -39,3 +42,9 @@ nowy moduł Gradle + jedna linia zależności w `app/build.gradle`.
 - `feature:*` → `core:*` (dozwolone)
 - `feature:*` → `feature:*` (zabronione; wymiana danych przez interfejsy w `core:common`)
 - `app` → wszystkie moduły
+
+## Baza danych
+
+Jedna baza Room (`AppDatabase`) leży w `app`, bo tylko `app` zna wszystkie moduły. Moduł dostarcza
+encje i DAO, a `app` rejestruje je w `@Database` i udostępnia DAO przez Hilt. Rdzeń (`core:database`)
+daje `TransactionRunner` (jedna transakcja na import) i profil użytkownika.

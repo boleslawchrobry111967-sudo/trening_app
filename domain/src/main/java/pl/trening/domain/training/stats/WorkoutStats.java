@@ -3,6 +3,7 @@ package pl.trening.domain.training.stats;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.function.Function;
 import pl.trening.domain.training.model.WorkoutSet;
@@ -57,7 +58,7 @@ public final class WorkoutStats {
         }
         byExercise.forEach((exerciseId, sets) -> {
             List<WorkoutSet> previous = previousSetsByExercise.apply(exerciseId).stream()
-                    .filter(p -> !p.sessionId().equals(sets.get(0).sessionId())).toList();
+                    .filter(p -> !p.sessionId().equals(sets.get(0).sessionId())).collect(Collectors.toList());
             if (previous.isEmpty()) {
                 return;
             }

@@ -12,3 +12,4 @@
 - Implementacja ruszyła 2026-11-29 (zgoda Bolesława). Kolejność: najpierw `domain` (testy na PC), potem Android. Nowe pomysły Bolesława dopisuj do spec przed kodem.
 - Zadania: `specs/001-modul-trening/tasks.md` (T001–T073, MVP = T001–T052).
 - Testy logiki: `cd domain && ./gradlew test` (CI: `.github/workflows/domain.yml`). Wbudowane ćwiczenia i szablony planów: `domain/src/main/resources/pl/trening/domain/builtin/`.
+- Android: `cd android && ./gradlew test assembleDebug` (CI: `.github/workflows/android.yml`, APK w artefakcie `trening-debug-apk`). `AppDatabase` w `app`, encje i DAO w modułach, adaptery Room w `feature/training/.../data/`.

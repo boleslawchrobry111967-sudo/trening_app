@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="pl.trening.app.dashboard.DashboardFragment"
+        android:label="@string/app_name" />
+
+    <!-- Grafy modułów; kafelek nawiguje do id grafu z FeatureModule.navigationGraphId() -->
+    <include app:graph="@navigation/nav_training" />
+</navigation>

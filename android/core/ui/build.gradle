@@ -1,0 +1,15 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'pl.trening.core.ui'
+}
+
+dependencies {
+    api libs.appcompat
+    api libs.material
+    api libs.fragment
+    api libs.recyclerview
+    api libs.constraintlayout
+}
