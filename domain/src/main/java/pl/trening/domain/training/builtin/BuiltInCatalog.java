@@ -24,11 +24,12 @@ import pl.trening.domain.training.model.MuscleGroup;
 public final class BuiltInCatalog {
     /**
      * Wersja wbudowanych szablonów. Zwiększ przy każdej zmianie plików plan_*.json, żeby zainstalowana
-     * aplikacja podmieniła stare szablony (2: główne boje w % maksa, FR-006e).
+     * aplikacja podmieniła stare szablony (2: główne boje w % maksa, FR-006e; 3: plan 6-4-2-5-3-1).
      */
-    public static final int PLAN_VERSION = 2;
+    public static final int PLAN_VERSION = 3;
 
-    public static final List<String> PLAN_RESOURCES = List.of("plan_push_pull.json", "plan_5x5.json", "plan_531.json");
+    public static final List<String> PLAN_RESOURCES = List.of("plan_push_pull.json", "plan_5x5.json", "plan_531.json",
+            "plan_642531.json");
     private static final String BASE = "/pl/trening/domain/builtin/";
 
     private BuiltInCatalog() {}

@@ -1,0 +1,770 @@
+{
+  "format": "trening-plan",
+  "formatVersion": 1,
+  "name": "6-4-2-5-3-1",
+  "description": "Metoda Charlesa Poliquina, 6 tygodni. Tydz. 1: 6RM z lekkim zapasem; 2: 4RM + seria 80% na 5–10; 3: 2RM + 80% na 5–10 i 60% na 10–15; 4: 5 powt. ciężarem z tyg. 2 + 80% i 60%; 5: 3 powt. ciężarem z tyg. 3 + 80% (tapering, bez 60%); 6: nowy 1RM (rampa, bez serii dodatkowych). RM liczone jako % maksa: 6RM≈85%, 4RM≈90%, 2RM≈95%. Supersety: pon. D1–D2, pt. A1–A2, B1–B2, C1–C2. Po tygodniu 6 wybierz plan ponownie i wpisz nowe maksy.",
+  "trainingMaxes": {
+    "incline-bench-press": 90,
+    "barbell-row": 90,
+    "pause-squat": 110,
+    "romanian-deadlift": 120,
+    "overhead-press": 60,
+    "pull-up": 20
+  },
+  "cycle": [
+    "A",
+    "REST",
+    "B",
+    "REST",
+    "C",
+    "REST",
+    "REST"
+  ],
+  "durationCycles": 6,
+  "onEnd": {
+    "action": "REPEAT"
+  },
+  "workouts": {
+    "A": {
+      "name": "Poniedziałek",
+      "exercises": [
+        {
+          "exercise": "incline-bench-press",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "barbell-row",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "shoulder-external-rotation",
+          "restSec": 60,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 5
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "dumbbell-fly",
+          "restSec": 30,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "dumbbell-pullover",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "B": {
+      "name": "Środa",
+      "exercises": [
+        {
+          "exercise": "pause-squat",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "romanian-deadlift",
+          "restSec": 180,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "poliquin-step-up",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 15,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "single-leg-curl",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 7,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "C": {
+      "name": "Piątek",
+      "exercises": [
+        {
+          "exercise": "overhead-press",
+          "restSec": 60,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "pull-up",
+          "restSec": 120,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 6,
+                    "percent": 85,
+                    "rir": 1
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 4,
+                    "percent": 90,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 2,
+                    "percent": 95,
+                    "rir": 0
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 57,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 5,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 54,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 95,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 76,
+                    "rir": 2
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 1,
+                    "percent": 100,
+                    "rir": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "dips",
+          "restSec": 30,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "incline-dumbbell-curl",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 10,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 3
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "kimura-raise",
+          "restSec": 30,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 8,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 4
+              }
+            ]
+          }
+        },
+        {
+          "exercise": "powell-raise",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              {
+                "sets": [
+                  {
+                    "reps": 8,
+                    "rir": 2
+                  }
+                ],
+                "repeatSets": 4
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -163,7 +163,7 @@ i sprawdzić, że historia, treningi, plany z kalendarzem i własne ćwiczenia s
 - **FR-006a**: System MUST obsługiwać progresję ćwiczenia w trzech typach: tabela sesja po sesji, progresja liniowa (stały przyrost na sesję), progresja procentowa od maksa treningowego; każda wyliczona wartość może być ręcznie poprawiona, a poprawka nie jest nadpisywana przy przeliczeniu.
 - **FR-006b**: Users MUST be able to wybrać plan i datę startu; system rozpisuje treningi w kalendarzu z konkretnymi seriami na każdą sesję.
 - **FR-006c**: System MUST przesuwać cały harmonogram o dzień, gdy zaplanowany trening nie został wykonany, z zachowaniem kolejności i przerw; Users MUST be able to ręcznie przenieść trening na inny dzień.
-- **FR-006d**: System MUST wczytywać i zapisywać szablony planów w formacie JSON (contracts/plan-template-format.md) i zawierać wbudowane szablony przykładowe (Push Pull, 5x5, 5/3/1).
+- **FR-006d**: System MUST wczytywać i zapisywać szablony planów w formacie JSON (contracts/plan-template-format.md) i zawierać wbudowane szablony przykładowe (Push Pull, 5x5, 5/3/1, 6-4-2-5-3-1 Poliquina).
 - **FR-006e**: Po wyborze planu System MUST poprowadzić użytkownika przez wprowadzenie: maksy treningowe głównych bojów planu (podpowiedziane z poprzednich maksów albo z szablonu) i data startu; dopiero potem plan trafia do kalendarza. Zmiana maksa później przelicza tylko przyszłe, niepoprawione ręcznie serie.
 - **FR-006f**: Lista najbliższych treningów na ekranie modułu MUST być domyślnie zwinięta pod przyciskiem „Kalendarz” i rozwijana dotknięciem.
 - **FR-007**: Users MUST be able to rozpocząć trening z kalendarza lub od zera, odhaczać serie i ćwiczenia, wpisywać faktyczne wykonanie (powtórzenia, ciężar lub czas, RIR, notatka) i odhaczyć cały trening.

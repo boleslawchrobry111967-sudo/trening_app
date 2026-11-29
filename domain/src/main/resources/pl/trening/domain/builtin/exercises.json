@@ -28,5 +28,14 @@
   {"id": "6a1f0d1e-0001-4000-8000-000000000027", "key": "plank", "name": "Deska", "muscleGroup": "CORE", "equipment": "BODYWEIGHT", "type": "TIME"},
   {"id": "6a1f0d1e-0001-4000-8000-000000000028", "key": "hanging-leg-raise", "name": "Unoszenie nóg w zwisie", "muscleGroup": "CORE", "equipment": "BODYWEIGHT", "type": "BODYWEIGHT"},
   {"id": "6a1f0d1e-0001-4000-8000-000000000029", "key": "ab-wheel", "name": "Rolowanie kółkiem", "muscleGroup": "CORE", "equipment": "OTHER", "type": "BODYWEIGHT"},
-  {"id": "6a1f0d1e-0001-4000-8000-000000000030", "key": "kettlebell-swing", "name": "Swing z kettlebell", "muscleGroup": "FULL_BODY", "equipment": "KETTLEBELL", "type": "WEIGHT"}
+  {"id": "6a1f0d1e-0001-4000-8000-000000000030", "key": "kettlebell-swing", "name": "Swing z kettlebell", "muscleGroup": "FULL_BODY", "equipment": "KETTLEBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000031", "key": "shoulder-external-rotation", "name": "Rotacje zewnętrzne barków", "muscleGroup": "SHOULDERS", "equipment": "DUMBBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000032", "key": "dumbbell-fly", "name": "Rozpiętki z hantlami", "muscleGroup": "CHEST", "equipment": "DUMBBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000033", "key": "dumbbell-pullover", "name": "Przenoszenie hantla leżąc (pullover)", "muscleGroup": "CHEST", "equipment": "DUMBBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000034", "key": "pause-squat", "name": "Przysiad high bar z pauzą", "muscleGroup": "LEGS", "equipment": "BARBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000035", "key": "poliquin-step-up", "name": "Poliquin step-up", "muscleGroup": "LEGS", "equipment": "BODYWEIGHT", "type": "BODYWEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000036", "key": "single-leg-curl", "name": "Uginanie nogi pojedynczo", "muscleGroup": "LEGS", "equipment": "MACHINE", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000037", "key": "incline-dumbbell-curl", "name": "Uginanie ramion na ławce skośnej", "muscleGroup": "ARMS", "equipment": "DUMBBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000038", "key": "kimura-raise", "name": "Kimura raise", "muscleGroup": "SHOULDERS", "equipment": "DUMBBELL", "type": "WEIGHT"},
+  {"id": "6a1f0d1e-0001-4000-8000-000000000039", "key": "powell-raise", "name": "Powell raise", "muscleGroup": "SHOULDERS", "equipment": "DUMBBELL", "type": "WEIGHT"}
 ]

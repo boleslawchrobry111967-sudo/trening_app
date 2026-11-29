@@ -54,6 +54,9 @@ public final class TrainingSetup {
             if (planDao.countBuiltIn() == 0) {
                 BuiltInCatalog.planTemplatesJson().forEach(json -> plans.importTemplate(json, true));
             } else if (installed < BuiltInCatalog.PLAN_VERSION) {
+                // Nowe ćwiczenia wbudowane (np. do planu 6-4-2-5-3-1) przed wczytaniem szablonów
+                BuiltInCatalog.exercises().stream().filter(e -> exercises.findById(e.id()).isEmpty())
+                        .forEach(exercises::save);
                 // Nowsze wbudowane szablony: stare ukryte (soft delete), trwający plan działa dalej na starym
                 long now = clock.nowMillis();
                 for (PlanTemplate t : planRepository.findAllTemplates()) {
