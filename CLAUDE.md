@@ -6,4 +6,4 @@
 - Rozstrzygnięte 2026-11-29: brak współdzielenia w v1, Spring Boot w etapie 2, jeden telefon na użytkownika,
   dystrybucja APK a później Google Play, aplikacja Android w Javie 17 (widoki XML, Room, Hilt, MVVM).
 - Kod aplikacji w `android/` (moduły `app`, `core:*`, `feature:training`); `feature:*` nie zależą od siebie.
-- Następny krok: `/speckit-tasks`.
+- Zadania: `specs/001-modul-trening/tasks.md` (T001–T060). Następny krok: `/speckit-implement`, zaczynając od MVP (T001–T029).
