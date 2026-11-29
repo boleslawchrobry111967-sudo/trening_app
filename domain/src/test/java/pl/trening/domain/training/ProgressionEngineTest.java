@@ -66,6 +66,22 @@ class ProgressionEngineTest {
     }
 
     @Test
+    void tableAndLinearCanUsePercentOfMax() {
+        Progression table = new Progression.Table(List.of(
+                new SessionSpec(List.of(new SetSpec(6, null, null, 83.0, 2, false))),
+                new SessionSpec(List.of(new SetSpec(4, null, null, 87.5, 1, false)))));
+        assertEquals(100.0, engine.resolve(table, 1, 0, 120.0).get(0).weightKg(), "83% × 120 = 99,6 → 100");
+        assertEquals(105.0, engine.resolve(table, 2, 0, 120.0).get(0).weightKg());
+        assertEquals(107.5, engine.resolve(table, 2, 2.5, 120.0).get(0).weightKg(), "+2,5 kg w kolejnej rundzie");
+
+        Progression linear = new Progression.Linear(
+                new SessionSpec(List.of(new SetSpec(5, null, null, 75.0, null, false))), 2.5, 1);
+        assertEquals(75.0, engine.resolve(linear, 1, 0, 100.0).get(0).weightKg());
+        assertEquals(80.0, engine.resolve(linear, 3, 0, 100.0).get(0).weightKg());
+        assertThrows(ValidationException.class, () -> engine.resolve(linear, 1, 0, null));
+    }
+
+    @Test
     void percentWithoutTrainingMaxFails() {
         Progression.Percent wave = new Progression.Percent(List.of(
                 new SessionSpec(List.of(SetSpec.percent(5, 65, false)))), 2.5);

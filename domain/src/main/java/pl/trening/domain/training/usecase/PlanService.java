@@ -100,7 +100,7 @@ public final class PlanService {
                 continue;
             }
             for (WorkoutExercise we : workout(slot.workoutId()).exercises()) {
-                if (!out.containsKey(we.exerciseId()) && usesPercent(we.progression())) {
+                if (!out.containsKey(we.exerciseId()) && we.progression().usesTrainingMax()) {
                     String name = exercises.findById(we.exerciseId()).map(Exercise::name).orElse("?");
                     Double max = plans.findTrainingMax(we.exerciseId()).map(TrainingMax::weightKg).orElse(null);
                     out.put(we.exerciseId(), new MainLift(we.exerciseId(), name, max));
@@ -108,20 +108,6 @@ public final class PlanService {
             }
         }
         return new ArrayList<>(out.values());
-    }
-
-    private static boolean usesPercent(Progression p) {
-        List<SessionSpec> sessions;
-        if (p instanceof Progression.Percent pc) {
-            return true;
-        } else if (p instanceof Progression.Table t) {
-            sessions = t.sessions();
-        } else if (p instanceof Progression.Linear l) {
-            sessions = List.of(l.start());
-        } else {
-            return false;
-        }
-        return sessions.stream().flatMap(s -> s.sets().stream()).anyMatch(set -> set.percent() != null);
     }
 
     /**

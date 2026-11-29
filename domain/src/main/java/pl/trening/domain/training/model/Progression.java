@@ -7,6 +7,16 @@ public sealed interface Progression {
 
     ProgressionType type();
 
+    /** Czy ciężary liczone są od maksa treningowego (progresja PERCENT albo serie z {@code percent}). */
+    default boolean usesTrainingMax() {
+        if (this instanceof Percent) {
+            return true;
+        }
+        java.util.List<SessionSpec> sessions = this instanceof Table t ? t.sessions()
+                : this instanceof Linear l ? java.util.List.of(l.start()) : java.util.List.of();
+        return sessions.stream().flatMap(s -> s.sets().stream()).anyMatch(set -> set.percent() != null);
+    }
+
     /** Tabela sesja po sesji (A1, A2…); po końcu tabela zaczyna się od początku. */
     record Table(List<SessionSpec> sessions) implements Progression {
         public Table {

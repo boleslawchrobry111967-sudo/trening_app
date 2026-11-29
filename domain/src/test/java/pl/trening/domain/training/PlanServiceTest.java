@@ -89,7 +89,7 @@ class PlanServiceTest {
                 .filter(p -> p.exerciseId().equals(squat)).findFirst().orElseThrow();
         assertEquals(140.0, repos.plans.findTrainingMax(squat).orElseThrow().weightKg());
         assertTrue(firstSquat.weightKg() > 80, "ciężar liczony od nowego maksa 140 kg, nie od 100");
-        assertEquals(1, service.mainLifts(pushPull.id()).size(), "Push Pull: tylko wiosłowanie w %");
+        assertEquals(4, service.mainLifts(pushPull.id()).size(), "Push Pull: wyciskanie, OHP, martwy, wiosłowanie");
     }
 
     @Test
