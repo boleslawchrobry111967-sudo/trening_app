@@ -119,3 +119,29 @@ Decyzje techniczne dla planu. Każda: decyzja, uzasadnienie, rozważane alternat
   przez Storage Access Framework i z zasobów (szablony wbudowane), serializacja Gson.
 - **Uzasadnienie:** prośba Bolesława o konfigurację zaciąganą z JSON; ten sam format do
   udostępniania planów przyjaciołom plikiem w przyszłości.
+
+## 16. Rdzeń w czystej Javie i przyszłe REST API
+
+- **Decyzja:** architektura portów i adapterów. Moduł `domain` (czysta Java 17) zawiera model,
+  silniki (progresja, harmonogram, statystyki), parser szablonów, logikę kopii zapasowej
+  i przypadki użycia (`usecase/`), a dostęp do danych przez interfejsy w `port/`.
+  Android implementuje porty na Room, a serwer Spring Boot (etap 2) na JPA. Przypadki użycia
+  przyjmują i zwracają proste obiekty (rekordy Javy), które REST wystawia jako JSON
+  ([contracts/rest-api.md](./contracts/rest-api.md)).
+- **Uzasadnienie:** prośba Bolesława o REST API „do wykorzystania w wielu miejscach” i o
+  testy na PC; logika pisana raz działa na telefonie i na serwerze; testy bez emulatora są
+  szybkie.
+- **Koszt:** osobne klasy domenowe i encje Room oraz mapowanie między nimi; trochę więcej kodu
+  na starcie.
+- **Alternatywy:** logika w ViewModelach / DAO Androida (szybciej na start, ale nie do użycia
+  na serwerze ani na PC); Kotlin Multiplatform (odrzucony razem z Kotlinem).
+- **Do pilnowania:** `domain` nie może używać `java.time` ponad to, co daje desugaring na API 26,
+  ani bibliotek z refleksją niedziałającą na Androidzie; JSON w `domain` przez Gson.
+
+## 17. Uruchamianie i testowanie na PC
+
+- **Decyzja:** `./gradlew :domain:test` uruchamia całą logikę na PC (JDK 17), z repozytoriami
+  w pamięci; aplikacja Android uruchamiana na emulatorze w Android Studio. Serwer REST na PC
+  powstaje dopiero w etapie 2 (decyzja Bolesława z 2026-11-29).
+- **Alternatywy:** osobna aplikacja desktopowa (Swing/JavaFX), odrzucona: dodatkowy interfejs
+  do utrzymania, a REST + przeglądarka lub Postman da ten sam efekt.

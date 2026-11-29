@@ -2,8 +2,18 @@
 
 ## Wymagania
 
-- JDK 17, Android SDK (API 26+), Android Studio lub sam Gradle
-- Telefon z Androidem 8.0+ lub emulator
+- JDK 17 (wystarczy do testów logiki na PC)
+- Android SDK (API 26+), Android Studio lub sam Gradle
+- Telefon z Androidem 8.0+ lub emulator Androida na PC
+
+## Logika na PC (bez telefonu)
+
+```bash
+cd android
+./gradlew :domain:test        # cała logika: progresja, kalendarz, przesuwanie, rekordy, szablony, kopia
+```
+
+Oczekiwane: zielone testy na samym JDK 17 (SC-006).
 
 ## Budowanie i testy
 

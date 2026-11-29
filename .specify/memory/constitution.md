@@ -1,5 +1,7 @@
 <!--
 Sync Impact Report
+- Version: 1.0.2 → 1.1.0 (MINOR, 2026-11-29): nowa zasada VII „Rdzeń niezależny od platformy”
+  (logika w czystej Javie, przyszłe REST API, uruchamianie i testy na PC).
 - Version: 1.0.1 → 1.0.2 (PATCH, 2026-11-29): rozstrzygnięto P3, aplikacja Android w Javie.
 - Version: 1.0.0 → 1.0.1 (PATCH, 2026-11-29): rozstrzygnięto P1, P2, P4, P6 w /speckit-clarify
   (brak współdzielenia w v1, Spring w etapie 2, jeden telefon, APK potem Google Play).
@@ -58,6 +60,20 @@ Najpierw działająca aplikacja offline (etap 1), potem serwer (etap 2), gdy poj
 realna potrzeba (wspólne dane, kilka urządzeń). Nie budujemy na zapas: każda
 dodatkowa warstwa, biblioteka lub usługa musi wynikać z wymagania w specyfikacji.
 
+### VII. Rdzeń niezależny od platformy
+
+Cała logika biznesowa (plany, progresja, harmonogram i przesuwanie, rekordy, obliczenia,
+szablony JSON, walidacja) MUSI leżeć w module `domain` w czystej Javie, bez zależności od
+Androida, Room ani Springa. Dostęp do danych odbywa się przez interfejsy (porty) zdefiniowane
+w `domain`; Android (Room) i w przyszłości serwer (Spring Boot + JPA) dostarczają ich
+implementacje. Operacje udostępniane są jako przypadki użycia z prostymi obiektami
+wejścia/wyjścia, które da się 1:1 wystawić jako REST API.
+- `domain` MUSI się budować i przechodzić testy na PC (`gradlew test`), bez emulatora.
+- Kod Androida zawiera tylko interfejs użytkownika, adaptery bazy i usługi systemowe.
+
+**Uzasadnienie:** Bolesław chce w przyszłości REST API używalne w wielu miejscach oraz
+testowanie i uruchamianie na PC.
+
 ## Ograniczenia techniczne
 
 - **Platforma:** tylko Android, minimalnie Android 8.0 (API 26). iOS i wersja
@@ -88,10 +104,10 @@ dodatkowa warstwa, biblioteka lub usługa musi wynikać z wymagania w specyfikac
 ## Governance
 
 Konstytucja ma pierwszeństwo przed innymi ustaleniami. Każdy plan
-(`/speckit-plan`) MUSI zawierać sprawdzenie zgodności z zasadami I–VI, a odstępstwa
+(`/speckit-plan`) MUSI zawierać sprawdzenie zgodności z zasadami I–VII, a odstępstwa
 muszą być opisane i uzasadnione. Zmiana konstytucji wymaga zgody właściciela
 projektu (Bolesław), podbicia wersji (MAJOR: usunięcie lub zmiana zasady,
 MINOR: nowa zasada lub sekcja, PATCH: doprecyzowania) i wpisu w raporcie zmian
 na początku pliku.
 
-**Version**: 1.0.2 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
