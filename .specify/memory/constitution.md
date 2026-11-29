@@ -1,6 +1,9 @@
 <!--
 Sync Impact Report
-- Version: (szablon) → 1.0.0
+- Version: 1.0.0 → 1.0.1 (PATCH, 2026-11-29): rozstrzygnięto P1, P2, P4, P6 w /speckit-clarify
+  (brak współdzielenia w v1, Spring w etapie 2, jeden telefon, APK potem Google Play).
+  Otwarte pozostaje P3 (Java/Kotlin) do decyzji w /speckit-plan.
+- Poprzednio: (szablon) → 1.0.0
 - Dodane zasady: I–VI (pierwsza ratyfikacja)
 - Źródło: docs/zalozenia-aplikacji-treningowej.md v0.2
 - Otwarte kwestie odłożone: P1 (współdzielenie), P2 (Spring w v1), P3 (Java/Kotlin), P4 (dystrybucja)
@@ -62,11 +65,12 @@ dodatkowa warstwa, biblioteka lub usługa musi wynikać z wymagania w specyfikac
   (**otwarte pytanie P3**), baza lokalna Room (SQLite), architektura MVVM,
   budowanie Gradle wieloprojektowe.
 - **Backend (etap 2):** Java 21 + Spring Boot 3, PostgreSQL, Flyway. Spring działa
-  wyłącznie po stronie serwera, nigdy na telefonie. Czy Spring wchodzi już w v1, to
-  **otwarte pytanie P2**.
+  wyłącznie po stronie serwera, nigdy na telefonie. Spring Boot powstaje dopiero w
+  etapie 2; wersja 1 nie ma serwera ani kont.
 - **Użytkownicy:** mała zamknięta grupa (kilka–kilkanaście osób), bez publicznej
-  dystrybucji. Sposób dystrybucji (APK czy zamknięte testy Google Play) to
-  **otwarte pytanie P4**.
+  dystrybucji. Każdy użytkownik ma własne dane na jednym telefonie,
+  bez współdzielenia w v1. Dystrybucja: na start plik APK, później zamknięte testy
+  Google Play.
 - **Język interfejsu:** polski.
 
 ## Proces pracy
@@ -89,4 +93,4 @@ projektu (Bolesław), podbicia wersji (MAJOR: usunięcie lub zmiana zasady,
 MINOR: nowa zasada lub sekcja, PATCH: doprecyzowania) i wpisu w raporcie zmian
 na początku pliku.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.0.1 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29

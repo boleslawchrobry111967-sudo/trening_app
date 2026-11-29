@@ -3,5 +3,6 @@
 - Projekt prowadzony metodą Spec Kit. Zasady nadrzędne: `.specify/memory/constitution.md`.
 - Specyfikacje, plany i dokumentacja po polsku.
 - Bieżąca funkcja: `specs/001-modul-trening/`.
-- Otwarte pytania (P1 współdzielenie, P2 Spring w v1, P3 Java/Kotlin, P4 dystrybucja, P6 wiele urządzeń)
-  są oznaczone `[NEEDS CLARIFICATION]` w spec.md; rozstrzygnij je przez `/speckit-clarify` przed `/speckit-plan`.
+- Rozstrzygnięte 2026-11-29 (sekcja Clarifications w spec.md): brak współdzielenia w v1, Spring Boot w etapie 2,
+  jeden telefon na użytkownika, dystrybucja APK, później Google Play.
+- Otwarte: P3 Java czy Kotlin na Androidzie, do decyzji w `/speckit-plan`.

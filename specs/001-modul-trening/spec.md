@@ -10,6 +10,15 @@
 do planowania i śledzenia treningu siłowego, działająca offline, dla Bolesława i grona
 przyjaciół; trening to pierwszy moduł platformy modułowej.
 
+## Clarifications
+
+### Session 2026-11-29
+
+- Q: Co przyjaciele mają współdzielić w pierwszej wersji aplikacji? → A: Nic, każdy korzysta osobno na swoim telefonie; współdzielenie przechodzi do etapu 2.
+- Q: Czy serwer w Spring Boot ma powstać już w pierwszej wersji? → A: Nie, dopiero w etapie 2; wersja 1 to sama aplikacja offline bez kont i serwera.
+- Q: Czy w pierwszej wersji potrzebujesz tych samych danych na kilku urządzeniach? → A: Nie, dane są na jednym telefonie; przeniesienie na nowy telefon przez plik kopii zapasowej.
+- Q: Jak przekazać aplikację przyjaciołom w pierwszej wersji? → A: Na start plik APK, przejście na zamknięte testy Google Play, gdy aplikacja się ustabilizuje.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Zapis treningu na siłowni (Priority: P1)
@@ -129,9 +138,9 @@ i sprawdzić, że historia, szablony i własne ćwiczenia są kompletne.
 - **FR-012**: System MUST umożliwiać eksport i import pełnej kopii danych do/z pliku.
 - **FR-013**: System MUST nadawać każdemu rekordowi UUID na urządzeniu oraz przechowywać datę modyfikacji i znacznik usunięcia.
 - **FR-014**: System MUST mieć ekran główny z kafelkami modułów (na start „Dzisiejszy trening”), gotowy na kolejne moduły.
-- **FR-015**: System MUST udostępniać przyjaciołom [NEEDS CLARIFICATION: P1 — co jest współdzielone: nic / szablony i plany / wyniki i rankingi?]
-- **FR-016**: System MUST mieć konta użytkowników i serwer w wersji 1 [NEEDS CLARIFICATION: P2 — Spring Boot już w v1 czy dopiero w etapie 2? Założenie: etap 2] oraz dostęp z kilku urządzeń [NEEDS CLARIFICATION: P6 — czy potrzebny od początku? Założenie: nie]
-- **FR-017**: Aplikacja jest dostarczana przyjaciołom jako [NEEDS CLARIFICATION: P4 — plik APK czy zamknięte testy Google Play? Założenie: APK]
+- **FR-015**: W wersji 1 nie ma żadnego współdzielenia danych między użytkownikami; każdy użytkownik ma tylko własne dane na swoim telefonie. Funkcje dla grupy przyjaciół są poza zakresem MVP (etap 2).
+- **FR-016**: Wersja 1 działa bez serwera i bez kont użytkowników. Backend Spring Boot (konta, synchronizacja) powstaje w etapie 2. Dane jednego użytkownika są na jednym telefonie; dostęp z kilku urządzeń i synchronizacja są poza zakresem v1, a przeniesienie danych odbywa się przez kopię zapasową (FR-012).
+- **FR-017**: Wersja 1 jest dostarczana przyjaciołom jako podpisany plik APK instalowany ręcznie; aktualizacja nie może kasować danych użytkownika. Przejście na zamknięte testy Google Play nastąpi po ustabilizowaniu aplikacji.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -158,9 +167,9 @@ Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytu
 
 ## Assumptions
 
-- Użytkownicy to mała zamknięta grupa (kilka–kilkanaście osób); bez publicznej dystrybucji.
+- Użytkownicy to mała zamknięta grupa (kilka–kilkanaście osób); bez publicznej dystrybucji, każdy korzysta osobno na jednym telefonie.
 - Tylko trening siłowy, w tym ćwiczenia z masą ciała i na czas; cardio poza zakresem.
 - Android 8.0 (API 26) i nowsze; interfejs po polsku.
-- Etap 1 bez serwera, kopia zapasowa przez plik; Spring Boot w etapie 2 (do potwierdzenia, P2).
+- Etap 1 bez serwera, kopia zapasowa przez plik; Spring Boot w etapie 2 (potwierdzone 2026-11-29).
 - Język aplikacji Android (Java czy Kotlin) zostanie wybrany w `/speckit-plan` (otwarte pytanie P3).
 - Poza zakresem: iOS, wersja webowa, moduł dieta, płatności, zegarki i opaski.
