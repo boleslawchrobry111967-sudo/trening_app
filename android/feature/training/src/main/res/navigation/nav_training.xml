@@ -11,6 +11,32 @@
         <action
             android:id="@+id/action_home_to_session"
             app:destination="@id/activeSessionFragment" />
+        <action
+            android:id="@+id/action_home_to_calendar"
+            app:destination="@id/calendarFragment" />
+        <action
+            android:id="@+id/action_home_to_scheduled"
+            app:destination="@id/scheduledWorkoutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="pl.trening.feature.training.ui.calendar.CalendarFragment"
+        android:label="@string/calendar_title">
+        <action
+            android:id="@+id/action_calendar_to_scheduled"
+            app:destination="@id/scheduledWorkoutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scheduledWorkoutFragment"
+        android:name="pl.trening.feature.training.ui.calendar.ScheduledWorkoutFragment"
+        android:label="@string/calendar_title">
+        <action
+            android:id="@+id/action_scheduled_to_session"
+            app:destination="@id/activeSessionFragment"
+            app:popUpTo="@id/scheduledWorkoutFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
