@@ -1,0 +1,26 @@
+{
+  "format": "trening-plan",
+  "formatVersion": 1,
+  "name": "5x5",
+  "description": "Dwa treningi A i B na zmianę, trzy razy w tygodniu (pon/śr/pt). +2,5 kg co trening, martwy ciąg +5 kg. Ciężary startowe do ustawienia.",
+  "cycle": ["A", "REST", "B", "REST", "A", "REST", "REST", "B", "REST", "A", "REST", "B", "REST", "REST"],
+  "onEnd": { "action": "REPEAT" },
+  "workouts": {
+    "A": {
+      "name": "A",
+      "exercises": [
+        { "exercise": "squat", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 60 } ], "repeatSets": 5 }, "incrementKg": 2.5 } },
+        { "exercise": "bench-press", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 40 } ], "repeatSets": 5 }, "incrementKg": 2.5 } },
+        { "exercise": "barbell-row", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 40 } ], "repeatSets": 5 }, "incrementKg": 2.5 } }
+      ]
+    },
+    "B": {
+      "name": "B",
+      "exercises": [
+        { "exercise": "squat", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 62.5 } ], "repeatSets": 5 }, "incrementKg": 2.5 } },
+        { "exercise": "overhead-press", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 30 } ], "repeatSets": 5 }, "incrementKg": 2.5 } },
+        { "exercise": "deadlift", "restSec": 180, "progression": { "type": "LINEAR", "start": { "sets": [ { "reps": 5, "weightKg": 60 } ] }, "incrementKg": 5 } }
+      ]
+    }
+  }
+}

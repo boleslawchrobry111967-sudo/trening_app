@@ -39,7 +39,7 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 **Purpose**: szkielet projektu Gradle zgodny z plan.md
 
-- [ ] T001 Utwórz projekt `domain/` jako bibliotekę czystej Javy 17 (`java-library`, Gson, JUnit 5, bez zależności Androida ani Springa; constitution.md zasada VII) w `domain/build.gradle`, `domain/settings.gradle`
+- [x] T001 Utwórz projekt `domain/` jako bibliotekę czystej Javy 17 (`java-library`, Gson, JUnit 5, bez zależności Androida ani Springa; constitution.md zasada VII) w `domain/build.gradle`, `domain/settings.gradle`
 - [ ] T002 Utwórz projekt Gradle w `android/` dołączający `:domain` z `../domain` (plan.md, Structure Decision) oraz z modułami `app`, `core:common`, `core:database`, `core:backup`, `core:ui`, `feature:training` w `android/settings.gradle` i `android/build.gradle` (Gradle wrapper, Java 17, minSdk 26, aktualny targetSdk)
 - [ ] T003 Zdefiniuj wersje bibliotek (AndroidX AppCompat, Fragment, Navigation, Lifecycle, Material 3, Room, Hilt, MPAndroidChart, Gson, JUnit 5, AndroidX Test, Espresso, desugaring) w `android/gradle/libs.versions.toml` zgodnie z research.md
 - [ ] T004 [P] Skonfiguruj `build.gradle` każdego modułu: zależności tylko `feature:*` → `core:*` i `app` → wszystkie (contracts/feature-module.md, sekcja Zależności), ViewBinding, desugaring, JUnit 5 dla testów jednostkowych
@@ -57,10 +57,10 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 **⚠️ CRITICAL**: żaden scenariusz nie może się zacząć przed końcem tej fazy
 
 - [ ] T009 [P] Utwórz klasę bazową `SyncEntity` z polami `id`, `updatedAt`, `deleted` (data-model.md: wspólne pola) i generator UUID oraz interfejs `Clock` (testowalny czas) w `DOMAIN/common/SyncEntity.java`, `DOMAIN/common/Ids.java`, `DOMAIN/common/Clock.java`
-- [ ] T010 [P] Utwórz enum `WeightUnit` i klasę `UnitConverter` (kg ↔ lb, zapis zawsze w kg; research.md punkt 10) w `DOMAIN/common/WeightUnit.java`, `DOMAIN/common/UnitConverter.java`
+- [x] T010 [P] Utwórz enum `WeightUnit` i klasę `UnitConverter` (kg ↔ lb, zapis zawsze w kg; research.md punkt 10) w `DOMAIN/common/WeightUnit.java`, `DOMAIN/common/UnitConverter.java`
 - [ ] T011 [P] Utwórz interfejs `FeatureModule` i klasę `DashboardTile` dokładnie wg contracts/feature-module.md w `COMMON/feature/FeatureModule.java`, `COMMON/feature/DashboardTile.java`
 - [ ] T012 Utwórz obiekty domenowe modułu Trening (rekordy Javy odpowiadające encjom z data-model.md) i interfejsy portów repozytoriów (`ExerciseRepository`, `WorkoutRepository`, `PlanRepository`, `ScheduleRepository`, `SessionRepository`, `ProfileRepository`) w `DOMAIN/training/model/`, `DOMAIN/training/port/`, `DOMAIN/common/ProfileRepository.java`
-- [ ] T013 [P] Implementacje portów w pamięci do testów na PC w `DOMAIN_TEST/support/InMemoryRepositories.java`
+- [x] T013 [P] Implementacje portów w pamięci do testów na PC w `DOMAIN_TEST/support/InMemoryRepositories.java`
 - [ ] T014 Utwórz encję `UserProfile` (data-model.md: UserProfile.name, UserProfile.unit, UserProfile.bodyWeightKg) i `UserProfileDao` w `DB/profile/UserProfile.java`, `DB/profile/UserProfileDao.java`
 - [ ] T015 Utwórz `AppDatabase` (Room, wersja 1, eksport schematu do `android/core/database/schemas/`) z konwerterami typów enum i modułem Hilt `DatabaseModule` w `DB/AppDatabase.java`, `DB/Converters.java`, `DB/di/DatabaseModule.java`; encje modułu Trening rejestrowane w tej samej bazie
 - [ ] T016 Utwórz encję `Exercise` (data-model.md: Exercise.name, Exercise.muscleGroup, Exercise.equipment, Exercise.type, Exercise.custom) z enumami `MuscleGroup`, `Equipment`, `ExerciseType` i `ExerciseDao` (zapytania pomijają `deleted = 1`) oraz adapter `RoomExerciseRepository` implementujący port z `domain` w `TR/data/exercise/`
@@ -81,7 +81,7 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ### Tests for User Story 1
 
-- [ ] T021 [P] [US1] Testy JUnit 5 obliczeń objętości serii i podsumowania sesji (data-model.md: Wartości wyliczane, objętość) w `DOMAIN_TEST/training/SessionSummaryCalculatorTest.java`
+- [x] T021 [P] [US1] Testy JUnit 5 obliczeń objętości serii i podsumowania sesji (data-model.md: Wartości wyliczane, objętość) w `DOMAIN_TEST/training/SessionSummaryCalculatorTest.java`
 - [ ] T022 [P] [US1] Test instrumentalny Room: zapis sesji i serii, jedna sesja IN_PROGRESS naraz, podpowiedź z ostatniej zakończonej sesji w `TR_ATEST/data/SessionDaoTest.java`
 
 ### Implementation for User Story 1
@@ -90,8 +90,8 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 - [ ] T024 [P] [US1] Encja `WorkoutSet` (data-model.md: WorkoutSet.sessionId, WorkoutSet.exerciseId, WorkoutSet.exerciseOrder, WorkoutSet.setNumber, WorkoutSet.reps, WorkoutSet.weightKg, WorkoutSet.durationSec, WorkoutSet.rir, WorkoutSet.plannedSetId, WorkoutSet.note, WorkoutSet.completedAt; pola wymagane zależnie od Exercise.type) z indeksami (data-model.md: Indeksy) i `WorkoutSetDao` w `TR/data/session/`
 - [ ] T025 [US1] Zapytanie podpowiedzi serii (data-model.md: Wartości wyliczane, podpowiedź serii) w `TR/data/session/WorkoutSetDao.java`
 - [ ] T026 [US1] Przypadek użycia `SessionService` (start sesji, dodanie ćwiczenia, zapis/odhaczenie serii, zakończenie, porzucenie jako soft delete, wznowienie sesji IN_PROGRESS) w `DOMAIN/training/usecase/SessionService.java` i adapter Room `RoomSessionRepository` (zapis poza wątkiem UI) w `TR/data/session/RoomSessionRepository.java`
-- [ ] T027 [P] [US1] Testy JUnit 5 `SessionService` na repozytoriach w pamięci w `DOMAIN_TEST/training/SessionServiceTest.java`
-- [ ] T028 [P] [US1] `SessionSummaryCalculator` (czas, objętość, liczba serii) w `DOMAIN/training/stats/SessionSummaryCalculator.java`
+- [x] T027 [P] [US1] Testy JUnit 5 `SessionService` na repozytoriach w pamięci w `DOMAIN_TEST/training/SessionServiceTest.java`
+- [x] T028 [P] [US1] `SessionSummaryCalculator` (czas, objętość, liczba serii) w `DOMAIN/training/stats/SessionSummaryCalculator.java`
 - [ ] T029 [US1] Ekran aktywnego treningu: lista ćwiczeń sesji, wybór ćwiczenia z listy, karta serii z polami wypełnionymi podpowiedzią (z planu albo z poprzedniego razu), odhaczenie serii jednym dotknięciem jako akcja główna (SC-001), edycja faktycznych powtórzeń/ciężaru/RIR, odhaczanie ćwiczenia i całego treningu, pola zależne od typu ćwiczenia w `TR/ui/session/ActiveSessionFragment.java`, `TR/ui/session/ActiveSessionViewModel.java`, `TR_RES/layout/fragment_active_session.xml`, `TR_RES/layout/item_set.xml`
 - [ ] T030 [US1] Minutnik przerwy: foreground service z odliczaniem w powiadomieniu i `AlarmManager.setExactAndAllowWhileIdle` jako zabezpieczenie końca przerwy, prośba o `POST_NOTIFICATIONS` (research.md punkt 6) w `TR/timer/RestTimerService.java`, `TR/timer/RestTimerAlarmReceiver.java`, `android/feature/training/src/main/AndroidManifest.xml`
 - [ ] T031 [US1] Ekran podsumowania po treningu (czas, objętość, liczba serii; miejsce na rekordy z US3) w `TR/ui/session/SessionSummaryFragment.java`, `TR_RES/layout/fragment_session_summary.xml`
@@ -110,20 +110,20 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ### Tests for User Story 2
 
-- [ ] T034 [P] [US2] Testy JUnit 5 `ProgressionEngine`: tabela A1 6×100 / A2 4×105 / A3 2×110 i zawijanie tabeli, liniowa +2,5 kg co N sesji, procentowa z zaokrągleniem do 2,5 kg, pomijanie serii `manuallyEdited` (contracts/plan-template-format.md, sekcja Progresja) w `DOMAIN_TEST/training/ProgressionEngineTest.java`
-- [ ] T035 [P] [US2] Testy JUnit 5 `ScheduleEngine`: cykl A, REST, B, REST, REST od poniedziałku daje pn/śr/sob; zaległy trening przesuwa resztę o dzień z zachowaniem `gapBeforeDays`; kilka dni bez otwierania aplikacji; ręczne przeniesienie; trening w dzień przerwy; `DONE` się nie przesuwa; koniec planu wg `onEnd` (data-model.md: ScheduledWorkout) w `DOMAIN_TEST/training/ScheduleEngineTest.java`
-- [ ] T036 [P] [US2] Testy JUnit 5 parsera i walidacji szablonów (reguły 1–5 z contracts/plan-template-format.md, sekcja Walidacja) w `DOMAIN_TEST/training/plan/PlanTemplateParserTest.java`
+- [x] T034 [P] [US2] Testy JUnit 5 `ProgressionEngine`: tabela A1 6×100 / A2 4×105 / A3 2×110 i zawijanie tabeli, liniowa +2,5 kg co N sesji, procentowa z zaokrągleniem do 2,5 kg, pomijanie serii `manuallyEdited` (contracts/plan-template-format.md, sekcja Progresja) w `DOMAIN_TEST/training/ProgressionEngineTest.java`
+- [x] T035 [P] [US2] Testy JUnit 5 `ScheduleEngine`: cykl A, REST, B, REST, REST od poniedziałku daje pn/śr/sob; zaległy trening przesuwa resztę o dzień z zachowaniem `gapBeforeDays`; kilka dni bez otwierania aplikacji; ręczne przeniesienie; trening w dzień przerwy; `DONE` się nie przesuwa; koniec planu wg `onEnd` (data-model.md: ScheduledWorkout) w `DOMAIN_TEST/training/ScheduleEngineTest.java`
+- [x] T036 [P] [US2] Testy JUnit 5 parsera i walidacji szablonów (reguły 1–5 z contracts/plan-template-format.md, sekcja Walidacja) w `DOMAIN_TEST/training/plan/PlanTemplateParserTest.java`
 
 ### Implementation for User Story 2
 
 - [ ] T037 [P] [US2] Encje `Workout` (data-model.md: Workout.name, Workout.description) i `WorkoutExercise` (data-model.md: WorkoutExercise.workoutId, WorkoutExercise.exerciseId, WorkoutExercise.position, WorkoutExercise.restSec, WorkoutExercise.progressionType, WorkoutExercise.progression) z DAO w `TR/data/workout/`
 - [ ] T038 [P] [US2] Encje `PlanTemplate` (data-model.md: PlanTemplate.name, PlanTemplate.description, PlanTemplate.cycle, PlanTemplate.durationCycles, PlanTemplate.onEnd, PlanTemplate.onEndIncrementKg, PlanTemplate.builtIn) i `TrainingMax` (data-model.md: TrainingMax.exerciseId, TrainingMax.weightKg) z DAO w `TR/data/plan/`
-- [ ] T039 [P] [US2] Encje `ActivePlan` (data-model.md: ActivePlan.planTemplateId, ActivePlan.startDate, ActivePlan.status, ActivePlan.cycleRound), `ScheduledWorkout` (data-model.md: ScheduledWorkout.activePlanId, ScheduledWorkout.workoutId, ScheduledWorkout.sessionIndex, ScheduledWorkout.sequence, ScheduledWorkout.date, ScheduledWorkout.gapBeforeDays, ScheduledWorkout.status, ScheduledWorkout.sessionId) i `PlannedSet` (data-model.md: PlannedSet.scheduledWorkoutId, PlannedSet.exerciseId, PlannedSet.exerciseOrder, PlannedSet.setNumber, PlannedSet.reps, PlannedSet.durationSec, PlannedSet.weightKg, PlannedSet.rir, PlannedSet.amrap, PlannedSet.manuallyEdited) z DAO i indeksami (data-model.md: Indeksy) w `TR/data/schedule/`
+- [ ] T039 [P] [US2] Encje `ActivePlan` (data-model.md: ActivePlan.planTemplateId, ActivePlan.startDate, ActivePlan.status), `ScheduledWorkout` (data-model.md: ScheduledWorkout.activePlanId, ScheduledWorkout.workoutId, ScheduledWorkout.round, ScheduledWorkout.sessionIndex, ScheduledWorkout.sequence, ScheduledWorkout.date, ScheduledWorkout.gapBeforeDays, ScheduledWorkout.status, ScheduledWorkout.sessionId) i `PlannedSet` (data-model.md: PlannedSet.scheduledWorkoutId, PlannedSet.exerciseId, PlannedSet.exerciseOrder, PlannedSet.setNumber, PlannedSet.reps, PlannedSet.durationSec, PlannedSet.weightKg, PlannedSet.rir, PlannedSet.amrap, PlannedSet.manuallyEdited) z DAO i indeksami (data-model.md: Indeksy) w `TR/data/schedule/`
 - [ ] T040 [US2] Zarejestruj nowe encje w `AppDatabase` (przed pierwszym wydaniem APK schemat zostaje w wersji 1; po wydaniu każda zmiana wymaga migracji) w `DB/AppDatabase.java`
-- [ ] T041 [P] [US2] Model progresji i `ProgressionEngine` (TABLE / LINEAR / PERCENT, research.md punkt 13) w `DOMAIN/training/progression/`
-- [ ] T042 [P] [US2] `ScheduleEngine`: generowanie harmonogramu z cyklu z wyprzedzeniem 8 tygodni lub do końca planu, przesuwanie zaległych, ręczne przeniesienie, `onEnd` (research.md punkt 14) w `DOMAIN/training/schedule/ScheduleEngine.java`
-- [ ] T043 [US2] `PlanTemplateParser` i zapis szablonu do JSON wg contracts/plan-template-format.md (mapowanie `exercise` na bibliotekę, nieznane → ćwiczenie własne) w `DOMAIN/training/plan/PlanTemplateParser.java`, `DOMAIN/training/plan/PlanTemplateWriter.java`
-- [ ] T044 [P] [US2] Wbudowane szablony Push Pull (przykład Bolesława), 5x5 i 5/3/1 w `TR_RES/raw/plan_push_pull.json`, `TR_RES/raw/plan_5x5.json`, `TR_RES/raw/plan_531.json`, wczytywane przy pierwszym uruchomieniu z `builtIn = true`
+- [x] T041 [P] [US2] Model progresji i `ProgressionEngine` (TABLE / LINEAR / PERCENT, research.md punkt 13) w `DOMAIN/training/progression/`
+- [x] T042 [P] [US2] `ScheduleEngine`: generowanie harmonogramu z cyklu z wyprzedzeniem 8 tygodni lub do końca planu, przesuwanie zaległych, ręczne przeniesienie, `onEnd` (research.md punkt 14) w `DOMAIN/training/schedule/ScheduleEngine.java`
+- [x] T043 [US2] `PlanTemplateParser` i zapis szablonu do JSON wg contracts/plan-template-format.md (mapowanie `exercise` na bibliotekę, nieznane → ćwiczenie własne) w `DOMAIN/training/plan/PlanTemplateParser.java`, `DOMAIN/training/plan/PlanTemplateWriter.java`
+- [x] T044 [P] [US2] Wbudowane szablony Push Pull (przykład Bolesława), 5x5 i 5/3/1 w zasobach `domain` (`domain/src/main/resources/pl/trening/domain/builtin/plan_*.json`, wspólne dla PC, Androida i serwera), wczytywane przy pierwszym uruchomieniu z `builtIn = true`
 - [ ] T045 [US2] Przypadki użycia `WorkoutService` (CRUD treningów, kopiowanie z nowymi UUID) i `PlanService` (szablony, maksy, aktywacja planu z datą startu, materializacja `PlannedSet` przez `ProgressionEngine`, ręczna poprawka serii z `manuallyEdited = true`, przeliczenie przyszłych sesji po zmianie maksa) z testami na repozytoriach w pamięci w `DOMAIN/training/usecase/WorkoutService.java`, `DOMAIN/training/usecase/PlanService.java`, `DOMAIN_TEST/training/PlanServiceTest.java`
 - [ ] T046 [US2] Adaptery Room portów `WorkoutRepository`, `PlanRepository`, `ScheduleRepository` w `TR/data/workout/RoomWorkoutRepository.java`, `TR/data/plan/RoomPlanRepository.java`, `TR/data/schedule/RoomScheduleRepository.java`
 - [ ] T047 [US2] Dzienne przesuwanie harmonogramu: wywołanie `ScheduleEngine` przy starcie aplikacji i zadanie WorkManager o północy w `TR/schedule/ScheduleShiftWorker.java`, `TR/TrainingModule.java`
@@ -171,8 +171,8 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 **Independent Test**: quickstart.md scenariusze 7–8
 
-- [ ] T063 [P] [US3] Testy JUnit 5: 1RM wzorem Epleya (1 powtórzenie = ciężar, zakres 1–12) i wykrywanie rekordów (data-model.md: Wartości wyliczane, rekordy osobiste) w `DOMAIN_TEST/training/OneRepMaxTest.java`, `DOMAIN_TEST/training/PersonalRecordsTest.java`
-- [ ] T064 [P] [US3] `OneRepMaxCalculator` (research.md punkt 9) w `DOMAIN/training/stats/OneRepMaxCalculator.java`
+- [x] T063 [P] [US3] Testy JUnit 5: 1RM wzorem Epleya (1 powtórzenie = ciężar, zakres 1–12) i wykrywanie rekordów (data-model.md: Wartości wyliczane, rekordy osobiste) w `DOMAIN_TEST/training/OneRepMaxTest.java`, `DOMAIN_TEST/training/PersonalRecordsTest.java`
+- [x] T064 [P] [US3] `OneRepMaxCalculator` (research.md punkt 9) w `DOMAIN/training/stats/OneRepMaxCalculator.java`
 - [ ] T065 [US3] `PersonalRecordsCalculator` i zapytania maksimów per ćwiczenie w `DOMAIN/training/stats/PersonalRecordsCalculator.java`, `TR/data/session/WorkoutSetDao.java`
 - [ ] T066 [US3] Oznaczanie nowych rekordów w podsumowaniu sesji (uzupełnia T031) w `TR/ui/session/SessionSummaryFragment.java`
 - [ ] T067 [US3] Historia: lista i kalendarz sesji, szczegóły sesji w `TR/ui/history/HistoryFragment.java`, `TR/ui/history/SessionDetailFragment.java`, `TR_RES/layout/fragment_history.xml`, `TR_RES/layout/fragment_session_detail.xml`

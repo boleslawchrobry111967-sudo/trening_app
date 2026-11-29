@@ -9,5 +9,6 @@
   Aplikacja w `android/` (moduły `app`, `core:*`, `feature:training`) tylko UI + adaptery Room. Przyszłe REST: `contracts/rest-api.md`.
 - Sercem aplikacji są plany treningowe: biblioteka treningów, szablony planów w JSON (`contracts/plan-template-format.md`),
   progresja TABLE/LINEAR/PERCENT z ręczną korektą, kalendarz przesuwany po opuszczonym treningu. Intensywność w RIR.
-- Bolesław zbiera dalsze pomysły na funkcje; nie zaczynaj `/speckit-implement`, dopóki nie potwierdzi listy funkcji.
+- Implementacja ruszyła 2026-11-29 (zgoda Bolesława). Kolejność: najpierw `domain` (testy na PC), potem Android. Nowe pomysły Bolesława dopisuj do spec przed kodem.
 - Zadania: `specs/001-modul-trening/tasks.md` (T001–T073, MVP = T001–T052).
+- Testy logiki: `cd domain && ./gradlew test` (CI: `.github/workflows/domain.yml`). Wbudowane ćwiczenia i szablony planów: `domain/src/main/resources/pl/trening/domain/builtin/`.

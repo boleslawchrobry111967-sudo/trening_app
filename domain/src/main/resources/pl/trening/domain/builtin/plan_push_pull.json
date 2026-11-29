@@ -1,0 +1,86 @@
+{
+  "format": "trening-plan",
+  "formatVersion": 1,
+  "name": "Push Pull",
+  "description": "Dwa treningi: A push, B pull. Cykl: A, 1 dzień przerwy, B, 2 dni przerwy. Przykład Bolesława z falowaniem ciężaru w wyciskaniu.",
+  "trainingMaxes": { "barbell-row": 90 },
+  "cycle": ["A", "REST", "B", "REST", "REST"],
+  "durationCycles": 6,
+  "onEnd": { "action": "REPEAT_WITH_INCREMENT", "incrementKg": 2.5 },
+  "workouts": {
+    "A": {
+      "name": "A Push",
+      "exercises": [
+        {
+          "exercise": "bench-press",
+          "restSec": 180,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [
+              { "sets": [ { "reps": 6, "weightKg": 100, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 4, "weightKg": 105, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 2, "weightKg": 110, "rir": 1 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 5, "weightKg": 105, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 3, "weightKg": 110, "rir": 1 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 2, "weightKg": 115, "rir": 0 } ], "repeatSets": 3 }
+            ]
+          }
+        },
+        {
+          "exercise": "overhead-press",
+          "restSec": 120,
+          "progression": {
+            "type": "LINEAR",
+            "start": { "sets": [ { "reps": 8, "weightKg": 45, "rir": 2 } ], "repeatSets": 3 },
+            "incrementKg": 1.25,
+            "everySessions": 1
+          }
+        },
+        {
+          "exercise": "triceps-pushdown",
+          "restSec": 90,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [ { "sets": [ { "reps": 12, "weightKg": 25, "rir": 2 } ], "repeatSets": 3 } ]
+          }
+        }
+      ]
+    },
+    "B": {
+      "name": "B Pull",
+      "exercises": [
+        {
+          "exercise": "deadlift",
+          "restSec": 180,
+          "progression": {
+            "type": "LINEAR",
+            "start": { "sets": [ { "reps": 5, "weightKg": 120, "rir": 2 } ], "repeatSets": 3 },
+            "incrementKg": 2.5,
+            "everySessions": 1
+          }
+        },
+        {
+          "exercise": "barbell-row",
+          "restSec": 120,
+          "progression": {
+            "type": "PERCENT",
+            "roundingKg": 2.5,
+            "sessions": [
+              { "sets": [ { "reps": 8, "percent": 70, "rir": 2 }, { "reps": 8, "percent": 70, "rir": 2 }, { "reps": 8, "percent": 70, "rir": 1 } ] },
+              { "sets": [ { "reps": 6, "percent": 75, "rir": 2 }, { "reps": 6, "percent": 75, "rir": 2 }, { "reps": 6, "percent": 75, "rir": 1 } ] },
+              { "sets": [ { "reps": 5, "percent": 80, "rir": 1 }, { "reps": 5, "percent": 80, "rir": 1 }, { "reps": 5, "percent": 80, "amrap": true } ] }
+            ]
+          }
+        },
+        {
+          "exercise": "pull-up",
+          "restSec": 120,
+          "progression": {
+            "type": "TABLE",
+            "sessions": [ { "sets": [ { "reps": 8, "rir": 2 } ], "repeatSets": 3 } ]
+          }
+        }
+      ]
+    }
+  }
+}
