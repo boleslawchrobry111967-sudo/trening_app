@@ -2,12 +2,15 @@ package pl.trening.domain.training;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import pl.trening.domain.common.ValidationException;
 import pl.trening.domain.support.InMemoryRepositories;
 import pl.trening.domain.training.builtin.BuiltInCatalog;
 import pl.trening.domain.training.model.ActivePlan;
@@ -65,6 +68,28 @@ class PlanServiceTest {
         ScheduledWorkout first = service.nextWorkout().orElseThrow();
         assertEquals("A Push", service.findWorkout(first.workoutId()).orElseThrow().name());
         assertEquals(first, service.scheduled(first.id()).orElseThrow());
+    }
+
+    @Test
+    void introAsksForMainLiftMaxesAndUsesThem() {
+        PlanTemplate fiveThreeOne = service.importTemplate(BuiltInCatalog.planTemplatesJson().get(2), true);
+        List<PlanService.MainLift> lifts = service.mainLifts(fiveThreeOne.id());
+        assertEquals(4, lifts.size(), "przysiad, wyciskanie, martwy, OHP");
+        String squat = repos.exercises.findByKeyOrName("squat").orElseThrow().id();
+        assertEquals(squat, lifts.get(0).exerciseId());
+        assertEquals(100.0, lifts.get(0).trainingMaxKg(), "podpowiedź z szablonu");
+
+        assertThrows(ValidationException.class, () -> service.activate(fiveThreeOne.id(), MONDAY, Map.of(squat, 140.0)));
+
+        Map<String, Double> maxes = new java.util.HashMap<>();
+        lifts.forEach(l -> maxes.put(l.exerciseId(), l.trainingMaxKg()));
+        maxes.put(squat, 140.0);
+        service.activate(fiveThreeOne.id(), MONDAY, maxes);
+        PlannedSet firstSquat = service.plannedSets(service.nextWorkout().orElseThrow().id()).stream()
+                .filter(p -> p.exerciseId().equals(squat)).findFirst().orElseThrow();
+        assertEquals(140.0, repos.plans.findTrainingMax(squat).orElseThrow().weightKg());
+        assertTrue(firstSquat.weightKg() > 80, "ciężar liczony od nowego maksa 140 kg, nie od 100");
+        assertEquals(1, service.mainLifts(pushPull.id()).size(), "Push Pull: tylko wiosłowanie w %");
     }
 
     @Test
