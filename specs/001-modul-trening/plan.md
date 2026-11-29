@@ -10,14 +10,17 @@ Natywna aplikacja na Androida w **Javie**, działająca w pełni offline. Dane w
 Room (SQLite), interfejs na widokach XML z Material Components, architektura MVVM.
 Kod podzielony na moduły Gradle: rdzeń (`core:*`) i moduł funkcjonalny `feature:training`,
 tak aby kolejne moduły (np. dieta) dało się dodać bez zmian w module Trening.
-Brak serwera w v1; kopia zapasowa to plik JSON zapisywany przez systemowy wybór pliku.
+Sercem modułu są plany treningowe: biblioteka treningów, szablony planów w JSON (cykl treningów
+i przerw, progresja tabelaryczna, liniowa lub procentowa) i kalendarz, który przesuwa się po
+opuszczonym treningu. Brak serwera w v1; kopia zapasowa to plik JSON zapisywany przez systemowy
+wybór pliku.
 Szczegóły decyzji: [research.md](./research.md).
 
 ## Technical Context
 
 **Language/Version**: Java 17 (kompilacja z Android Gradle Plugin 8.x, desugaring bibliotek Java 8+ dla `java.time` na API 26)
 
-**Primary Dependencies**: AndroidX (AppCompat, Fragment, Navigation, Lifecycle ViewModel + LiveData), Material Components, Room, Hilt, MPAndroidChart, Gson
+**Primary Dependencies**: AndroidX (AppCompat, Fragment, Navigation, Lifecycle ViewModel + LiveData, WorkManager), Material Components (w tym widok kalendarza), Room, Hilt, MPAndroidChart, Gson
 
 **Storage**: Room (SQLite) na urządzeniu; eksport/import kopii jako plik JSON (Storage Access Framework)
 
@@ -61,7 +64,8 @@ specs/001-modul-trening/
 ├── quickstart.md        # scenariusze weryfikacji (faza 1)
 ├── contracts/
 │   ├── backup-format.md # format pliku kopii zapasowej
-│   └── feature-module.md# kontrakt modułu funkcjonalnego
+│   ├── feature-module.md# kontrakt modułu funkcjonalnego
+│   └── plan-template-format.md # format szablonu planu (JSON)
 └── tasks.md             # powstaje w /speckit-tasks
 ```
 
@@ -83,7 +87,7 @@ android/
     └── training/
         ├── src/main/java/pl/trening/feature/training/
         │   ├── data/                  # encje, DAO, repozytoria
-        │   ├── domain/                # obliczenia: 1RM, objętość, rekordy
+        │   ├── domain/                # obliczenia: 1RM, objętość, rekordy, ProgressionEngine, ScheduleEngine
         │   ├── ui/                    # fragmenty, ViewModele, adaptery
         │   └── timer/                 # minutnik przerwy (foreground service)
         ├── src/test/                  # JUnit 5

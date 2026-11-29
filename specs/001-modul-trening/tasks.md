@@ -71,7 +71,7 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ## Phase 3: User Story 1 - Zapis treningu na siłowni (Priority: P1) 🎯 MVP
 
-**Goal**: rozpoczęcie treningu od zera, zapis serii z podpowiedzią, minutnik przerwy, podsumowanie
+**Goal**: trening od zera lub z kalendarza: odhaczanie serii i ćwiczeń, wpisywanie faktycznego wykonania, minutnik przerwy, odhaczenie całego treningu, podsumowanie
 
 **Independent Test**: quickstart.md scenariusze 2–5 w trybie samolotowym
 
@@ -82,12 +82,12 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ### Implementation for User Story 1
 
-- [ ] T020 [P] [US1] Encja `WorkoutSession` (data-model.md: WorkoutSession.startedAt, WorkoutSession.endedAt, WorkoutSession.templateId, WorkoutSession.note; stany IN_PROGRESS/FINISHED/porzucona) i `WorkoutSessionDao` w `TR/data/session/`
-- [ ] T021 [P] [US1] Encja `WorkoutSet` (data-model.md: WorkoutSet.sessionId, WorkoutSet.exerciseId, WorkoutSet.exerciseOrder, WorkoutSet.setNumber, WorkoutSet.reps, WorkoutSet.weightKg, WorkoutSet.durationSec, WorkoutSet.rpe, WorkoutSet.note, WorkoutSet.completedAt; pola wymagane zależnie od Exercise.type) z indeksami (data-model.md: Indeksy) i `WorkoutSetDao` w `TR/data/session/`
+- [ ] T020 [P] [US1] Encja `WorkoutSession` (data-model.md: WorkoutSession.startedAt, WorkoutSession.endedAt, WorkoutSession.scheduledWorkoutId, WorkoutSession.note; stany IN_PROGRESS/FINISHED/porzucona) i `WorkoutSessionDao` w `TR/data/session/`
+- [ ] T021 [P] [US1] Encja `WorkoutSet` (data-model.md: WorkoutSet.sessionId, WorkoutSet.exerciseId, WorkoutSet.exerciseOrder, WorkoutSet.setNumber, WorkoutSet.reps, WorkoutSet.weightKg, WorkoutSet.durationSec, WorkoutSet.rir, WorkoutSet.plannedSetId, WorkoutSet.note, WorkoutSet.completedAt; pola wymagane zależnie od Exercise.type) z indeksami (data-model.md: Indeksy) i `WorkoutSetDao` w `TR/data/session/`
 - [ ] T022 [US1] Zapytanie podpowiedzi serii (data-model.md: Wartości wyliczane, podpowiedź serii) w `TR/data/session/WorkoutSetDao.java`
 - [ ] T023 [US1] `SessionRepository`: start sesji, dodanie ćwiczenia, zapis serii poza wątkiem UI, zakończenie, porzucenie (soft delete), wznowienie sesji IN_PROGRESS po restarcie w `TR/data/session/SessionRepository.java`
 - [ ] T024 [P] [US1] `SessionSummaryCalculator` (czas, objętość, liczba serii) w `TR/domain/SessionSummaryCalculator.java`
-- [ ] T025 [US1] Ekran aktywnego treningu: lista ćwiczeń sesji, wybór ćwiczenia z listy, karta serii z polami wypełnionymi podpowiedzią i przyciskiem „Zapisz serię” jako akcją główną (SC-001), pola zależne od typu ćwiczenia w `TR/ui/session/ActiveSessionFragment.java`, `TR/ui/session/ActiveSessionViewModel.java`, `TR_RES/layout/fragment_active_session.xml`, `TR_RES/layout/item_set.xml`
+- [ ] T025 [US1] Ekran aktywnego treningu: lista ćwiczeń sesji, wybór ćwiczenia z listy, karta serii z polami wypełnionymi podpowiedzią (z planu albo z poprzedniego razu), odhaczenie serii jednym dotknięciem jako akcja główna (SC-001), edycja faktycznych powtórzeń/ciężaru/RIR, odhaczanie ćwiczenia i całego treningu, pola zależne od typu ćwiczenia w `TR/ui/session/ActiveSessionFragment.java`, `TR/ui/session/ActiveSessionViewModel.java`, `TR_RES/layout/fragment_active_session.xml`, `TR_RES/layout/item_set.xml`
 - [ ] T026 [US1] Minutnik przerwy: foreground service z odliczaniem w powiadomieniu i `AlarmManager.setExactAndAllowWhileIdle` jako zabezpieczenie końca przerwy, prośba o `POST_NOTIFICATIONS` (research.md punkt 6) w `TR/timer/RestTimerService.java`, `TR/timer/RestTimerAlarmReceiver.java`, `android/feature/training/src/main/AndroidManifest.xml`
 - [ ] T027 [US1] Ekran podsumowania po treningu (czas, objętość, liczba serii; miejsce na rekordy z US3) w `TR/ui/session/SessionSummaryFragment.java`, `TR_RES/layout/fragment_session_summary.xml`
 - [ ] T028 [US1] Kafelek pulpitu: „Rozpocznij trening” lub „Kontynuuj trening”, gdy jest sesja IN_PROGRESS, w `TR/TrainingModule.java`
@@ -97,36 +97,51 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ---
 
-## Phase 4: User Story 4 - Biblioteka ćwiczeń (Priority: P2)
+## Phase 4: User Story 2 - Plan treningowy w kalendarzu (Priority: P1) 🎯 MVP
+
+**Goal**: biblioteka treningów, szablony planów (JSON), progresja, kalendarz z przesuwaniem
+
+**Independent Test**: quickstart.md scenariusze 6–6e
+
+### Tests for User Story 2
+
+- [ ] T030 [P] [US2] Testy JUnit 5 `ProgressionEngine`: tabela A1 6×100 / A2 4×105 / A3 2×110 i zawijanie tabeli, liniowa +2,5 kg co N sesji, procentowa z zaokrągleniem do 2,5 kg, pomijanie serii `manuallyEdited` (contracts/plan-template-format.md, sekcja Progresja) w `TR_TEST/domain/ProgressionEngineTest.java`
+- [ ] T031 [P] [US2] Testy JUnit 5 `ScheduleEngine`: cykl A, REST, B, REST, REST od poniedziałku daje pn/śr/sob; zaległy trening przesuwa resztę o dzień z zachowaniem `gapBeforeDays`; kilka dni bez otwierania aplikacji; ręczne przeniesienie; trening w dzień przerwy; `DONE` się nie przesuwa; koniec planu wg `onEnd` (data-model.md: ScheduledWorkout) w `TR_TEST/domain/ScheduleEngineTest.java`
+- [ ] T032 [P] [US2] Testy JUnit 5 parsera i walidacji szablonów (reguły 1–5 z contracts/plan-template-format.md, sekcja Walidacja) w `TR_TEST/plan/PlanTemplateParserTest.java`
+
+### Implementation for User Story 2
+
+- [ ] T033 [P] [US2] Encje `Workout` (data-model.md: Workout.name, Workout.description) i `WorkoutExercise` (data-model.md: WorkoutExercise.workoutId, WorkoutExercise.exerciseId, WorkoutExercise.position, WorkoutExercise.restSec, WorkoutExercise.progressionType, WorkoutExercise.progression) z DAO w `TR/data/workout/`
+- [ ] T034 [P] [US2] Encje `PlanTemplate` (data-model.md: PlanTemplate.name, PlanTemplate.description, PlanTemplate.cycle, PlanTemplate.durationCycles, PlanTemplate.onEnd, PlanTemplate.onEndIncrementKg, PlanTemplate.builtIn) i `TrainingMax` (data-model.md: TrainingMax.exerciseId, TrainingMax.weightKg) z DAO w `TR/data/plan/`
+- [ ] T035 [P] [US2] Encje `ActivePlan` (data-model.md: ActivePlan.planTemplateId, ActivePlan.startDate, ActivePlan.status, ActivePlan.cycleRound), `ScheduledWorkout` (data-model.md: ScheduledWorkout.activePlanId, ScheduledWorkout.workoutId, ScheduledWorkout.sessionIndex, ScheduledWorkout.sequence, ScheduledWorkout.date, ScheduledWorkout.gapBeforeDays, ScheduledWorkout.status, ScheduledWorkout.sessionId) i `PlannedSet` (data-model.md: PlannedSet.scheduledWorkoutId, PlannedSet.exerciseId, PlannedSet.exerciseOrder, PlannedSet.setNumber, PlannedSet.reps, PlannedSet.durationSec, PlannedSet.weightKg, PlannedSet.rir, PlannedSet.amrap, PlannedSet.manuallyEdited) z DAO i indeksami (data-model.md: Indeksy) w `TR/data/schedule/`
+- [ ] T036 [US2] Zarejestruj nowe encje w `AppDatabase` (przed pierwszym wydaniem APK schemat zostaje w wersji 1; po wydaniu każda zmiana wymaga migracji) w `DB/AppDatabase.java`
+- [ ] T037 [P] [US2] Model progresji i `ProgressionEngine` (TABLE / LINEAR / PERCENT, research.md punkt 13) w `TR/domain/progression/`
+- [ ] T038 [P] [US2] `ScheduleEngine`: generowanie harmonogramu z cyklu z wyprzedzeniem 8 tygodni lub do końca planu, przesuwanie zaległych, ręczne przeniesienie, `onEnd` (research.md punkt 14) w `TR/domain/schedule/ScheduleEngine.java`
+- [ ] T039 [US2] `PlanTemplateParser` i zapis szablonu do JSON wg contracts/plan-template-format.md (mapowanie `exercise` na bibliotekę, nieznane → ćwiczenie własne) w `TR/plan/PlanTemplateParser.java`, `TR/plan/PlanTemplateWriter.java`
+- [ ] T040 [P] [US2] Wbudowane szablony Push Pull (przykład Bolesława), 5x5 i 5/3/1 w `TR_RES/raw/plan_push_pull.json`, `TR_RES/raw/plan_5x5.json`, `TR_RES/raw/plan_531.json`, wczytywane przy pierwszym uruchomieniu z `builtIn = true`
+- [ ] T041 [US2] `WorkoutRepository` (CRUD treningów, kopiowanie z nowymi UUID) i `PlanRepository` (szablony, maksy, aktywacja planu z datą startu, materializacja `PlannedSet` przez `ProgressionEngine`, ręczna poprawka serii z `manuallyEdited = true`, przeliczenie przyszłych sesji po zmianie maksa) w `TR/data/workout/WorkoutRepository.java`, `TR/data/plan/PlanRepository.java`
+- [ ] T042 [US2] Dzienne przesuwanie harmonogramu: wywołanie `ScheduleEngine` przy starcie aplikacji i zadanie WorkManager o północy w `TR/schedule/ScheduleShiftWorker.java`, `TR/TrainingModule.java`
+- [ ] T043 [US2] Ekrany biblioteki treningów i edycji treningu (ćwiczenia z biblioteki ćwiczeń, osobne serie, przerwa, wybór typu progresji i jej parametrów, podgląd tabeli sesji) w `TR/ui/workout/WorkoutListFragment.java`, `TR/ui/workout/WorkoutEditFragment.java`, `TR/ui/workout/ProgressionEditFragment.java`, `TR_RES/layout/fragment_workout_list.xml`, `TR_RES/layout/fragment_workout_edit.xml`, `TR_RES/layout/fragment_progression_edit.xml`
+- [ ] T044 [US2] Ekrany planów: lista szablonów (wbudowane i własne), edytor cyklu (treningi i przerwy, czas trwania, zachowanie po końcu), maksy treningowe, wczytanie/zapis JSON przez Storage Access Framework, aktywacja z datą startu w `TR/ui/plan/PlanListFragment.java`, `TR/ui/plan/PlanEditFragment.java`, `TR/ui/plan/ActivatePlanFragment.java`, `TR_RES/layout/fragment_plan_list.xml`, `TR_RES/layout/fragment_plan_edit.xml`
+- [ ] T045 [US2] Kalendarz: widok miesiąca z treningami (zaplanowany / wykonany), szczegóły dnia z zaplanowanymi seriami i ręczną poprawką, przeniesienie treningu na inny dzień w `TR/ui/calendar/CalendarFragment.java`, `TR/ui/calendar/ScheduledWorkoutFragment.java`, `TR_RES/layout/fragment_calendar.xml`, `TR_RES/layout/fragment_scheduled_workout.xml`
+- [ ] T046 [US2] Start treningu z kalendarza: sesja z `scheduledWorkoutId`, serie z `PlannedSet`, przerwa z `WorkoutExercise.restSec`; odhaczenie całego treningu ustawia `ScheduledWorkout.status = DONE` w `TR/data/session/SessionRepository.java`, `TR/ui/session/ActiveSessionViewModel.java`
+- [ ] T047 [US2] Kafelek „Dzisiejszy trening: <nazwa>” lub „Dziś przerwa, następny: <nazwa> <data>” w `TR/TrainingModule.java`
+
+**Checkpoint**: MVP: plan w kalendarzu, trening z planu odhaczony na siłowni, przesuwanie działa
+
+---
+
+## Phase 5: User Story 4 - Biblioteka ćwiczeń (Priority: P2)
 
 **Goal**: przeglądanie, wyszukiwanie, filtrowanie i dodawanie własnych ćwiczeń
 
 **Independent Test**: wyszukać „przysiad”, filtr „nogi”, dodać własne ćwiczenie i użyć go w treningu (spec.md, US4)
 
-- [ ] T030 [P] [US4] Zapytania wyszukiwania po fragmencie nazwy (bez wielkości liter) i filtrowania po `muscleGroup`/`equipment` w `TR/data/exercise/ExerciseDao.java`
-- [ ] T031 [US4] `ExerciseRepository`: dodanie własnego ćwiczenia z walidacją unikalności nazwy (data-model.md: Exercise.name), blokada edycji wbudowanych (Exercise.custom = false), usunięcie jako soft delete w `TR/data/exercise/ExerciseRepository.java`
-- [ ] T032 [US4] Ekran biblioteki z polem wyszukiwania i filtrami (chipy) w `TR/ui/exercise/ExerciseListFragment.java`, `TR/ui/exercise/ExerciseListViewModel.java`, `TR_RES/layout/fragment_exercise_list.xml`
-- [ ] T033 [US4] Formularz własnego ćwiczenia (nazwa, partia, sprzęt, typ wg data-model.md: Exercise.muscleGroup, Exercise.equipment, Exercise.type) w `TR/ui/exercise/ExerciseEditFragment.java`, `TR_RES/layout/fragment_exercise_edit.xml`
-- [ ] T034 [US4] Podłącz ekran biblioteki jako wybór ćwiczenia w aktywnym treningu (zastępuje prostą listę z T025) w `TR/ui/session/ActiveSessionFragment.java`
-
----
-
-## Phase 5: User Story 2 - Szablony i plan tygodniowy (Priority: P2)
-
-**Goal**: szablony treningów, kopiowanie, plan tygodniowy, „Dzisiejszy trening” na pulpicie
-
-**Independent Test**: quickstart.md scenariusz 6
-
-- [ ] T035 [P] [US2] Encje `WorkoutTemplate` (data-model.md: WorkoutTemplate.name, WorkoutTemplate.description) i `TemplateItem` (data-model.md: TemplateItem.templateId, TemplateItem.exerciseId, TemplateItem.position, TemplateItem.plannedSets, TemplateItem.plannedReps, TemplateItem.plannedWeightKg, TemplateItem.plannedDurationSec, TemplateItem.restSec) z DAO w `TR/data/template/`
-- [ ] T036 [P] [US2] Encje `WeeklyPlan` (data-model.md: WeeklyPlan.name, WeeklyPlan.active) i `PlanDay` (data-model.md: PlanDay.planId, PlanDay.dayOfWeek, PlanDay.templateId) z DAO w `TR/data/plan/`
-- [ ] T037 [US2] Zwiększ wersję `AppDatabase` i dodaj migrację Room dla nowych tabel w `DB/AppDatabase.java`, `DB/migrations/Migration1To2.java` (pominąć, jeśli przed pierwszym wydaniem APK schemat jest jeszcze w wersji 1)
-- [ ] T038 [US2] `TemplateRepository`: CRUD, kopiowanie z nowymi UUID pozycji, zmiana kolejności w `TR/data/template/TemplateRepository.java`
-- [ ] T039 [US2] `PlanRepository`: jeden aktywny plan, najwyżej jeden szablon na dzień, zapytanie „szablon na dziś” w `TR/data/plan/PlanRepository.java`
-- [ ] T040 [US2] Test JUnit 5 kopiowania szablonu (oryginał bez zmian) i wyboru szablonu na dziś w `TR_TEST/data/TemplateCopyTest.java`
-- [ ] T041 [US2] Ekrany listy i edycji szablonu (dodawanie ćwiczeń z biblioteki, planowane wartości, przerwa) w `TR/ui/template/TemplateListFragment.java`, `TR/ui/template/TemplateEditFragment.java`, `TR_RES/layout/fragment_template_list.xml`, `TR_RES/layout/fragment_template_edit.xml`
-- [ ] T042 [US2] Ekran planu tygodniowego (7 dni, wybór szablonu) w `TR/ui/plan/WeeklyPlanFragment.java`, `TR_RES/layout/fragment_weekly_plan.xml`
-- [ ] T043 [US2] Start treningu z szablonu (ćwiczenia w kolejności, przerwa z `TemplateItem.restSec` dla minutnika) w `TR/data/session/SessionRepository.java` i `TR/ui/session/ActiveSessionViewModel.java`
-- [ ] T044 [US2] Kafelek „Dzisiejszy trening: <nazwa szablonu>” w `TR/TrainingModule.java`
+- [ ] T048 [P] [US4] Zapytania wyszukiwania po fragmencie nazwy (bez wielkości liter) i filtrowania po `muscleGroup`/`equipment` w `TR/data/exercise/ExerciseDao.java`
+- [ ] T049 [US4] `ExerciseRepository`: dodanie własnego ćwiczenia z walidacją unikalności nazwy (data-model.md: Exercise.name), blokada edycji wbudowanych (Exercise.custom = false), usunięcie jako soft delete w `TR/data/exercise/ExerciseRepository.java`
+- [ ] T050 [US4] Ekran biblioteki z polem wyszukiwania i filtrami (chipy) w `TR/ui/exercise/ExerciseListFragment.java`, `TR/ui/exercise/ExerciseListViewModel.java`, `TR_RES/layout/fragment_exercise_list.xml`
+- [ ] T051 [US4] Formularz własnego ćwiczenia (nazwa, partia, sprzęt, typ wg data-model.md: Exercise.muscleGroup, Exercise.equipment, Exercise.type) w `TR/ui/exercise/ExerciseEditFragment.java`, `TR_RES/layout/fragment_exercise_edit.xml`
+- [ ] T052 [US4] Podłącz ekran biblioteki jako wybór ćwiczenia w aktywnym treningu i w edycji treningu (zastępuje prostą listę z T025 i T043) w `TR/ui/session/ActiveSessionFragment.java`, `TR/ui/workout/WorkoutEditFragment.java`
 
 ---
 
@@ -136,11 +151,11 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 **Independent Test**: quickstart.md scenariusze 10–11
 
-- [ ] T045 [P] [US5] Testy JUnit 5 wg contracts/backup-format.md: odrzucenie nowszej `formatVersion`, uszkodzony plik bez zmian w danych, pomijanie nieznanej sekcji modułu, scalanie po `id`/`updatedAt`, podwójny import bez duplikatów w `android/core/backup/src/test/java/pl/trening/core/backup/BackupServiceTest.java`
-- [ ] T046 [US5] `BackupService`: budowa pliku z `Set<FeatureModule>`, walidacja całości przed zapisem, import w jednej transakcji Room (contracts/backup-format.md, zasady 1–6) w `BACKUP/BackupService.java`, `BACKUP/BackupFile.java`
-- [ ] T047 [US5] Eksport i import sekcji `core` (UserProfile) w `BACKUP/CoreBackupSection.java`
-- [ ] T048 [US5] Prawdziwe `exportBackup`, `validateBackup`, `importBackup` w `TrainingModule` dla wszystkich encji modułu (z rekordami `deleted: true`) w `TR/TrainingModule.java`, `TR/backup/TrainingBackupMapper.java`
-- [ ] T049 [US5] Ekran kopii zapasowej z zapisem/odczytem przez Storage Access Framework (`ACTION_CREATE_DOCUMENT`, `ACTION_OPEN_DOCUMENT`), domyślna nazwa pliku i komunikaty błędów po polsku w `APP/backup/BackupFragment.java`, `android/app/src/main/res/layout/fragment_backup.xml`
+- [ ] T053 [P] [US5] Testy JUnit 5 wg contracts/backup-format.md: odrzucenie nowszej `formatVersion`, uszkodzony plik bez zmian w danych, pomijanie nieznanej sekcji modułu, scalanie po `id`/`updatedAt`, podwójny import bez duplikatów w `android/core/backup/src/test/java/pl/trening/core/backup/BackupServiceTest.java`
+- [ ] T054 [US5] `BackupService`: budowa pliku z `Set<FeatureModule>`, walidacja całości przed zapisem, import w jednej transakcji Room (contracts/backup-format.md, zasady 1–6) w `BACKUP/BackupService.java`, `BACKUP/BackupFile.java`
+- [ ] T055 [US5] Eksport i import sekcji `core` (UserProfile) w `BACKUP/CoreBackupSection.java`
+- [ ] T056 [US5] Prawdziwe `exportBackup`, `validateBackup`, `importBackup` w `TrainingModule` dla wszystkich encji modułu (z rekordami `deleted: true`) w `TR/TrainingModule.java`, `TR/backup/TrainingBackupMapper.java`
+- [ ] T057 [US5] Ekran kopii zapasowej z zapisem/odczytem przez Storage Access Framework (`ACTION_CREATE_DOCUMENT`, `ACTION_OPEN_DOCUMENT`), domyślna nazwa pliku i komunikaty błędów po polsku w `APP/backup/BackupFragment.java`, `android/app/src/main/res/layout/fragment_backup.xml`
 
 ---
 
@@ -150,22 +165,22 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 **Independent Test**: quickstart.md scenariusze 7–8
 
-- [ ] T050 [P] [US3] Testy JUnit 5: 1RM wzorem Epleya (1 powtórzenie = ciężar, zakres 1–12) i wykrywanie rekordów (data-model.md: Wartości wyliczane, rekordy osobiste) w `TR_TEST/domain/OneRepMaxTest.java`, `TR_TEST/domain/PersonalRecordsTest.java`
-- [ ] T051 [P] [US3] `OneRepMaxCalculator` (research.md punkt 9) w `TR/domain/OneRepMaxCalculator.java`
-- [ ] T052 [US3] `PersonalRecordsCalculator` i zapytania maksimów per ćwiczenie w `TR/domain/PersonalRecordsCalculator.java`, `TR/data/session/WorkoutSetDao.java`
-- [ ] T053 [US3] Oznaczanie nowych rekordów w podsumowaniu sesji (uzupełnia T027) w `TR/ui/session/SessionSummaryFragment.java`
-- [ ] T054 [US3] Historia: lista i kalendarz sesji, szczegóły sesji w `TR/ui/history/HistoryFragment.java`, `TR/ui/history/SessionDetailFragment.java`, `TR_RES/layout/fragment_history.xml`, `TR_RES/layout/fragment_session_detail.xml`
-- [ ] T055 [US3] Wykres postępu ćwiczenia (maks. ciężar, szacowany 1RM, objętość; MPAndroidChart, jednostki z profilu) w `TR/ui/progress/ExerciseProgressFragment.java`, `TR_RES/layout/fragment_exercise_progress.xml`
-- [ ] T056 [US3] Lista rekordów osobistych i regularność (treningi w tygodniu/miesiącu) w `TR/ui/progress/RecordsFragment.java`, `TR_RES/layout/fragment_records.xml`
+- [ ] T058 [P] [US3] Testy JUnit 5: 1RM wzorem Epleya (1 powtórzenie = ciężar, zakres 1–12) i wykrywanie rekordów (data-model.md: Wartości wyliczane, rekordy osobiste) w `TR_TEST/domain/OneRepMaxTest.java`, `TR_TEST/domain/PersonalRecordsTest.java`
+- [ ] T059 [P] [US3] `OneRepMaxCalculator` (research.md punkt 9) w `TR/domain/OneRepMaxCalculator.java`
+- [ ] T060 [US3] `PersonalRecordsCalculator` i zapytania maksimów per ćwiczenie w `TR/domain/PersonalRecordsCalculator.java`, `TR/data/session/WorkoutSetDao.java`
+- [ ] T061 [US3] Oznaczanie nowych rekordów w podsumowaniu sesji (uzupełnia T027) w `TR/ui/session/SessionSummaryFragment.java`
+- [ ] T062 [US3] Historia: lista i kalendarz sesji, szczegóły sesji w `TR/ui/history/HistoryFragment.java`, `TR/ui/history/SessionDetailFragment.java`, `TR_RES/layout/fragment_history.xml`, `TR_RES/layout/fragment_session_detail.xml`
+- [ ] T063 [US3] Wykres postępu ćwiczenia (maks. ciężar, szacowany 1RM, objętość; MPAndroidChart, jednostki z profilu) w `TR/ui/progress/ExerciseProgressFragment.java`, `TR_RES/layout/fragment_exercise_progress.xml`
+- [ ] T064 [US3] Lista rekordów osobistych i regularność (treningi w tygodniu/miesiącu) w `TR/ui/progress/RecordsFragment.java`, `TR_RES/layout/fragment_records.xml`
 
 ---
 
 ## Phase 8: Polish & sprawy przekrojowe
 
-- [ ] T057 [P] Przegląd obsługi jedną ręką i rozmiarów przycisków na ekranach treningu w `TR_RES/layout/`
-- [ ] T058 [P] Pomiar zimnego startu < 2 s (SC-002) i ewentualne opóźnienie inicjalizacji w `APP/TreningApplication.java`
-- [ ] T059 Konfiguracja podpisanego release APK (keystore poza repozytorium, `signingConfigs` z zmiennych środowiskowych) i instrukcja instalacji dla przyjaciół w `android/app/build.gradle`, `docs/instalacja-apk.md`
-- [ ] T060 Przejście wszystkich scenariuszy z quickstart.md w trybie samolotowym i zapis wyników w `specs/001-modul-trening/quickstart.md`
+- [ ] T065 [P] Przegląd obsługi jedną ręką i rozmiarów przycisków na ekranach treningu w `TR_RES/layout/`
+- [ ] T066 [P] Pomiar zimnego startu < 2 s (SC-002) i ewentualne opóźnienie inicjalizacji w `APP/TreningApplication.java`
+- [ ] T067 Konfiguracja podpisanego release APK (keystore poza repozytorium, `signingConfigs` z zmiennych środowiskowych) i instrukcja instalacji dla przyjaciół w `android/app/build.gradle`, `docs/instalacja-apk.md`
+- [ ] T068 Przejście wszystkich scenariuszy z quickstart.md w trybie samolotowym i zapis wyników w `specs/001-modul-trening/quickstart.md`
 
 ---
 
@@ -173,18 +188,17 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 
 ### Kolejność faz
 
-- **Setup (1)** → **Foundational (2)** → scenariusze → **Polish (8)**
-- **US1 (3)** zależy tylko od fazy 2: to MVP
-- **US4 (4)** zależy od fazy 2; T034 wymaga T025 z US1
-- **US2 (5)** zależy od fazy 2; T043 rozszerza US1 (T023, T025)
-- **US5 (6)** zależy od fazy 2; pełny eksport wymaga encji z US1, US2 (w T048 eksportuje się tylko istniejące tabele)
+- **Setup (1)** → **Foundational (2)** → **US1 (3)** → **US2 (4)** = MVP → pozostałe → **Polish (8)**
+- **US1 (3)** zależy tylko od fazy 2
+- **US2 (4)** zależy od fazy 2; T046 rozszerza US1 (T023, T025). Testy i silniki (T030–T032, T037, T038) można robić równolegle z US1, bo to czysta Java
+- **US4 (5)** zależy od fazy 2; ostatnie zadanie fazy podłącza bibliotekę do T025 i T043
+- **US5 (6)** zależy od fazy 2; pełny eksport wymaga encji z US1 i US2
 - **US3 (7)** wymaga danych z US1 (WorkoutSet)
 
 ```text
-Setup → Foundational → US1 ─┬─▶ US4
-                            ├─▶ US2
-                            ├─▶ US5
-                            └─▶ US3 → Polish
+Setup → Foundational → US1 → US2 (MVP) ─┬─▶ US4
+                                       ├─▶ US5
+                                       └─▶ US3 → Polish
 ```
 
 ### W ramach scenariusza
@@ -197,16 +211,17 @@ Testy → encje → DAO/repozytoria → logika `domain/` → ekrany → integrac
 # Faza 2, równolegle:
 T008 SyncEntity   T009 UnitConverter   T010 FeatureModule   T015 ekran profilu
 
-# US1, równolegle:
-T018 test podsumowania   T019 test DAO   T020 WorkoutSession   T021 WorkoutSet   T024 kalkulator
+# US1 i silniki US2 równolegle (różne pakiety, czysta Java):
+T018–T021, T024 (US1)   T030–T032, T037, T038 (US2)
 
-# Po US1 można prowadzić równolegle US4, US2, US5 i US3 (różne pakiety)
+# Po MVP równolegle: US4, US5, US3
 ```
 
 ## Implementation Strategy
 
-1. **MVP:** fazy 1–3 (T001–T029). Sprawdzić quickstart.md 2–5, zbudować pierwszy APK dla siebie.
-2. **Wersja dla przyjaciół:** + US4, US2, US5 (kopia zapasowa jest konieczna przed przekazaniem
+1. **MVP:** fazy 1–4 (T001–T047): trening na siłowni i plan w kalendarzu z progresją
+   i przesuwaniem. Sprawdzić quickstart.md 2–6e, zbudować pierwszy APK dla siebie.
+2. **Wersja dla przyjaciół:** + US4 i US5 (kopia zapasowa jest konieczna przed przekazaniem
    APK innym, bo nie ma serwera).
 3. **Pełne MVP:** + US3 i faza 8, podpisany APK (FR-017).
 4. Po każdej fazie: PR, zielone CI, scalenie do `main`.
