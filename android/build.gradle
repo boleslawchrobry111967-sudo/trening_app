@@ -10,7 +10,8 @@ subprojects {
     plugins.withId('com.android.library') { configureAndroid(project) }
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
-        options.compilerArgs += ['-Xlint:deprecation']
+        // -parameters: Room czyta nazwy parametrów DAO z modułów bibliotek (:id, :exerciseId…)
+        options.compilerArgs += ['-Xlint:deprecation', '-parameters']
     }
 }
 
