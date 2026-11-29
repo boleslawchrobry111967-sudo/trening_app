@@ -66,6 +66,7 @@ Decyzje techniczne dla planu. Każda: decyzja, uzasadnienie, rozważane alternat
 
 ## 9. Szacowany 1RM
 
+- **Decyzja:** intensywność serii zapisywana jako RIR (0–5), zgodnie z planami Bolesława; RPE nie jest używane.
 - **Decyzja:** wzór Epleya `1RM = ciężar × (1 + powtórzenia / 30)`, liczony dla serii 1–12 powtórzeń;
   dla 1 powtórzenia 1RM = ciężar.
 - **Uzasadnienie:** najpopularniejszy wzór w aplikacjach treningowych, prosty do testowania.
@@ -88,3 +89,33 @@ Decyzje techniczne dla planu. Każda: decyzja, uzasadnienie, rozważane alternat
 - **Decyzja:** ok. 60 popularnych ćwiczeń siłowych z polskimi nazwami w pliku JSON w zasobach
   modułu; wczytywane do bazy przy pierwszym uruchomieniu (`RoomDatabase.Callback`), z stałymi UUID.
 - **Uzasadnienie:** stałe UUID pozwalają na import kopii i przyszłą synchronizację bez duplikatów.
+
+## 13. Silnik progresji
+
+- **Decyzja:** czysta klasa Javy `ProgressionEngine` w `domain/`, która z opisu progresji
+  (`TABLE` / `LINEAR` / `PERCENT`, [plan-template-format.md](./contracts/plan-template-format.md))
+  i numeru sesji wylicza listę zaplanowanych serii. Wynik jest materializowany w tabeli
+  `PlannedSet`, a ręczne poprawki oznaczane `manuallyEdited` i pomijane przy przeliczeniu.
+- **Uzasadnienie:** Bolesław: ogólna reguła nie każdemu planowi wystarczy, więc wynik musi być
+  edytowalny; trzy typy pokrywają Push Pull, 5x5 i 5/3/1, a tabela jest wyjściem awaryjnym
+  dla każdego innego planu.
+- **Alternatywy:** własny język formuł / skrypty w szablonie (zbyt złożone na MVP, trudne
+  do walidacji); tylko tabela (za dużo ręcznego wpisywania przy 5x5).
+
+## 14. Harmonogram i przesuwanie
+
+- **Decyzja:** `ScheduleEngine` generuje `ScheduledWorkout` z cyklu planu (z dniem przerwy
+  zapisanym jako `gapBeforeDays`) z wyprzedzeniem 8 tygodni lub do końca planu. Przy starcie
+  aplikacji i o północy (WorkManager, zadanie dzienne) sprawdza zaległe `PLANNED` i przesuwa
+  całą resztę harmonogramu (decyzja 1a). Ręczne przeniesienie używa tej samej funkcji.
+- **Uzasadnienie:** zapisane daty pozwalają szybko wyświetlić kalendarz; przesunięcie to jedno
+  przeliczenie dat bez zmiany kolejności i numerów sesji (A1, A2…), więc progresja się nie psuje.
+- **Alternatywy:** liczenie dat w locie z cyklu i listy opuszczonych dni (trudniejsze ręczne
+  przenoszenie i trudniejsza kopia zapasowa).
+
+## 15. Format szablonów planów
+
+- **Decyzja:** JSON wg [plan-template-format.md](./contracts/plan-template-format.md), wczytywany
+  przez Storage Access Framework i z zasobów (szablony wbudowane), serializacja Gson.
+- **Uzasadnienie:** prośba Bolesława o konfigurację zaciąganą z JSON; ten sam format do
+  udostępniania planów przyjaciołom plikiem w przyszłości.

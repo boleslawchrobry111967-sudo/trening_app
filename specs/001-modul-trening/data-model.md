@@ -33,35 +33,98 @@ Jeden rekord na urządzeniu.
 Ćwiczeń wbudowanych nie można edytować; usunięcie ćwiczenia użytego w historii to tylko
 soft delete, więc historia pozostaje czytelna.
 
-## WorkoutTemplate
+## Workout (trening w bibliotece)
+
+| Pole | Typ | Walidacja |
+|---|---|---|
+| `name` | String | 1–60 znaków, np. „A Push” |
+| `description` | String? | do 500 znaków |
+
+Relacja: 1 → N `WorkoutExercise`. Kopiowanie tworzy nowy trening z nowymi UUID pozycji.
+Trening może należeć do wielu planów.
+
+## WorkoutExercise (ćwiczenie w treningu)
+
+| Pole | Typ | Walidacja |
+|---|---|---|
+| `workoutId` | String (FK) | wymagane |
+| `exerciseId` | String (FK) | wymagane |
+| `position` | int | ≥ 0, unikalne w treningu |
+| `restSec` | int | 0–600, domyślnie 90 |
+| `progressionType` | enum `TABLE` / `LINEAR` / `PERCENT` | wymagane |
+| `progression` | String (JSON) | struktura wg contracts/plan-template-format.md, sekcja „progresja” |
+
+Typy progresji:
+- `TABLE`: lista sesji, każda z listą serii (sesja 1 = A1, sesja 2 = A2…).
+- `LINEAR`: serie startowe + `incrementKg` na sesję (opcjonalnie co N sesji).
+- `PERCENT`: lista sesji z seriami w % maksa treningowego; ciężar = % × maks, zaokrąglony
+  do `roundingKg` (domyślnie 2,5 kg).
+
+## PlanTemplate (szablon planu)
 
 | Pole | Typ | Walidacja |
 |---|---|---|
 | `name` | String | 1–60 znaków |
-| `description` | String? | do 500 znaków |
+| `description` | String? | do 1000 znaków |
+| `cycle` | String (JSON: lista) | ≥ 1 element; element = `workoutId` albo `REST` |
+| `durationCycles` | Integer? | ≥ 1; `null` = bez końca |
+| `onEnd` | enum `STOP` / `REPEAT` / `REPEAT_WITH_INCREMENT` | wymagane |
+| `onEndIncrementKg` | Double? | > 0, wymagane dla `REPEAT_WITH_INCREMENT` |
+| `builtIn` | boolean | szablony wbudowane (Push Pull, 5x5, 5/3/1) |
 
-Relacja: 1 → N `TemplateItem`. Kopiowanie tworzy nowy szablon z nowymi UUID pozycji.
-
-## TemplateItem
+## TrainingMax (maks treningowy)
 
 | Pole | Typ | Walidacja |
 |---|---|---|
-| `templateId` | String (FK) | wymagane |
+| `exerciseId` | String (FK) | unikalne wśród nieusuniętych |
+| `weightKg` | double | > 0 |
+
+Używany przez progresję `PERCENT`. Zmiana przelicza tylko przyszłe sesje.
+
+## ActivePlan (aktywny plan)
+
+| Pole | Typ | Walidacja |
+|---|---|---|
+| `planTemplateId` | String (FK) | wymagane |
+| `startDate` | LocalDate (epoch day) | wymagane |
+| `status` | enum `ACTIVE` / `FINISHED` / `CANCELLED` | najwyżej jeden `ACTIVE` |
+| `cycleRound` | int | ≥ 1, numer powtórzenia planu (do `REPEAT_WITH_INCREMENT`) |
+
+## ScheduledWorkout (zaplanowany trening w kalendarzu)
+
+| Pole | Typ | Walidacja |
+|---|---|---|
+| `activePlanId` | String (FK) | wymagane |
+| `workoutId` | String (FK) | wymagane |
+| `sessionIndex` | int | ≥ 1, numer wykonania danego treningu w planie (A1, A2…) |
+| `sequence` | int | ≥ 0, pozycja w całym harmonogramie |
+| `date` | LocalDate (epoch day) | wymagane |
+| `gapBeforeDays` | int | ≥ 0, liczba dni przerwy przed tym treningiem wynikająca z cyklu |
+| `status` | enum `PLANNED` / `DONE` | wymagane |
+| `sessionId` | String? (FK) | wykonana sesja, gdy `DONE` |
+
+Przesuwanie (FR-006c): jeśli najbliższy `PLANNED` ma `date` < dziś, wszystkie `PLANNED`
+od niego w górę przesuwają się tak, by on wypadał dziś, a każdy kolejny zachował
+`gapBeforeDays`. Ręczne przeniesienie treningu na dzień D przelicza w ten sam sposób
+wszystkie kolejne `PLANNED`. Wykonane (`DONE`) nigdy się nie przesuwają.
+
+Harmonogram jest generowany z wyprzedzeniem (np. 8 tygodni lub do końca planu)
+i dogenerowywany przy otwarciu aplikacji.
+
+## PlannedSet (zaplanowana seria)
+
+| Pole | Typ | Walidacja |
+|---|---|---|
+| `scheduledWorkoutId` | String (FK) | wymagane |
 | `exerciseId` | String (FK) | wymagane |
-| `position` | int | ≥ 0, unikalne w szablonie |
-| `plannedSets` | int | 1–20 |
-| `plannedReps` | Integer? | 1–100 (dla `WEIGHT`/`BODYWEIGHT`) |
-| `plannedWeightKg` | Double? | ≥ 0 |
-| `plannedDurationSec` | Integer? | > 0 (dla `TIME`) |
-| `restSec` | int | 0–600, domyślnie 90 |
-
-## WeeklyPlan i PlanDay
-
-`WeeklyPlan`: `name` (1–60 znaków), `active` (boolean, najwyżej jeden aktywny plan).
-
-`PlanDay`: `planId` (FK), `dayOfWeek` (1 = poniedziałek … 7 = niedziela), `templateId` (FK).
-Jeden dzień może mieć najwyżej jeden szablon. Ekran główny pokazuje szablon z aktywnego
-planu dla bieżącego dnia jako „Dzisiejszy trening”.
+| `exerciseOrder` | int | ≥ 0 |
+| `setNumber` | int | ≥ 1 |
+| `reps` | Integer? | 1–100 |
+| `durationSec` | Integer? | > 0 (dla `TIME`) |
+| `weightKg` | Double? | ≥ 0, wyliczone z progresji |
+| `rir` | Integer? | 0–5 |
+| `amrap` | boolean | „ile się da” |
+| `manuallyEdited` | boolean | `true` po ręcznej poprawce; przeliczenie progresji go nie nadpisuje |
 
 ## WorkoutSession
 
@@ -69,7 +132,7 @@ planu dla bieżącego dnia jako „Dzisiejszy trening”.
 |---|---|---|
 | `startedAt` | long | wymagane |
 | `endedAt` | Long? | ≥ `startedAt` |
-| `templateId` | String? (FK) | szablon źródłowy, opcjonalny |
+| `scheduledWorkoutId` | String? (FK) | zaplanowany trening z kalendarza; `null` = trening od zera |
 | `note` | String? | do 1000 znaków |
 
 Stany:
@@ -94,7 +157,8 @@ Najwyżej jedna sesja `IN_PROGRESS` naraz. Po zamknięciu aplikacji przez system
 | `reps` | Integer? | 1–100; wymagane dla `WEIGHT`/`BODYWEIGHT` |
 | `weightKg` | Double? | ≥ 0; wymagane dla `WEIGHT`, dodatkowe obciążenie dla `BODYWEIGHT` |
 | `durationSec` | Integer? | > 0; wymagane dla `TIME` |
-| `rpe` | Double? | 1–10, krok 0,5 |
+| `rir` | Integer? | 0–5, faktyczne powtórzenia w zapasie |
+| `plannedSetId` | String? (FK) | zaplanowana seria, którą odhaczono |
 | `note` | String? | do 200 znaków |
 | `completedAt` | long | czas zapisu serii |
 
@@ -105,10 +169,13 @@ Najwyżej jedna sesja `IN_PROGRESS` naraz. Po zamknięciu aplikacji przez system
 - **Rekordy osobiste** na ćwiczenie: maks. ciężar, maks. szacowany 1RM, maks. objętość serii,
   maks. czas (dla `TIME`). Liczone zapytaniem z `WorkoutSet` przy zakończeniu sesji;
   nowa seria jest rekordem, gdy przekracza dotychczasowe maksimum z innych sesji.
-- **Podpowiedź serii**: seria o tym samym `setNumber` z ostatniej zakończonej sesji z tym ćwiczeniem.
+- **Podpowiedź serii**: w treningu z planu = `PlannedSet`; w treningu od zera = seria o tym samym `setNumber` z ostatniej zakończonej sesji z tym ćwiczeniem.
+- **Status ćwiczenia** (odhaczone) = wszystkie jego serie w sesji zapisane albo odhaczone ręcznie.
 
 ## Indeksy
 
 - `WorkoutSet(sessionId)`, `WorkoutSet(exerciseId, completedAt)`: historia i wykresy.
 - `WorkoutSession(startedAt)`: lista i kalendarz.
-- `TemplateItem(templateId, position)`.
+- `WorkoutExercise(workoutId, position)`.
+- `ScheduledWorkout(activePlanId, sequence)`, `ScheduledWorkout(date)`: kalendarz i przesuwanie.
+- `PlannedSet(scheduledWorkoutId)`.

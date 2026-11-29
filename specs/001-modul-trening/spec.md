@@ -19,14 +19,24 @@ przyjaciół; trening to pierwszy moduł platformy modułowej.
 - Q: Czy w pierwszej wersji potrzebujesz tych samych danych na kilku urządzeniach? → A: Nie, dane są na jednym telefonie; przeniesienie na nowy telefon przez plik kopii zapasowej.
 - Q: Jak przekazać aplikację przyjaciołom w pierwszej wersji? → A: Na start plik APK, przejście na zamknięte testy Google Play, gdy aplikacja się ustabilizuje.
 
+### Session 2026-11-29 (funkcje według Bolesława)
+
+- Q: Jak ma działać planowanie treningów? → A: Użytkownik wybiera plan treningowy (np. Push Pull, 5x5, 5/3/1). Plan składa się z treningów (A, B, C…) wybieranych z biblioteki treningów i z cyklu treningów i dni przerwy o dowolnej długości; po wyborze planu i daty startu treningi są wpisane w kalendarz.
+- Q: Co się dzieje, gdy użytkownik opuści trening? → A: Cały harmonogram przesuwa się o dzień; kolejność treningów i przerwy między nimi zostają zachowane. Trening można też ręcznie przenieść na inny dzień.
+- Q: Jak opisać zmianę ciężaru między sesjami? → A: Reguła lub gotowy schemat (tabela, progresja liniowa, procent maksa treningowego) rozpisuje konkretne sesje, a każdą zaplanowaną wartość można ręcznie poprawić, bo ogólna reguła nie każdemu planowi wystarczy.
+- Q: Co po zakończeniu rozpiski planu? → A: Zależy od planu: długość i zachowanie po końcu (zakończ, powtórz, powtórz z przyrostem) opisuje szablon planu. Szablony mają ogólny format, np. konfiguracja wczytywana z JSON.
+- Q: Co, jeśli użytkownik zrobi mniej, niż zaplanowano? → A: Przy odhaczaniu wpisuje faktyczne wykonanie; kolejne sesje planu pozostają bez zmian.
+- Q: Czy serie jednego ćwiczenia są jednakowe? → A: Nie, każda seria może mieć inne powtórzenia, ciężar i RIR (rozgrzewka, piramida).
+- Q: Jaką miarą intensywności posługujemy się przy seriach? → A: RIR (powtórzenia w zapasie), zamiast RPE.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Zapis treningu na siłowni (Priority: P1)
 
-Użytkownik przychodzi na siłownię, rozpoczyna trening (z szablonu lub od zera), dodaje
-ćwiczenia i notuje kolejne serie: powtórzenia i ciężar, opcjonalnie RPE i notatkę.
-Aplikacja podpowiada wartości z poprzedniego treningu i odlicza przerwę między seriami.
-Po zakończeniu widzi podsumowanie.
+Użytkownik przychodzi na siłownię i rozpoczyna dzisiejszy trening z kalendarza (lub trening
+od zera). Widzi listę ćwiczeń z zaplanowanymi seriami (powtórzenia, ciężar, RIR), odhacza
+kolejne serie i ćwiczenia, a gdy zrobi mniej lub więcej, wpisuje faktyczne wykonanie.
+Na końcu odhacza cały trening. Aplikacja odlicza przerwę między seriami i pokazuje podsumowanie.
 
 **Why this priority**: to podstawowa wartość aplikacji; bez tego nic innego nie ma sensu.
 
@@ -36,29 +46,39 @@ serii dwóch ćwiczeń, zakończyć i zobaczyć podsumowanie oraz trening w hist
 **Acceptance Scenarios**:
 
 1. **Given** brak internetu, **When** użytkownik rozpoczyna trening i zapisuje serię, **Then** seria jest zapisana na telefonie od razu.
-2. **Given** użytkownik wykonywał już dane ćwiczenie, **When** dodaje je do nowego treningu, **Then** pola serii są wstępnie wypełnione wartościami z poprzedniego razu, a zapis wymaga 1–2 dotknięć.
-3. **Given** zapisano serię, **When** startuje minutnik przerwy i ekran zostaje zgaszony, **Then** po upływie czasu użytkownik dostaje powiadomienie.
-4. **Given** trening się zakończył, **When** użytkownik kończy sesję, **Then** widzi czas, objętość, liczbę serii i nowe rekordy.
+2. **Given** trening z planu ma zaplanowaną serię 6 × 100 kg, RIR 2, **When** użytkownik ją odhacza, **Then** seria zapisuje się z zaplanowanymi wartościami jednym dotknięciem.
+3. **Given** zaplanowano 6 powtórzeń, **When** użytkownik zrobił 4 i to wpisuje, **Then** zapisuje się faktyczne wykonanie, a kolejne sesje planu się nie zmieniają.
+4. **Given** trening od zera i ćwiczenie wykonywane wcześniej, **When** użytkownik je dodaje, **Then** pola serii są wypełnione wartościami z poprzedniego razu.
+5. **Given** zapisano serię, **When** startuje minutnik przerwy i ekran zostaje zgaszony, **Then** po upływie czasu użytkownik dostaje powiadomienie.
+6. **Given** odhaczono ćwiczenia, **When** użytkownik odhacza cały trening, **Then** trening jest oznaczony w kalendarzu jako wykonany i widać podsumowanie: czas, objętość, liczbę serii i nowe rekordy.
 
 ---
 
-### User Story 2 - Szablony i plan tygodniowy (Priority: P2)
+### User Story 2 - Plan treningowy w kalendarzu (Priority: P1)
 
-Użytkownik tworzy szablony treningów (np. „Trening A — klatka i plecy”) z ćwiczeniami
-i planowaną liczbą serii, powtórzeń, ciężarem i przerwą, a następnie przypisuje je do dni
-tygodnia. Może szablony kopiować i edytować.
+Użytkownik tworzy bibliotekę treningów (np. A Push, B Pull). Każdy trening ma listę ćwiczeń,
+a każde ćwiczenie rozpiskę serii (powtórzenia, ciężar lub % maksa treningowego, RIR) oraz
+progresję na kolejne sesje. Z treningów buduje plan: cykl treningów i dni przerwy
+(np. A, przerwa, B, przerwa, przerwa), czas trwania i zachowanie po końcu. Plan można też
+wczytać z gotowego szablonu (plik JSON). Po wybraniu planu i daty startu treningi są
+w kalendarzu, z konkretnymi ciężarami na każdą sesję. Gdy użytkownik opuści trening, cały
+harmonogram przesuwa się o dzień; pojedynczy trening może też ręcznie przenieść.
 
-**Why this priority**: przyspiesza rozpoczęcie treningu i porządkuje plan, ale zapis
-treningu działa bez tego.
+**Why this priority**: według Bolesława to funkcja niezbędna; razem z US1 tworzy MVP.
 
-**Independent Test**: utworzyć szablon, przypisać go do poniedziałku, w poniedziałek
-rozpocząć trening z tego szablonu i sprawdzić, że ćwiczenia i planowane wartości się pojawiły.
+**Independent Test**: utworzyć plan Push Pull (A, przerwa, B, przerwa, przerwa) z progresją
+wyciskania A1 6×100, A2 4×105, A3 2×110, wybrać go od dziś i sprawdzić kalendarz, ciężary
+w kolejnych sesjach A oraz przesunięcie po opuszczeniu dnia.
 
 **Acceptance Scenarios**:
 
-1. **Given** istnieje szablon, **When** użytkownik rozpoczyna trening z szablonu, **Then** sesja zawiera ćwiczenia z szablonu w ustalonej kolejności.
-2. **Given** szablon przypisany do dnia tygodnia, **When** nadchodzi ten dzień, **Then** ekran główny pokazuje go jako „Dzisiejszy trening”.
-3. **Given** istnieje szablon, **When** użytkownik go kopiuje i zmienia kopię, **Then** oryginał pozostaje bez zmian.
+1. **Given** plan z cyklem A, przerwa, B, przerwa, przerwa i startem w poniedziałek, **When** użytkownik otwiera kalendarz, **Then** A jest w poniedziałek, B w środę, A w sobotę i tak dalej.
+2. **Given** ćwiczenie ma progresję tabelaryczną A1 6×100, A2 4×105, A3 2×110, **When** użytkownik otwiera trzeci trening A, **Then** zaplanowane jest 2 × 110 kg.
+3. **Given** progresja liniowa +2,5 kg albo procentowa od maksa treningowego, **When** plan jest rozpisany, **Then** każda sesja ma wyliczone ciężary, a użytkownik może ręcznie zmienić dowolną wartość i zmiana zostaje zapamiętana.
+4. **Given** trening zaplanowany na dziś nie został wykonany, **When** mija dzień, **Then** ten trening i wszystkie kolejne przesuwają się o dzień, z zachowaniem przerw.
+5. **Given** trening w kalendarzu, **When** użytkownik przenosi go na inny dzień, **Then** trening jest w nowym dniu, a kolejne treningi zachowują odstępy względem niego.
+6. **Given** plik JSON szablonu planu (np. 5x5, 5/3/1), **When** użytkownik go wczytuje, **Then** plan z treningami i progresją jest dostępny do wyboru; błędny plik daje czytelny komunikat.
+7. **Given** plan dobiegł końca, **When** szablon mówi „powtórz z przyrostem”, **Then** rozpiska zaczyna się od nowa z ciężarami podniesionymi o zadaną wartość.
 
 ---
 
@@ -104,7 +124,7 @@ Użytkownik eksportuje wszystkie swoje dane do pliku i przywraca je na nowym tel
 **Why this priority**: bez serwera (etap 1) to jedyna ochrona przed utratą danych.
 
 **Independent Test**: wyeksportować dane, zainstalować aplikację od nowa, zaimportować plik
-i sprawdzić, że historia, szablony i własne ćwiczenia są kompletne.
+i sprawdzić, że historia, treningi, plany z kalendarzem i własne ćwiczenia są kompletne.
 
 **Acceptance Scenarios**:
 
@@ -119,6 +139,10 @@ i sprawdzić, że historia, szablony i własne ćwiczenia są kompletne.
 - Ćwiczenie z masą własnego ciała z dodatkowym obciążeniem (np. podciąganie z obciążeniem).
 - Import pliku kopii z nowszej wersji aplikacji lub uszkodzonego pliku: czytelny komunikat, brak utraty istniejących danych.
 - Usunięcie ćwiczenia użytego w historii: historia pozostaje czytelna.
+- Użytkownik nie otwiera aplikacji przez kilka dni: przy następnym uruchomieniu harmonogram przesuwa się tak, by najbliższy niewykonany trening wypadał dziś.
+- Użytkownik ćwiczy w dzień przerwy: może rozpocząć najbliższy zaplanowany trening wcześniej, a kolejne przesuwają się do przodu z zachowaniem odstępów.
+- Zmiana progresji lub maksa treningowego w trakcie planu: przeliczają się tylko przyszłe sesje, bez ręcznie poprawionych wartości i bez wykonanych treningów.
+- Ćwiczenie z szablonu JSON nie istnieje w bibliotece: dodawane jest jako ćwiczenie własne.
 
 ## Requirements *(mandatory)*
 
@@ -128,10 +152,14 @@ i sprawdzić, że historia, szablony i własne ćwiczenia są kompletne.
 - **FR-002**: System MUST przechowywać lokalny profil: imię, jednostki (kg/lb), opcjonalnie masa ciała.
 - **FR-003**: System MUST zawierać wbudowaną bibliotekę popularnych ćwiczeń siłowych i pozwalać dodawać własne.
 - **FR-004**: Users MUST be able to wyszukiwać i filtrować ćwiczenia po nazwie, partii mięśniowej i sprzęcie.
-- **FR-005**: Users MUST be able to tworzyć, kopiować i edytować szablony treningów z planowanymi seriami, powtórzeniami, ciężarem i przerwą.
-- **FR-006**: Users MUST be able to przypisywać szablony do dni tygodnia (plan tygodniowy).
-- **FR-007**: Users MUST be able to rozpocząć trening z szablonu lub od zera i zapisywać serie (powtórzenia, ciężar lub czas, opcjonalnie RPE i notatka).
-- **FR-008**: System MUST podpowiadać wartości serii z poprzedniego wykonania ćwiczenia.
+- **FR-005**: Users MUST be able to tworzyć, kopiować i edytować treningi w bibliotece treningów: lista ćwiczeń, dla każdego ćwiczenia osobne serie (powtórzenia lub czas, ciężar w kg albo % maksa treningowego, RIR, opcjonalnie „ile się da”) i przerwa.
+- **FR-006**: Users MUST be able to tworzyć plany treningowe z treningów wybranych z biblioteki: cykl treningów i dni przerwy o dowolnej długości, czas trwania i zachowanie po końcu (zakończ / powtórz / powtórz z przyrostem ciężaru).
+- **FR-006a**: System MUST obsługiwać progresję ćwiczenia w trzech typach: tabela sesja po sesji, progresja liniowa (stały przyrost na sesję), progresja procentowa od maksa treningowego; każda wyliczona wartość może być ręcznie poprawiona, a poprawka nie jest nadpisywana przy przeliczeniu.
+- **FR-006b**: Users MUST be able to wybrać plan i datę startu; system rozpisuje treningi w kalendarzu z konkretnymi seriami na każdą sesję.
+- **FR-006c**: System MUST przesuwać cały harmonogram o dzień, gdy zaplanowany trening nie został wykonany, z zachowaniem kolejności i przerw; Users MUST be able to ręcznie przenieść trening na inny dzień.
+- **FR-006d**: System MUST wczytywać i zapisywać szablony planów w formacie JSON (contracts/plan-template-format.md) i zawierać wbudowane szablony przykładowe (Push Pull, 5x5, 5/3/1).
+- **FR-007**: Users MUST be able to rozpocząć trening z kalendarza lub od zera, odhaczać serie i ćwiczenia, wpisywać faktyczne wykonanie (powtórzenia, ciężar lub czas, RIR, notatka) i odhaczyć cały trening.
+- **FR-008**: System MUST wypełniać serie zaplanowanymi wartościami z planu; w treningu od zera podpowiadać wartości z poprzedniego wykonania ćwiczenia.
 - **FR-009**: System MUST odliczać przerwę między seriami także przy zgaszonym ekranie i powiadamiać o jej końcu.
 - **FR-010**: System MUST pokazywać podsumowanie sesji: czas, objętość, liczba serii, nowe rekordy.
 - **FR-011**: System MUST pokazywać historię (lista, kalendarz, szczegóły), wykresy postępu ćwiczenia, rekordy osobiste i regularność.
@@ -146,11 +174,14 @@ i sprawdzić, że historia, szablony i własne ćwiczenia są kompletne.
 
 - **Użytkownik**: imię, jednostki, ustawienia.
 - **Ćwiczenie**: nazwa, partia mięśniowa, sprzęt, typ (ciężar / masa ciała / czas), czy własne.
-- **Szablon treningu**: nazwa, opis; zawiera uporządkowane pozycje.
-- **Pozycja szablonu**: ćwiczenie, kolejność, planowane serie / powtórzenia / ciężar / przerwa.
-- **Plan**: nazwa, przypisanie szablonów do dni tygodnia.
-- **Sesja treningowa**: data, start i koniec, szablon źródłowy (opcjonalnie), notatka.
-- **Seria**: sesja, ćwiczenie, numer, powtórzenia, ciężar, czas, RPE, notatka.
+- **Trening (w bibliotece)**: nazwa (np. „A Push”), opis; uporządkowane ćwiczenia.
+- **Ćwiczenie w treningu**: ćwiczenie, kolejność, przerwa, progresja (typ i parametry).
+- **Szablon planu**: nazwa, opis, cykl (treningi i dni przerwy), czas trwania, zachowanie po końcu, maksy treningowe.
+- **Aktywny plan**: wybrany szablon, data startu, stan cyklu.
+- **Zaplanowany trening**: dzień w kalendarzu, trening, numer sesji (A1, A2…), status (zaplanowany / wykonany).
+- **Zaplanowana seria**: powtórzenia lub czas, ciężar, RIR, „ile się da”, znacznik ręcznej poprawki.
+- **Sesja treningowa**: data, start i koniec, zaplanowany trening (opcjonalnie), notatka.
+- **Seria (wykonana)**: sesja, ćwiczenie, numer, faktyczne powtórzenia, ciężar, czas, RIR, notatka, zaplanowana seria (opcjonalnie).
 - **Rekord osobisty**: wyliczany z serii.
 
 Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytucji).
@@ -162,7 +193,7 @@ Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytu
 - **SC-001**: Zapis jednej serii z podpowiedzianymi wartościami zajmuje najwyżej 2 dotknięcia.
 - **SC-002**: Aplikacja uruchamia się w mniej niż 2 s na telefonie z Androidem 8.0+.
 - **SC-003**: 100% funkcji modułu Trening działa w trybie samolotowym.
-- **SC-004**: Eksport i import kopii odtwarza 100% danych (sesje, serie, szablony, własne ćwiczenia).
+- **SC-004**: Eksport i import kopii odtwarza 100% danych (sesje, serie, treningi, plany, kalendarz, własne ćwiczenia).
 - **SC-005**: Minutnik przerwy powiadamia o końcu przerwy z dokładnością do 2 s przy zgaszonym ekranie.
 
 ## Assumptions
@@ -172,4 +203,5 @@ Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytu
 - Android 8.0 (API 26) i nowsze; interfejs po polsku.
 - Etap 1 bez serwera, kopia zapasowa przez plik; Spring Boot w etapie 2 (potwierdzone 2026-11-29).
 - Aplikacja Android powstaje w Javie (decyzja P3 z 2026-11-29, zob. `plan.md`).
+- Wbudowane szablony 5x5 i 5/3/1 są przykładami do edycji; ich szczegóły (dokładne procenty, przyrosty) można zmienić.
 - Poza zakresem: iOS, wersja webowa, moduł dieta, płatności, zegarki i opaski.

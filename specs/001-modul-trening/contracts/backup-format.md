@@ -14,10 +14,13 @@ Plik JSON w kodowaniu UTF-8, domyślna nazwa `trening-kopia-RRRR-MM-DD.json`.
     },
     "training": {
       "exercises": [],
-      "workoutTemplates": [],
-      "templateItems": [],
-      "weeklyPlans": [],
-      "planDays": [],
+      "workouts": [],
+      "workoutExercises": [],
+      "planTemplates": [],
+      "trainingMaxes": [],
+      "activePlans": [],
+      "scheduledWorkouts": [],
+      "plannedSets": [],
       "workoutSessions": [],
       "workoutSets": []
     }
