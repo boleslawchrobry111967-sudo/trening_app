@@ -9,8 +9,8 @@
     <string name="training_tile_next">Następny: %1$s, %2$s</string>
     <string name="training_active_plan">Plan: %1$s</string>
     <string name="training_choose_plan">Wybierz plan treningowy</string>
-    <string name="training_plans">Plany</string>
-    <string name="training_start_plan_today">%1$s: zacznij od dziś</string>
+    <string name="training_plans">Plany: dotknij, aby zacząć</string>
+    <string name="training_start_plan_today">%1$s</string>
     <string name="training_calendar_row">%1$s · %2$s (sesja %3$d)</string>
     <string name="training_today_prefix">Dziś:</string>
     <string name="training_start_today">Rozpocznij: %1$s</string>
@@ -68,4 +68,16 @@
     <string name="plan_exported">Plan zapisany do pliku</string>
     <string name="plan_import_failed">Nie wczytano planu, w pliku są błędy:</string>
     <string name="plan_file_error">Nie udało się odczytać lub zapisać pliku.</string>
+
+    <string name="training_upcoming_show">▸ Najbliższe treningi</string>
+    <string name="training_upcoming_hide">▾ Najbliższe treningi</string>
+
+    <string name="activate_title">Nowy plan</string>
+    <string name="activate_start_date">Start planu</string>
+    <string name="activate_today">Dziś, %1$s</string>
+    <string name="activate_maxes">Maksy treningowe (kg). Od nich liczone są ciężary w planie.</string>
+    <string name="activate_no_maxes">Ten plan ma ciężary podane w kg i nie potrzebuje maksów.</string>
+    <string name="activate_max_hint">%1$s: maks (kg)</string>
+    <string name="activate_replaces">Obecny plan zostanie zakończony, a wykonane treningi zostaną w historii.</string>
+    <string name="activate_start">Rozpocznij plan</string>
 </resources>

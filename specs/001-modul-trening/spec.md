@@ -30,6 +30,11 @@ przyjaciół; trening to pierwszy moduł platformy modułowej.
 - Q: Jaką miarą intensywności posługujemy się przy seriach? → A: RIR (powtórzenia w zapasie), zamiast RPE.
 - Q: Czy aplikacja ma w przyszłości działać jako REST API i dać się uruchamiać na PC? → A: Tak: logika ma być napisana tak, by później wystawić ją jako REST API używalne w wielu miejscach, oraz testowana i uruchamiana na PC.
 
+### Session 2026-11-29 (test na telefonie)
+
+- Q: Jak pokazywać najbliższe treningi na ekranie modułu? → A: Lista pod przyciskiem „Kalendarz” jest domyślnie zwinięta; rozwija się po dotknięciu.
+- Q: Skąd plan bierze ciężary na start? → A: Po wyborze planu użytkownik przechodzi wprowadzenie: podaje maksy treningowe głównych bojów planu, od których liczona jest progresja.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Zapis treningu na siłowni (Priority: P1)
@@ -159,6 +164,8 @@ i sprawdzić, że historia, treningi, plany z kalendarzem i własne ćwiczenia s
 - **FR-006b**: Users MUST be able to wybrać plan i datę startu; system rozpisuje treningi w kalendarzu z konkretnymi seriami na każdą sesję.
 - **FR-006c**: System MUST przesuwać cały harmonogram o dzień, gdy zaplanowany trening nie został wykonany, z zachowaniem kolejności i przerw; Users MUST be able to ręcznie przenieść trening na inny dzień.
 - **FR-006d**: System MUST wczytywać i zapisywać szablony planów w formacie JSON (contracts/plan-template-format.md) i zawierać wbudowane szablony przykładowe (Push Pull, 5x5, 5/3/1).
+- **FR-006e**: Po wyborze planu System MUST poprowadzić użytkownika przez wprowadzenie: maksy treningowe głównych bojów planu (podpowiedziane z poprzednich maksów albo z szablonu) i data startu; dopiero potem plan trafia do kalendarza. Zmiana maksa później przelicza tylko przyszłe, niepoprawione ręcznie serie.
+- **FR-006f**: Lista najbliższych treningów na ekranie modułu MUST być domyślnie zwinięta pod przyciskiem „Kalendarz” i rozwijana dotknięciem.
 - **FR-007**: Users MUST be able to rozpocząć trening z kalendarza lub od zera, odhaczać serie i ćwiczenia, wpisywać faktyczne wykonanie (powtórzenia, ciężar lub czas, RIR, notatka) i odhaczyć cały trening.
 - **FR-008**: System MUST wypełniać serie zaplanowanymi wartościami z planu; w treningu od zera podpowiadać wartości z poprzedniego wykonania ćwiczenia.
 - **FR-009**: System MUST odliczać przerwę między seriami także przy zgaszonym ekranie i powiadamiać o jej końcu.

@@ -2,8 +2,8 @@
   "format": "trening-plan",
   "formatVersion": 1,
   "name": "Push Pull",
-  "description": "Dwa treningi: A push, B pull. Cykl: A, 1 dzień przerwy, B, 2 dni przerwy. Przykład Bolesława z falowaniem ciężaru w wyciskaniu.",
-  "trainingMaxes": { "barbell-row": 90 },
+  "description": "Dwa treningi: A push, B pull. Cykl: A, 1 dzień przerwy, B, 2 dni przerwy. Przykład Bolesława z falowaniem ciężaru w wyciskaniu. Ciężary głównych bojów w % maksa (przy maksie 125 kg wyciskanie: 6×100, 4×105, 2×110, 5×105, 3×110, 2×115).",
+  "trainingMaxes": { "bench-press": 125, "overhead-press": 60, "deadlift": 160, "barbell-row": 90 },
   "cycle": ["A", "REST", "B", "REST", "REST"],
   "durationCycles": 6,
   "onEnd": { "action": "REPEAT_WITH_INCREMENT", "incrementKg": 2.5 },
@@ -17,12 +17,12 @@
           "progression": {
             "type": "TABLE",
             "sessions": [
-              { "sets": [ { "reps": 6, "weightKg": 100, "rir": 2 } ], "repeatSets": 3 },
-              { "sets": [ { "reps": 4, "weightKg": 105, "rir": 2 } ], "repeatSets": 3 },
-              { "sets": [ { "reps": 2, "weightKg": 110, "rir": 1 } ], "repeatSets": 3 },
-              { "sets": [ { "reps": 5, "weightKg": 105, "rir": 2 } ], "repeatSets": 3 },
-              { "sets": [ { "reps": 3, "weightKg": 110, "rir": 1 } ], "repeatSets": 3 },
-              { "sets": [ { "reps": 2, "weightKg": 115, "rir": 0 } ], "repeatSets": 3 }
+              { "sets": [ { "reps": 6, "percent": 80, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 4, "percent": 84, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 2, "percent": 88, "rir": 1 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 5, "percent": 84, "rir": 2 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 3, "percent": 88, "rir": 1 } ], "repeatSets": 3 },
+              { "sets": [ { "reps": 2, "percent": 92, "rir": 0 } ], "repeatSets": 3 }
             ]
           }
         },
@@ -31,7 +31,7 @@
           "restSec": 120,
           "progression": {
             "type": "LINEAR",
-            "start": { "sets": [ { "reps": 8, "weightKg": 45, "rir": 2 } ], "repeatSets": 3 },
+            "start": { "sets": [ { "reps": 8, "percent": 75, "rir": 2 } ], "repeatSets": 3 },
             "incrementKg": 1.25,
             "everySessions": 1
           }
@@ -54,7 +54,7 @@
           "restSec": 180,
           "progression": {
             "type": "LINEAR",
-            "start": { "sets": [ { "reps": 5, "weightKg": 120, "rir": 2 } ], "repeatSets": 3 },
+            "start": { "sets": [ { "reps": 5, "percent": 75, "rir": 2 } ], "repeatSets": 3 },
             "incrementKg": 2.5,
             "everySessions": 1
           }

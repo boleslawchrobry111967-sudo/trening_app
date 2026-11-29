@@ -22,6 +22,7 @@ import pl.trening.domain.training.model.PlanTemplate;
 import pl.trening.feature.training.R;
 import pl.trening.feature.training.databinding.FragmentTrainingHomeBinding;
 import pl.trening.feature.training.ui.calendar.ScheduledWorkoutFragment;
+import pl.trening.feature.training.ui.plan.ActivatePlanFragment;
 import pl.trening.feature.training.ui.session.ActiveSessionFragment;
 
 /**
@@ -69,8 +70,18 @@ public final class TrainingHomeFragment extends Fragment {
             }
         });
         binding.startFree.setOnClickListener(v -> openSession(null, true));
+        // Lista najbliższych treningów domyślnie zwinięta (FR-006f)
+        binding.upcomingToggle.setOnClickListener(v -> {
+            viewModel.setUpcomingExpanded(!viewModel.isUpcomingExpanded());
+            showUpcoming(viewModel.isUpcomingExpanded());
+        });
         binding.openCalendar.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_home_to_calendar));
+    }
+
+    private void showUpcoming(boolean expanded) {
+        binding.list.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        binding.upcomingToggle.setText(expanded ? R.string.training_upcoming_hide : R.string.training_upcoming_show);
     }
 
     private void openSession(String scheduledWorkoutId, boolean startNew) {
@@ -102,6 +113,8 @@ public final class TrainingHomeFragment extends Fragment {
         if (state.hasPlan()) {
             binding.header.setText(getString(R.string.training_active_plan, state.planName()));
             binding.openCalendar.setVisibility(View.VISIBLE);
+            binding.upcomingToggle.setVisibility(state.calendar().isEmpty() ? View.GONE : View.VISIBLE);
+            showUpcoming(viewModel.isUpcomingExpanded());
             LocalDate today = LocalDate.now();
             for (TrainingHomeViewModel.CalendarRow row : state.calendar()) {
                 TextView line = (TextView) getLayoutInflater().inflate(R.layout.item_calendar_row, binding.list, false);
@@ -123,12 +136,18 @@ public final class TrainingHomeFragment extends Fragment {
         } else {
             binding.header.setText(R.string.training_choose_plan);
             binding.openCalendar.setVisibility(View.GONE);
+            binding.upcomingToggle.setVisibility(View.GONE);
+            binding.list.setVisibility(View.GONE);
         }
         for (PlanTemplate t : state.templates()) {
             MaterialButton button = (MaterialButton) getLayoutInflater()
                     .inflate(R.layout.item_plan_button, binding.plans, false);
             button.setText(getString(R.string.training_start_plan_today, t.name()));
-            button.setOnClickListener(v -> viewModel.activate(t.id()));
+            button.setOnClickListener(v -> {
+                Bundle args = new Bundle();
+                args.putString(ActivatePlanFragment.ARG_TEMPLATE_ID, t.id());
+                NavHostFragment.findNavController(this).navigate(R.id.action_home_to_activate, args);
+            });
             button.setOnLongClickListener(v -> {
                 exportTemplateId = t.id();
                 saveJson.launch(t.name().replaceAll("[^\\p{L}\\p{N}]+", "_") + ".json");

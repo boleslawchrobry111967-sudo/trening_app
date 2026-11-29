@@ -70,6 +70,16 @@ public final class TrainingHomeViewModel extends ViewModel {
         refresh();
     }
 
+    private boolean upcomingExpanded;
+
+    public boolean isUpcomingExpanded() {
+        return upcomingExpanded;
+    }
+
+    public void setUpcomingExpanded(boolean expanded) {
+        upcomingExpanded = expanded;
+    }
+
     public LiveData<State> state() {
         return state;
     }

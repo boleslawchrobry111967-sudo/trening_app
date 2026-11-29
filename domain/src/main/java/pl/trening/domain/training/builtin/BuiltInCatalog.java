@@ -22,6 +22,12 @@ import pl.trening.domain.training.model.MuscleGroup;
  * Leżą w zasobach modułu domain, więc działają tak samo na PC, na Androidzie i na serwerze.
  */
 public final class BuiltInCatalog {
+    /**
+     * Wersja wbudowanych szablonów. Zwiększ przy każdej zmianie plików plan_*.json, żeby zainstalowana
+     * aplikacja podmieniła stare szablony (2: główne boje w % maksa, FR-006e).
+     */
+    public static final int PLAN_VERSION = 2;
+
     public static final List<String> PLAN_RESOURCES = List.of("plan_push_pull.json", "plan_5x5.json", "plan_531.json");
     private static final String BASE = "/pl/trening/domain/builtin/";
 

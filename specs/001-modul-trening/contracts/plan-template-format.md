@@ -72,7 +72,7 @@ z modelem danych ([data-model.md](../data-model.md)); nazwy i opisy są po polsk
 | `cycle` | kolejność treningów (klucze z `workouts`) i dni przerwy `REST`; dowolna długość |
 | `durationCycles` | ile razy przejść cykl; brak = bez końca |
 | `onEnd.action` | `STOP` / `REPEAT` / `REPEAT_WITH_INCREMENT` (+ `incrementKg`) |
-| `trainingMaxes` | maksy treningowe dla progresji `PERCENT`; po wczytaniu użytkownik je potwierdza lub zmienia |
+| `trainingMaxes` | podpowiedź maksów treningowych dla bojów liczonych w % maksa; przy starcie planu użytkownik je potwierdza lub zmienia (FR-006e) |
 | `exercise` | identyfikator ćwiczenia z biblioteki (stały klucz ćwiczeń wbudowanych) albo nazwa; nieznane → nowe ćwiczenie własne |
 | `sets[]` | każda seria osobno: `reps` lub `durationSec`, `weightKg` lub `percent`, `rir`, `amrap` |
 | `repeatSets` | skrót: powtórz listę `sets` N razy (np. 3 serie po 6 × 100) |
@@ -82,6 +82,10 @@ z modelem danych ([data-model.md](../data-model.md)); nazwy i opisy są po polsk
 - **`TABLE`**: sesja *n* treningu (A*n*) bierze `sessions[n-1]`. Gdy sesji w planie jest więcej
   niż wpisów, tabela zaczyna się od początku.
 - **`LINEAR`**: sesja *n* = `start` + `incrementKg` × ⌊(n−1) / `everySessions`⌋.
+- **% maksa w `TABLE` i `LINEAR`** (decyzja Bolesława 2026-11-29): seria może mieć `percent`
+  zamiast `weightKg`; ciężar = `percent` × maks, zaokrąglony do 2,5 kg, a w `LINEAR` przyrost
+  liczy się od tak wyliczonego startu. Dzięki temu cały plan (np. Push Pull, 5x5) liczy się
+  od maksów podanych przy starcie.
 - **`PERCENT`**: sesja *n* bierze `sessions[(n-1) mod len]`; ciężar = `percent` × maks
   treningowy, zaokrąglony do `roundingKg`. Po każdym przejściu listy maks może wzrosnąć
   o `onEnd.incrementKg` (5/3/1).
@@ -94,5 +98,5 @@ z modelem danych ([data-model.md](../data-model.md)); nazwy i opisy są po polsk
    „Szablon pochodzi z nowszej wersji aplikacji”.
 2. Każdy element `cycle` jest kluczem w `workouts` albo `REST`; cykl ma co najmniej jeden trening.
 3. Każda seria ma `reps` albo `durationSec` i najwyżej jedno z `weightKg` / `percent`.
-4. `PERCENT` wymaga maksa treningowego dla ćwiczenia (z pliku albo wpisanego przez użytkownika).
+4. Seria w `percent` wymaga maksa treningowego dla ćwiczenia: z pliku jako podpowiedź albo wpisanego przy starcie planu.
 5. Błąd → szablon odrzucony w całości, istniejące dane bez zmian.

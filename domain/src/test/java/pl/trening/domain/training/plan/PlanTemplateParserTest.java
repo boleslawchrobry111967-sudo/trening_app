@@ -50,7 +50,8 @@ class PlanTemplateParserTest {
         Progression.Table bench = (Progression.Table) a.exercises().get(0).progression();
         assertEquals(6, bench.sessions().size());
         assertEquals(3, bench.sessions().get(0).sets().size(), "repeatSets rozwinięte do 3 serii");
-        assertEquals(110.0, bench.sessions().get(2).sets().get(0).weightKg());
+        assertEquals(88.0, bench.sessions().get(2).sets().get(0).percent(), "A3 = 88% maksa (110 kg przy 125)");
+        assertEquals(125.0, plan.trainingMaxes().values().iterator().next(), "podpowiedź maksa wyciskania");
     }
 
     @Test
@@ -97,12 +98,13 @@ class PlanTemplateParserTest {
     }
 
     @Test
-    void percentRequiresTrainingMax() {
-        String json = minimal("[\"A\"]", "").replace("\"type\":\"TABLE\"", "\"type\":\"PERCENT\"")
-                .replace("\"weightKg\":100", "\"percent\":80");
-        assertThrows(ValidationException.class, () -> parser.parse(json, false));
-        String withMax = json.replace("\"cycle\"", "\"trainingMaxes\":{\"bench-press\":100},\"cycle\"");
+    void percentAllowedInEveryTypeAndMaxIsOnlyAHint() {
+        String table = minimal("[\"A\"]", "").replace("\"weightKg\":100", "\"percent\":80");
+        assertTrue(parser.parse(table, false).trainingMaxes().isEmpty(), "maks poda użytkownik przy starcie");
+        String withMax = table.replace("\"cycle\"", "\"trainingMaxes\":{\"bench-press\":100},\"cycle\"");
         assertEquals(1, parser.parse(withMax, false).trainingMaxes().size());
+        assertThrows(ValidationException.class, () -> parser.parse(
+                table.replace("\"percent\":80", "\"percent\":180"), false));
     }
 
     @Test

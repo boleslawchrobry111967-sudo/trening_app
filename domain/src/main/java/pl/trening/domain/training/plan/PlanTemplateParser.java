@@ -200,9 +200,7 @@ public final class PlanTemplateParser {
                     errors.add(prefix + exKey + ": przerwa musi mieć 0–600 s");
                 }
                 Progression progression = parseProgression(prefix + exKey + ": ", ex, errors);
-                if (progression instanceof Progression.Percent && !trainingMaxes.containsKey(id)) {
-                    errors.add(prefix + exKey + ": progresja procentowa wymaga maksa treningowego");
-                }
+                // Maks z pliku jest tylko podpowiedzią; użytkownik podaje go przy starcie planu (FR-006e)
                 exercises.add(new WorkoutExercise(Ids.newId(), id, position++, restSec, progression));
             }
         }
@@ -217,10 +215,10 @@ public final class PlanTemplateParser {
         JsonObject p = exercise.getAsJsonObject("progression");
         String type = string(p, "type");
         if ("TABLE".equals(type)) {
-            return new Progression.Table(sessions(prefix, p, false, errors));
+            return new Progression.Table(sessions(prefix, p, true, errors));
         }
         if ("LINEAR".equals(type)) {
-            SessionSpec start = p.has("start") ? session(prefix, p.get("start"), false, errors) : null;
+            SessionSpec start = p.has("start") ? session(prefix, p.get("start"), true, errors) : null;
             if (start == null) {
                 errors.add(prefix + "progresja liniowa wymaga serii startowych");
                 start = new SessionSpec(List.of());

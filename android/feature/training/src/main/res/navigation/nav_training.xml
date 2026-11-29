@@ -12,12 +12,20 @@
             android:id="@+id/action_home_to_session"
             app:destination="@id/activeSessionFragment" />
         <action
+            android:id="@+id/action_home_to_activate"
+            app:destination="@id/activatePlanFragment" />
+        <action
             android:id="@+id/action_home_to_calendar"
             app:destination="@id/calendarFragment" />
         <action
             android:id="@+id/action_home_to_scheduled"
             app:destination="@id/scheduledWorkoutFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/activatePlanFragment"
+        android:name="pl.trening.feature.training.ui.plan.ActivatePlanFragment"
+        android:label="@string/activate_title" />
 
     <fragment
         android:id="@+id/calendarFragment"

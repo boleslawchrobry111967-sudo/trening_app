@@ -5,18 +5,21 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import pl.trening.domain.common.Clock;
 import pl.trening.domain.common.Ids;
 import pl.trening.domain.common.ValidationException;
 import pl.trening.domain.training.model.ActivePlan;
 import pl.trening.domain.training.model.ActivePlanStatus;
+import pl.trening.domain.training.model.CycleSlot;
 import pl.trening.domain.training.model.Exercise;
 import pl.trening.domain.training.model.PlanTemplate;
 import pl.trening.domain.training.model.PlannedSet;
+import pl.trening.domain.training.model.Progression;
 import pl.trening.domain.training.model.ScheduledWorkout;
+import pl.trening.domain.training.model.SessionSpec;
 import pl.trening.domain.training.model.SetSpec;
 import pl.trening.domain.training.model.TrainingMax;
 import pl.trening.domain.training.model.Workout;
@@ -80,6 +83,54 @@ public final class PlanService {
                 plans.findTrainingMax(we.exerciseId()).ifPresent(tm -> maxes.put(we.exerciseId(), tm.weightKg()))));
         return new PlanTemplateWriter().write(template, byId, id -> exercises.findById(id)
                 .map(e -> e.key() != null ? e.key() : e.name()).orElse(id), maxes);
+    }
+
+    /** Główny bój planu: ćwiczenie liczone od maksa treningowego, z obecnym maksem (może być null). */
+    public record MainLift(String exerciseId, String name, Double trainingMaxKg) {}
+
+    /**
+     * Główne boje planu do wprowadzenia przed startem (FR-006e): ćwiczenia, których serie są w % maksa,
+     * w kolejności z cyklu, z podpowiedzią obecnego maksa.
+     */
+    public List<MainLift> mainLifts(String templateId) {
+        PlanTemplate template = template(templateId);
+        Map<String, MainLift> out = new LinkedHashMap<>();
+        for (CycleSlot slot : template.cycle()) {
+            if (slot.isRest()) {
+                continue;
+            }
+            for (WorkoutExercise we : workout(slot.workoutId()).exercises()) {
+                if (!out.containsKey(we.exerciseId()) && we.progression().usesTrainingMax()) {
+                    String name = exercises.findById(we.exerciseId()).map(Exercise::name).orElse("?");
+                    Double max = plans.findTrainingMax(we.exerciseId()).map(TrainingMax::weightKg).orElse(null);
+                    out.put(we.exerciseId(), new MainLift(we.exerciseId(), name, max));
+                }
+            }
+        }
+        return new ArrayList<>(out.values());
+    }
+
+    /**
+     * Start planu po wprowadzeniu (FR-006e): zapis maksów głównych bojów, potem rozpisanie kalendarza
+     * z ciężarami liczonymi od tych maksów.
+     */
+    public ActivePlan activate(String templateId, LocalDate startDate, Map<String, Double> trainingMaxes) {
+        List<String> errors = new ArrayList<>();
+        for (MainLift lift : mainLifts(templateId)) {
+            Double kg = trainingMaxes.get(lift.exerciseId());
+            if (kg == null || kg <= 0) {
+                errors.add("Podaj maks dla: " + lift.name());
+            }
+        }
+        if (!errors.isEmpty()) {
+            throw new ValidationException(errors);
+        }
+        long now = clock.nowMillis();
+        trainingMaxes.forEach((exerciseId, kg) -> {
+            String id = plans.findTrainingMax(exerciseId).map(TrainingMax::id).orElseGet(Ids::newId);
+            plans.saveTrainingMax(new TrainingMax(id, exerciseId, kg, now, false));
+        });
+        return activate(templateId, startDate);
     }
 
     /** Wybiera plan od daty startu; poprzedni aktywny plan zostaje anulowany. */
