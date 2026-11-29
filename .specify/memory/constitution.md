@@ -1,5 +1,6 @@
 <!--
 Sync Impact Report
+- Version: 1.0.1 → 1.0.2 (PATCH, 2026-11-29): rozstrzygnięto P3, aplikacja Android w Javie.
 - Version: 1.0.0 → 1.0.1 (PATCH, 2026-11-29): rozstrzygnięto P1, P2, P4, P6 w /speckit-clarify
   (brak współdzielenia w v1, Spring w etapie 2, jeden telefon, APK potem Google Play).
   Otwarte pozostaje P3 (Java/Kotlin) do decyzji w /speckit-plan.
@@ -61,8 +62,8 @@ dodatkowa warstwa, biblioteka lub usługa musi wynikać z wymagania w specyfikac
 
 - **Platforma:** tylko Android, minimalnie Android 8.0 (API 26). iOS i wersja
   przeglądarkowa poza zakresem.
-- **Ekosystem:** JVM. Aplikacja Android w Javie lub Kotlinie
-  (**otwarte pytanie P3**), baza lokalna Room (SQLite), architektura MVVM,
+- **Ekosystem:** JVM. Aplikacja Android w Javie 17
+  (decyzja P3), interfejs na widokach XML, baza lokalna Room (SQLite), architektura MVVM,
   budowanie Gradle wieloprojektowe.
 - **Backend (etap 2):** Java 21 + Spring Boot 3, PostgreSQL, Flyway. Spring działa
   wyłącznie po stronie serwera, nigdy na telefonie. Spring Boot powstaje dopiero w
@@ -93,4 +94,4 @@ projektu (Bolesław), podbicia wersji (MAJOR: usunięcie lub zmiana zasady,
 MINOR: nowa zasada lub sekcja, PATCH: doprecyzowania) i wpisu w raporcie zmian
 na początku pliku.
 
-**Version**: 1.0.1 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.0.2 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29

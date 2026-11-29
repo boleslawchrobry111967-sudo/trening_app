@@ -171,5 +171,5 @@ Każda encja ma UUID, datę modyfikacji i znacznik usunięcia (zasada V konstytu
 - Tylko trening siłowy, w tym ćwiczenia z masą ciała i na czas; cardio poza zakresem.
 - Android 8.0 (API 26) i nowsze; interfejs po polsku.
 - Etap 1 bez serwera, kopia zapasowa przez plik; Spring Boot w etapie 2 (potwierdzone 2026-11-29).
-- Język aplikacji Android (Java czy Kotlin) zostanie wybrany w `/speckit-plan` (otwarte pytanie P3).
+- Aplikacja Android powstaje w Javie (decyzja P3 z 2026-11-29, zob. `plan.md`).
 - Poza zakresem: iOS, wersja webowa, moduł dieta, płatności, zegarki i opaski.
