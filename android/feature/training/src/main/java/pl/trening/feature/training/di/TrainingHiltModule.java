@@ -48,7 +48,7 @@ public abstract class TrainingHiltModule {
 
     @Provides @Singleton
     static SessionService sessionService(SessionRepository sessions, ScheduleRepository schedule,
-                                         ExerciseRepository exercises, Clock clock) {
-        return new SessionService(sessions, schedule, exercises, clock);
+                                         ExerciseRepository exercises, WorkoutRepository workouts, Clock clock) {
+        return new SessionService(sessions, schedule, exercises, workouts, clock);
     }
 }

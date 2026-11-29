@@ -21,6 +21,7 @@ import pl.trening.domain.training.model.Workout;
 import pl.trening.domain.training.usecase.PlanService;
 import pl.trening.domain.training.usecase.SessionService;
 import pl.trening.feature.training.schedule.ScheduleShiftWorker;
+import pl.trening.feature.training.timer.RestTimer;
 
 /** Moduł Trening widziany przez rdzeń aplikacji (contracts/feature-module.md). */
 @Singleton
@@ -51,6 +52,7 @@ public final class TrainingModule implements FeatureModule {
     }
 
     @Override public void onAppStart() {
+        RestTimer.createChannels(context);
         setup.prepare();
         ScheduleShiftWorker.schedule(context);
     }

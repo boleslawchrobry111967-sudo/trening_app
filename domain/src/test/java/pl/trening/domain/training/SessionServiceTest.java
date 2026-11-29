@@ -1,6 +1,7 @@
 package pl.trening.domain.training;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,6 +23,7 @@ import pl.trening.domain.training.stats.SessionSummary;
 import pl.trening.domain.training.usecase.PlanService;
 import pl.trening.domain.training.usecase.SessionService;
 import pl.trening.domain.training.usecase.SessionService.SetInput;
+import pl.trening.domain.training.usecase.SessionView;
 
 class SessionServiceTest {
 
@@ -126,6 +128,52 @@ class SessionServiceTest {
         ScheduledWorkout nextA = plans.calendar(MONDAY, MONDAY.plusDays(13)).get(2);
         assertEquals(4, plans.plannedSets(nextA.id()).get(0).reps());
         assertEquals(105.0, plans.plannedSets(nextA.id()).get(0).weightKg());
+    }
+
+    @Test
+    void viewOfCalendarWorkoutShowsPlanProgressAndRest() {
+        SessionService withWorkouts = new SessionService(repos.sessions, repos.schedule, repos.exercises,
+                repos.workouts, repos.clock);
+        PlanTemplate pushPull = plans.importTemplate(BuiltInCatalog.planTemplatesJson().get(0), true);
+        plans.activate(pushPull.id(), MONDAY);
+        WorkoutSession s = withWorkouts.start(plans.nextWorkout().orElseThrow().id());
+        PlannedSet first = withWorkouts.plannedSets(s.id()).get(0);
+        withWorkouts.checkPlannedSet(s.id(), first.id());
+
+        SessionView view = withWorkouts.view(s.id(), List.of());
+        assertEquals("A Push", view.title());
+        SessionView.ExerciseBlock benchBlock = view.exercises().get(0);
+        assertEquals(bench, benchBlock.exercise().id());
+        assertEquals(180, benchBlock.restSec());
+        assertTrue(benchBlock.sets().get(0).done());
+        assertFalse(benchBlock.sets().get(1).done());
+        assertEquals(first.weightKg(), benchBlock.sets().get(1).suggestion().weightKg());
+        assertFalse(benchBlock.complete());
+    }
+
+    @Test
+    void viewOfFreeWorkoutSuggestsNextSetFromLastTime() {
+        WorkoutSession first = sessions.start(null);
+        sessions.logSet(first.id(), benchSet(1, 5, 80));
+        sessions.logSet(first.id(), benchSet(2, 5, 82.5));
+        sessions.finish(first.id(), null);
+
+        WorkoutSession s = sessions.start(null);
+        SessionView empty = sessions.view(s.id(), List.of(bench));
+        assertEquals(1, empty.exercises().size());
+        SessionView.SetRow next = empty.exercises().get(0).sets().get(0);
+        assertEquals(1, next.setNumber());
+        assertEquals(80.0, next.suggestion().weightKg(), "podpowiedź z poprzedniego razu");
+        assertEquals(SessionService.DEFAULT_REST_SEC, empty.exercises().get(0).restSec());
+
+        sessions.logSet(s.id(), next.suggestion());
+        SessionView after = sessions.view(s.id(), List.of(bench, plank));
+        assertEquals(2, after.exercises().size());
+        SessionView.ExerciseBlock benchBlock = after.exercises().get(0);
+        assertTrue(benchBlock.complete());
+        assertEquals(2, benchBlock.sets().size(), "zapisana seria + następna");
+        assertEquals(82.5, benchBlock.sets().get(1).suggestion().weightKg());
+        assertEquals(plank, after.exercises().get(1).exercise().id());
     }
 
     @Test
