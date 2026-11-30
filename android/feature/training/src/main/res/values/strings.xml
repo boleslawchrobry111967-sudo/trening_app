@@ -46,6 +46,11 @@
     <string name="rest_finished_sub">Czas na kolejną serię</string>
     <string name="rest_skip">Pomiń</string>
 
+    <string name="training_today_label">Dzisiaj</string>
+    <string name="summary_label_duration">Czas</string>
+    <string name="summary_label_volume">Objętość (kg)</string>
+    <string name="summary_label_sets">Serie</string>
+    <string name="summary_label_records">Rekordy</string>
     <string name="summary_title">Trening zapisany</string>
     <string name="summary_duration">Czas: %1$s</string>
     <string name="summary_volume">Objętość: %1$s kg</string>
