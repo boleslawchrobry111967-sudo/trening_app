@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tło okna: czerń z oliwkowo-złotą poświatą u góry ekranu. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/trening_background" />
+    </item>
+    <item
+        android:gravity="top|fill_horizontal"
+        android:height="320dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/trening_header_mid"
+                android:endColor="@color/trening_background"
+                android:startColor="@color/trening_header_top" />
+        </shape>
+    </item>
+</layer-list>

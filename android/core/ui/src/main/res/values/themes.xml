@@ -25,7 +25,8 @@
         <item name="colorOutline">@color/trening_outline</item>
         <item name="colorOutlineVariant">@color/trening_outline</item>
         <item name="colorError">@color/trening_error</item>
-        <item name="android:statusBarColor">@color/trening_background</item>
+        <item name="android:windowBackground">@drawable/trening_window_background</item>
+        <item name="android:statusBarColor">@color/trening_header_top</item>
         <item name="android:navigationBarColor">@color/trening_background</item>
         <item name="materialButtonStyle">@style/Widget.Trening.Button</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.Trening.Button.Outlined</item>
@@ -36,6 +37,13 @@
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Trening.HeadlineSmall</item>
         <item name="textAppearanceTitleLarge">@style/TextAppearance.Trening.TitleLarge</item>
         <item name="textAppearanceTitleMedium">@style/TextAppearance.Trening.TitleMedium</item>
+    </style>
+
+    <!-- Przezroczysty pasek u góry, żeby było widać złotą poświatę tła; tytuł pogrubiony. -->
+    <style name="Widget.Trening.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Trening.TitleLarge</item>
+        <item name="titleTextColor">@color/trening_on_surface</item>
     </style>
 
     <style name="Widget.Trening.Button" parent="Widget.Material3.Button">
@@ -57,7 +65,7 @@
     <!-- Duża karta-kafelek z liczbą albo pozycją listy. -->
     <style name="Widget.Trening.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/trening_card</item>
-        <item name="cardCornerRadius">20dp</item>
+        <item name="cardCornerRadius">16dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeWidth">0dp</item>
     </style>
@@ -94,6 +102,7 @@
 
     <!-- Duża liczba w kafelku statystyk (czas, objętość, serie). -->
     <style name="TextAppearance.Trening.Stat" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/trening_on_surface</item>
     </style>
@@ -112,7 +121,7 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">20dp</item>
+        <item name="cornerRadius">16dp</item>
         <item name="backgroundTint">@color/trening_card</item>
         <item name="android:textColor">@color/trening_on_surface</item>
     </style>
