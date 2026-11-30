@@ -93,21 +93,47 @@ public final class PlanService {
      * w kolejności z cyklu, z podpowiedzią obecnego maksa.
      */
     public List<MainLift> mainLifts(String templateId) {
-        PlanTemplate template = template(templateId);
+        return mainLifts(draft(templateId));
+    }
+
+    /** Główne boje szkicu planu, czyli po zamianach ćwiczeń z kroku „Ćwiczenia” (FR-006g). */
+    public List<MainLift> mainLifts(PlanDraft draft) {
         Map<String, MainLift> out = new LinkedHashMap<>();
-        for (CycleSlot slot : template.cycle()) {
-            if (slot.isRest()) {
-                continue;
-            }
-            for (WorkoutExercise we : workout(slot.workoutId()).exercises()) {
-                if (!out.containsKey(we.exerciseId()) && we.progression().usesTrainingMax()) {
-                    String name = exercises.findById(we.exerciseId()).map(Exercise::name).orElse("?");
-                    Double max = plans.findTrainingMax(we.exerciseId()).map(TrainingMax::weightKg).orElse(null);
-                    out.put(we.exerciseId(), new MainLift(we.exerciseId(), name, max));
+        for (PlanDraft.DraftWorkout w : draft.workouts()) {
+            for (PlanDraft.DraftExercise ex : w.exercises()) {
+                if (!out.containsKey(ex.exerciseId()) && ex.progression().usesTrainingMax()) {
+                    Double max = plans.findTrainingMax(ex.exerciseId()).map(TrainingMax::weightKg).orElse(null);
+                    out.put(ex.exerciseId(), new MainLift(ex.exerciseId(), ex.name(), max));
                 }
             }
         }
         return new ArrayList<>(out.values());
+    }
+
+    /** Szkic planu do przejrzenia i zmian przed startem (FR-006g). */
+    public PlanDraft draft(String templateId) {
+        PlanTemplate template = template(templateId);
+        Map<String, PlanDraft.DraftWorkout> byId = new LinkedHashMap<>();
+        for (CycleSlot slot : template.cycle()) {
+            if (slot.isRest() || byId.containsKey(slot.workoutId())) {
+                continue;
+            }
+            Workout w = workout(slot.workoutId());
+            List<PlanDraft.DraftExercise> list = new ArrayList<>();
+            w.exercises().stream().sorted(java.util.Comparator.comparingInt(WorkoutExercise::position)).forEach(we ->
+                    list.add(new PlanDraft.DraftExercise(we.exerciseId(),
+                            exercises.findById(we.exerciseId()).map(Exercise::name).orElse("?"),
+                            we.restSec(), we.progression())));
+            byId.put(w.id(), new PlanDraft.DraftWorkout(w.id(), w.name(), w.description(), list));
+        }
+        return new PlanDraft(template.id(), template.name(), new ArrayList<>(byId.values()));
+    }
+
+    /** Ćwiczenia do zamiany w szkicu: cała biblioteka bez usuniętych, alfabetycznie. */
+    public List<Exercise> exerciseLibrary() {
+        return exercises.findAll().stream().filter(e -> !e.deleted())
+                .sorted(java.util.Comparator.comparing(Exercise::name, String.CASE_INSENSITIVE_ORDER))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -115,22 +141,67 @@ public final class PlanService {
      * z ciężarami liczonymi od tych maksów.
      */
     public ActivePlan activate(String templateId, LocalDate startDate, Map<String, Double> trainingMaxes) {
+        return activate(draft(templateId), startDate, trainingMaxes);
+    }
+
+    /**
+     * Start planu ze szkicu (FR-006g). Bez zmian startuje oryginał; ze zmianami najpierw zapisuje się
+     * kopia „nazwa (moja)” z nowymi treningami, a oryginał zostaje nietknięty.
+     */
+    public ActivePlan activate(PlanDraft draft, LocalDate startDate, Map<String, Double> trainingMaxes) {
         List<String> errors = new ArrayList<>();
-        for (MainLift lift : mainLifts(templateId)) {
+        Map<String, Double> needed = new LinkedHashMap<>();
+        for (MainLift lift : mainLifts(draft)) {
             Double kg = trainingMaxes.get(lift.exerciseId());
             if (kg == null || kg <= 0) {
                 errors.add("Podaj maks dla: " + lift.name());
+            } else {
+                needed.put(lift.exerciseId(), kg);
             }
         }
         if (!errors.isEmpty()) {
             throw new ValidationException(errors);
         }
         long now = clock.nowMillis();
-        trainingMaxes.forEach((exerciseId, kg) -> {
+        needed.forEach((exerciseId, kg) -> {
             String id = plans.findTrainingMax(exerciseId).map(TrainingMax::id).orElseGet(Ids::newId);
             plans.saveTrainingMax(new TrainingMax(id, exerciseId, kg, now, false));
         });
+        String templateId = draft.changed() ? saveCopy(draft, now).id() : draft.templateId();
         return activate(templateId, startDate);
+    }
+
+    static final String COPY_SUFFIX = " (moja)";
+
+    private PlanTemplate saveCopy(PlanDraft draft, long now) {
+        PlanTemplate original = template(draft.templateId());
+        Map<String, String> newIds = new HashMap<>();
+        for (PlanDraft.DraftWorkout dw : draft.workouts()) {
+            if (!dw.changed()) {
+                continue;
+            }
+            List<WorkoutExercise> list = new ArrayList<>();
+            int position = 0;
+            for (PlanDraft.DraftExercise ex : dw.exercises()) {
+                list.add(new WorkoutExercise(Ids.newId(), ex.exerciseId(), position++, ex.restSec(), ex.progression()));
+            }
+            Workout copy = new Workout(Ids.newId(), dw.name(), dw.description, list, now, false);
+            workouts.save(copy);
+            newIds.put(dw.workoutId(), copy.id());
+        }
+        List<CycleSlot> cycle = new ArrayList<>();
+        for (CycleSlot slot : original.cycle()) {
+            cycle.add(slot.isRest() ? CycleSlot.REST : CycleSlot.workout(newIds.getOrDefault(slot.workoutId(), slot.workoutId())));
+        }
+        String base = original.name().endsWith(COPY_SUFFIX)
+                ? original.name().substring(0, original.name().length() - COPY_SUFFIX.length()) : original.name();
+        if (base.length() > 60 - COPY_SUFFIX.length()) {
+            base = base.substring(0, 60 - COPY_SUFFIX.length());
+        }
+        PlanTemplate copy = new PlanTemplate(Ids.newId(), base + COPY_SUFFIX, original.description(), cycle,
+                original.durationCycles(), original.onEnd(), original.onEndIncrementKg(), false, now, false);
+        plans.saveTemplate(copy);
+        return copy;
     }
 
     /** Wybiera plan od daty startu; poprzedni aktywny plan zostaje anulowany. */

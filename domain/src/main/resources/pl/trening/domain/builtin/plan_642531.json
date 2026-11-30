@@ -2,7 +2,7 @@
   "format": "trening-plan",
   "formatVersion": 1,
   "name": "6-4-2-5-3-1",
-  "description": "Metoda Charlesa Poliquina, 6 tygodni. Tydz. 1: 6RM z lekkim zapasem; 2: 4RM + seria 80% na 5–10; 3: 2RM + 80% na 5–10 i 60% na 10–15; 4: 5 powt. ciężarem z tyg. 2 + 80% i 60%; 5: 3 powt. ciężarem z tyg. 3 + 80% (tapering, bez 60%); 6: nowy 1RM (rampa, bez serii dodatkowych). RM liczone jako % maksa: 6RM≈85%, 4RM≈90%, 2RM≈95%. Supersety: pon. D1–D2, pt. A1–A2, B1–B2, C1–C2. Po tygodniu 6 wybierz plan ponownie i wpisz nowe maksy.",
+  "description": "Metoda Charlesa Poliquina, 6 tygodni. Tydz. 1: 6RM z lekkim zapasem; 2: 4RM + seria 80% na 5–10; 3: 2RM + 80% na 5–10 i 60% na 10–15; 4: 5 powt. ciężarem z tyg. 2 + 80% i 60%; 5: 3 powt. ciężarem z tyg. 3 + 80% (tapering, bez 60%); 6: nowy 1RM (rampa, bez serii dodatkowych). RM liczone jako % maksa: 6RM≈80%, 4RM≈85%, 2RM≈90% (ostrożnie, o 5 pkt proc. poniżej tabel RM). Supersety: pon. D1–D2, pt. A1–A2, B1–B2, C1–C2. Po tygodniu 6 wybierz plan ponownie i wpisz nowe maksy.",
   "trainingMaxes": {
     "incline-bench-press": 90,
     "barbell-row": 90,
@@ -39,7 +39,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -48,12 +48,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -62,27 +62,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -99,13 +80,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]
@@ -133,7 +133,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -142,12 +142,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -156,27 +156,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -193,13 +174,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]
@@ -286,7 +286,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -295,12 +295,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -309,27 +309,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -346,13 +327,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]
@@ -380,7 +380,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -389,12 +389,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -403,27 +403,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -440,13 +421,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]
@@ -515,7 +515,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -524,12 +524,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -538,27 +538,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -575,13 +556,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]
@@ -609,7 +609,7 @@
                 "sets": [
                   {
                     "reps": 6,
-                    "percent": 85,
+                    "percent": 80,
                     "rir": 1
                   }
                 ]
@@ -618,12 +618,12 @@
                 "sets": [
                   {
                     "reps": 4,
-                    "percent": 90,
+                    "percent": 85,
                     "rir": 0
                   },
                   {
                     "reps": 8,
-                    "percent": 72,
+                    "percent": 68,
                     "rir": 2
                   }
                 ]
@@ -632,27 +632,8 @@
                 "sets": [
                   {
                     "reps": 2,
-                    "percent": 95,
-                    "rir": 0
-                  },
-                  {
-                    "reps": 8,
-                    "percent": 76,
-                    "rir": 2
-                  },
-                  {
-                    "reps": 12,
-                    "percent": 57,
-                    "rir": 3
-                  }
-                ]
-              },
-              {
-                "sets": [
-                  {
-                    "reps": 5,
                     "percent": 90,
-                    "rir": 1
+                    "rir": 0
                   },
                   {
                     "reps": 8,
@@ -669,13 +650,32 @@
               {
                 "sets": [
                   {
-                    "reps": 3,
-                    "percent": 95,
+                    "reps": 5,
+                    "percent": 85,
                     "rir": 1
                   },
                   {
                     "reps": 8,
-                    "percent": 76,
+                    "percent": 68,
+                    "rir": 2
+                  },
+                  {
+                    "reps": 12,
+                    "percent": 51,
+                    "rir": 3
+                  }
+                ]
+              },
+              {
+                "sets": [
+                  {
+                    "reps": 3,
+                    "percent": 90,
+                    "rir": 1
+                  },
+                  {
+                    "reps": 8,
+                    "percent": 72,
                     "rir": 2
                   }
                 ]

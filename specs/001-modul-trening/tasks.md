@@ -134,6 +134,8 @@ Skróty używane w zadaniach (pełne ścieżki od katalogu głównego repozytori
 - [ ] T052 [US2] Kafelek „Dzisiejszy trening: <nazwa>” lub „Dziś przerwa, następny: <nazwa> <data>” w `TR/TrainingModule.java`
 - [x] T074 [US2] Wprowadzenie po wyborze planu (FR-006e): ekran maksów głównych bojów z podpowiedzią i datą startu, potem aktywacja; `PlanService.mainLifts(templateId)` z testem w `DOMAIN/training/usecase/PlanService.java`, `TR/ui/plan/ActivatePlanFragment.java`, `TR/ui/plan/ActivatePlanViewModel.java`, `TR_RES/layout/fragment_activate_plan.xml`
 - [x] T075 [US2] Zwijana lista najbliższych treningów (FR-006f) w `TR/ui/TrainingHomeFragment.java`
+- [x] T076 [US2] Przegląd ćwiczeń planu przed startem (FR-006g): `PlanDraft`, zapis serii `SetsNotation`, `PlanService.draft/activate(draft…)` z kopią planu, testy w `DOMAIN/training/plan/SetsNotationTest.java` i `PlanServiceTest`; krok „Ćwiczenia” w `TR/ui/plan/ActivatePlanFragment.java`
+- [x] T077 [US2] 6-4-2-5-3-1: RM o 5 pkt proc. niżej (6RM 80%, 4RM 85%, 2RM 90%), `PLAN_VERSION` 4
 
 **Checkpoint**: MVP: plan w kalendarzu, trening z planu odhaczony na siłowni, przesuwanie działa
 

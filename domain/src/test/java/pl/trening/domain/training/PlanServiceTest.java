@@ -17,6 +17,7 @@ import pl.trening.domain.training.model.ActivePlan;
 import pl.trening.domain.training.model.PlanTemplate;
 import pl.trening.domain.training.model.PlannedSet;
 import pl.trening.domain.training.model.ScheduledWorkout;
+import pl.trening.domain.training.usecase.PlanDraft;
 import pl.trening.domain.training.usecase.PlanService;
 
 /** Scenariusz Bolesława od początku do końca na PC (quickstart.md, scenariusze 6–6d). */
@@ -109,12 +110,60 @@ class PlanServiceTest {
         assertEquals(6, mondays.size(), "6 tygodni");
         List<PlannedSet> week1 = inclineSets(mondays.get(0), incline);
         assertEquals(List.of(6), week1.stream().map(PlannedSet::reps).toList(), "tydz. 1: tylko 6RM");
-        assertEquals(85.0, week1.get(0).weightKg());
+        assertEquals(80.0, week1.get(0).weightKg(), "6RM ≈ 80%");
         List<PlannedSet> week3 = inclineSets(mondays.get(2), incline);
         assertEquals(List.of(2, 8, 12), week3.stream().map(PlannedSet::reps).toList());
-        assertEquals(95.0, week3.get(0).weightKg(), "2RM ≈ 95%");
-        assertEquals(90.0, inclineSets(mondays.get(3), incline).get(0).weightKg(), "tydz. 4: 5 powt. ciężarem 4RM");
+        assertEquals(90.0, week3.get(0).weightKg(), "2RM ≈ 90%");
+        assertEquals(85.0, inclineSets(mondays.get(3), incline).get(0).weightKg(), "tydz. 4: 5 powt. ciężarem 4RM");
         assertEquals(100.0, inclineSets(mondays.get(5), incline).get(0).weightKg(), "tydz. 6: test 1RM");
+    }
+
+    @Test
+    void draftChangesStartAsOwnCopyAndLeaveOriginal() {
+        PlanTemplate plan = service.importTemplate(BuiltInCatalog.planTemplatesJson().get(3), true);
+        PlanDraft draft = service.draft(plan.id());
+        assertEquals(List.of("Poniedziałek", "Środa", "Piątek"),
+                draft.workouts().stream().map(PlanDraft.DraftWorkout::name).toList());
+        assertEquals("1×6 @80% RIR1", draft.sessionLines(0, 0).get(0));
+        assertFalse(draft.changed());
+
+        String incline = repos.exercises.findByKeyOrName("incline-bench-press").orElseThrow().id();
+        var bench = repos.exercises.findByKeyOrName("bench-press").orElseThrow();
+        assertEquals(incline, draft.replaceExercise(0, 0, bench));
+        draft.setSessions(0, 0, List.of("6 @75%", "", "3×5 @80% RIR1"));
+        draft.removeExercise(1, draft.workouts().get(1).exercises().size() - 1);
+        assertTrue(draft.changed());
+        assertTrue(service.mainLifts(draft).stream().anyMatch(l -> l.exerciseId().equals(bench.id())));
+
+        Map<String, Double> maxes = new java.util.HashMap<>();
+        service.mainLifts(draft).forEach(l -> maxes.put(l.exerciseId(), l.trainingMaxKg()));
+        maxes.put(bench.id(), 100.0);
+        ActivePlan active = service.activate(draft, MONDAY, maxes);
+
+        PlanTemplate copy = repos.plans.findTemplate(active.planTemplateId()).orElseThrow();
+        assertEquals("6-4-2-5-3-1 (moja)", copy.name());
+        assertFalse(copy.builtIn());
+        ScheduledWorkout first = service.calendar(MONDAY, MONDAY).get(0);
+        List<PlannedSet> sets = inclineSets(first, bench.id());
+        assertEquals(List.of(6), sets.stream().map(PlannedSet::reps).toList());
+        assertEquals(75.0, sets.get(0).weightKg());
+        assertTrue(inclineSets(first, incline).isEmpty());
+        assertEquals(incline, service.draft(plan.id()).exercise(0, 0).exerciseId(), "oryginał bez zmian");
+    }
+
+    @Test
+    void draftValidatesSessions() {
+        PlanDraft draft = service.draft(pushPull.id());
+        assertThrows(ValidationException.class, () -> draft.setSessions(0, 0, List.of("abc")));
+        assertThrows(ValidationException.class, () -> draft.setSessions(0, 0, List.of(" ")));
+        assertFalse(draft.changed());
+        ActivePlan active = service.activate(draft, MONDAY,
+                Map.of(benchId(), 125.0, idOf("overhead-press"), 60.0, idOf("deadlift"), 160.0, idOf("barbell-row"), 90.0));
+        assertEquals(pushPull.id(), active.planTemplateId(), "bez zmian startuje oryginał");
+    }
+
+    private String idOf(String key) {
+        return repos.exercises.findByKeyOrName(key).orElseThrow().id();
     }
 
     private List<PlannedSet> inclineSets(ScheduledWorkout s, String exerciseId) {

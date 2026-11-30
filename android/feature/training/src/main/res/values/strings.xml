@@ -80,4 +80,23 @@
     <string name="activate_max_hint">%1$s: maks (kg)</string>
     <string name="activate_replaces">Obecny plan zostanie zakończony, a wykonane treningi zostaną w historii.</string>
     <string name="activate_start">Rozpocznij plan</string>
+    <string name="activate_step1">Krok 1 z 2: start i maksy</string>
+    <string name="activate_step2">Krok 2 z 2: ćwiczenia</string>
+    <string name="activate_next">Dalej: ćwiczenia</string>
+    <string name="draft_intro">Sprawdź ćwiczenia w każdym treningu. Możesz zamienić ćwiczenie, usunąć je albo zmienić serie i powtórzenia. Plan ze zmianami zapisze się jako Twoja kopia.</string>
+    <string name="draft_back">Wróć do maksów</string>
+    <string name="draft_replace">Zamień</string>
+    <string name="draft_sets">Serie</string>
+    <string name="draft_remove">Usuń</string>
+    <string name="draft_pick_title">Zamień: %1$s</string>
+    <string name="draft_search">Szukaj ćwiczenia</string>
+    <string name="draft_sets_title">Serie: %1$s</string>
+    <string name="draft_sets_help" formatted="false">Jedna linia to jedna sesja (np. tydzień). Zapis: serie×powtórzenia @ciężar RIR, np. 3×5 @80% RIR2, 1×8 @62,5kg. „+” po powtórzeniach to AMRAP, 3×30s to czas. Pustą linię usuwam.</string>
+    <string name="draft_session">Sesja %1$d</string>
+    <string name="draft_add_session">Dodaj sesję</string>
+    <string name="draft_linear_note">Progresja liniowa: podajesz serie startowe, ciężar rośnie sam.</string>
+    <string name="draft_remove_confirm">Usunąć %1$s z treningu %2$s?</string>
+    <string name="draft_save">Zapisz</string>
+    <string name="draft_cancel">Anuluj</string>
+    <string name="draft_changed">zmieniony</string>
 </resources>
