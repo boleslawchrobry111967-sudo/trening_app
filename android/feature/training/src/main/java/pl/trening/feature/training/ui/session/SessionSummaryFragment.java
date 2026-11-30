@@ -32,9 +32,9 @@ public final class SessionSummaryFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Bundle a = requireArguments();
-        binding.duration.setText(getString(R.string.summary_duration, Formats.duration(a.getLong(ARG_DURATION))));
-        binding.volume.setText(getString(R.string.summary_volume, Formats.kg(a.getDouble(ARG_VOLUME))));
-        binding.sets.setText(getString(R.string.summary_sets, a.getInt(ARG_SETS)));
+        binding.duration.setText(Formats.duration(a.getLong(ARG_DURATION)));
+        binding.volume.setText(Formats.kg(a.getDouble(ARG_VOLUME)));
+        binding.sets.setText(String.valueOf(a.getInt(ARG_SETS)));
         ArrayList<String> records = a.getStringArrayList(ARG_RECORDS);
         if (records == null || records.isEmpty()) {
             binding.records.setText(R.string.summary_no_records);
